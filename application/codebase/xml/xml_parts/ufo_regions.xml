@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="Cp1251"?>
+<weather>
+<regions>
+<text>part1</text>
+<text>part2</text>
+<text>part3</text>
+<title>ПРОГНОЗ  ПОГОДЫ  С 18 ч 04 Октября ДО 18 ч 07 Октября</title><text></text><text>По г.Ростову-на-Дону: переменная облачность. Без осадков. Ветер юго-западный с переходом на  юго-восточный 7-12 м/с. Температура воздуха ночью 14...16°, днём 24...26°.</text></regions>
+<warning>
+<text>warning 0507</text>
+</warning>
+</weather>
