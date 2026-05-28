@@ -43,7 +43,8 @@ Content-Disposition: attachment; filename=\"2.txt\"
 ------------A4D921C2D10D7DB--
 ";
 
-$smtp_conn = fsockopen("127.0.0.1", 925,$errno, $errstr, 30);
+$smtp_port = getenv('SMTP_PORT') ?: '925';
+$smtp_conn = fsockopen("127.0.0.1", $smtp_port, $errno, $errstr, 30);
 if(!$smtp_conn) {print "соединение с серверов не прошло"; fclose($smtp_conn); exit;}
 $data = get_data($smtp_conn);
 fputs($smtp_conn,"EHLO localhost\r\n");

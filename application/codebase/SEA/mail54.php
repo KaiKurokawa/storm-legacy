@@ -13,9 +13,9 @@ if(!isset($_SESSION['login'])){
 //$config['smtp_username'] = 'k.tolstor@yandex.ru';  //Смените на адрес своего почтового ящика.
 $config['smtp_username'] = 'oper-ugms@skgmc';
 //$config['smtp_port'] = '465'; // Порт работы.
-$config['smtp_port'] = '925';
+$config['smtp_port'] = getenv('SMTP_PORT') ?: '925';
 //$config['smtp_host'] =  'ssl://smtp.yandex.ru';  //сервер для отправки почты
-$config['smtp_host'] =  '10.168.10.254';
+$config['smtp_host'] = getenv('SMTP_HOST') ?: '10.168.10.254';
 //$config['smtp_password'] = '293600';  //Измените пароль
 $config['smtp_password'] = '';
 $config['smtp_debug'] = true;  //Если Вы хотите видеть сообщения ошибок, укажите true вместо false
@@ -125,7 +125,7 @@ if (!function_exists('get_data')) {
 } 
 
 
-$smtp_conn = fsockopen($config['smtp_host'], 925, $errno, $errstr, 30);
+$smtp_conn = fsockopen($config['smtp_host'], $config['smtp_port'], $errno, $errstr, 30);
 //$smtp_conn = fsockopen($config['smtp_host'],"127.0.0.1", 925, $errno, $errstr, 30);
 	if(!$smtp_conn) {print "соединение с серверов не прошло"; fclose($smtp_conn); exit;}
 	$data = get_data($smtp_conn);
@@ -144,7 +144,8 @@ usleep(200000);
 	$code = substr(get_data($smtp_conn),0,3000);
 	if($code != 334) {print "ошибка доступа к такому юзеру"; fclose($smtp_conn); exit;}
 
-*/
+
+*/
 //	fputs($smtp_conn,base64_encode("".$config['smtp_password']."")."\r\n");
 //	$code = substr(get_data($smtp_conn),0,3000);
 //	if($code != 235) {print "не правильный пароль"; fclose($smtp_conn); exit;}
