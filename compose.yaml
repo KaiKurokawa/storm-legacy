@@ -1,0 +1,358 @@
+# -------------------------------------------------------------------------
+# Шторм (Storm Legacy): инфраструктурный слой системы
+# -------------------------------------------------------------------------
+# Данный файл координирует работу компонентов архивной системы Шторм.
+# Стэк включает в себя базу данных, сервис автоматической архивации,
+# веб-интерфейс управления и диспетчер распределения файлов.
+
+
+services:
+
+  # -----------------------------------------------------------------------
+  # Database: база данных
+  # -----------------------------------------------------------------------
+
+  database:
+    image: mariadb:10.4
+
+    env_file:
+      - .env
+
+    environment:
+      TZ: ${TIME_ZONE}
+
+      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DATABASE_SCHEMA}
+      MYSQL_USER: ${DATABASE_USER}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD}
+
+    command:
+      - mysqld
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+    volumes:
+      - ./database/data/runtime:/var/lib/mysql
+      - ./database/initialization/artifacts:/docker-entrypoint-initdb.d
+
+    networks:
+      - internal
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: [
+        "CMD", "mysqladmin", "ping", "--silent",
+        "-h", "localhost",
+        "-u${DATABASE_USER}",
+        "-p${DATABASE_PASSWORD}"
+      ]
+
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+
+  # -----------------------------------------------------------------------
+  # Database Archiver: резервное копирование базы данных
+  # -----------------------------------------------------------------------
+
+  database-archiver:
+    image: storm_legacy/database_archiver:1.0
+
+    build:
+      context: ./database_archiver
+      dockerfile: Dockerfile
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    environment:
+      TZ: ${TIME_ZONE}
+
+      DATABASE_HOST: ${DATABASE_HOST}
+      DATABASE_SCHEMA: ${DATABASE_SCHEMA}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+
+      ARTIFACTS_PATH: /data/artifacts
+      CRON_SCHEDULE: "0 3 * * *"
+      RETENTION_PERIOD_DAYS: 30
+
+    volumes:
+      - ./database_archiver/data/artifacts:/data/artifacts
+
+    networks:
+      - internal
+
+    restart: unless-stopped
+
+
+  # -----------------------------------------------------------------------
+  # Database Manager: редактирование базы данных
+  # -----------------------------------------------------------------------
+
+  database-manager:
+    image: phpmyadmin/phpmyadmin:5.2
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    environment:
+      TZ: ${TIME_ZONE}
+
+      PMA_HOST: ${DATABASE_HOST}
+      PMA_USER: ${DATABASE_USER}
+      PMA_PASSWORD: ${DATABASE_PASSWORD}
+
+      PMA_ARBITRARY: 1
+
+    ports:
+      - "3311:80"
+
+    networks:
+      - internal
+
+    restart: unless-stopped
+
+    labels:
+      - "traefik.enable=true"
+
+      # Используем переменную (database.storm-legacy.meteocast.local)
+      - "traefik.http.routers.storm-legacy-database.rule=Host(`${DOMAIN_DATABASE_MANAGER}`)"
+
+      # Используем ту же точку входа
+      - "traefik.http.routers.storm-legacy-database.entrypoints=web"
+
+      # Внутренний порт этого контейнера (обычно тоже 80 для веб-морд)
+      - "traefik.http.services.storm-legacy-database.loadbalancer.server.port=80"
+
+
+  # -----------------------------------------------------------------------
+  # Application: ядро системы
+  # -----------------------------------------------------------------------
+
+  application:
+    image: storm_legacy/application:1.0
+
+    build:
+      context: ./application
+      dockerfile: Dockerfile
+
+      args:
+        TIME_ZONE: ${TIME_ZONE}
+
+    depends_on:
+      database:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    environment:
+      TZ: ${TIME_ZONE}
+
+      DATABASE_HOST: ${DATABASE_HOST}
+      DATABASE_SCHEMA: ${DATABASE_SCHEMA}
+      DATABASE_USER: ${DATABASE_USER}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+
+      SMTP_HOST: ${MAIL_RELAY_HOST}
+      SMTP_PORT: ${MAIL_RELAY_PORT}
+
+      # Внутренние пути передаваемые в PHP-окружение, обязателен закрывающий слеш (/)
+      RUNTIME_PATH: /var/www/html/xml/
+      ARTIFACTS_PATH: /var/www/html/data/artifacts/
+
+      # Этот путь исторически используется только для отображения в интерфесе
+      TIPS_ARTIFACTS_PATH: \\10.168.10.57\meteo-documents\
+
+    volumes:
+      - ./application/codebase:/var/www/html
+
+      # Вынос внутренних путей из кодовой базы
+
+      # XML-файлы с внутренними данными
+      - ./application/data/runtime:/var/www/html/xml
+
+      # Архив документов созданных в приложении Шторм
+      - ${PATH_ARTIFACTS}:/var/www/html/data/artifacts
+
+    ports:
+      - "3310:80"
+
+    networks:
+      - internal
+
+    extra_hosts:
+      - "mail-relay:${MAIL_RELAY_HOST}"
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: [
+        "CMD-SHELL",
+        "timeout 1 bash -c '</dev/tcp/127.0.0.1/80' || exit 1"
+      ]
+
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    labels:
+      - "traefik.enable=true"
+
+      # Используем переменную из .env (storm-legacy.meteocast.local)
+      - "traefik.http.routers.storm-legacy-application.rule=Host(`${DOMAIN_APPLICATION}`)"
+
+      # Указываем входную точку (порт 80 Traefik)
+      - "traefik.http.routers.storm-legacy-application.entrypoints=web"
+
+      # Внутренний порт контейнера, куда проксировать трафик
+      - "traefik.http.services.storm-legacy-application.loadbalancer.server.port=80"
+
+
+  # -----------------------------------------------------------------------
+  # File Dispatcher: перемещение файлов по расписанию
+  # -----------------------------------------------------------------------
+
+  file-dispatcher:
+    image: storm_legacy/file_dispatcher:1.0
+
+    build:
+      context: ./file_dispatcher
+      dockerfile: Dockerfile
+
+    env_file:
+      - .env
+
+    environment:
+      TZ: ${TIME_ZONE}
+
+      # Вспомогательные переменные для сокращения команд
+      _SSH: "ssh -o StrictHostKeyChecking=no -i /credentials/id_rsa"
+      _SCP: "scp -o StrictHostKeyChecking=no -i /credentials/id_rsa"
+
+      _NETWORK_BRIDGE_CONNECTION: "${NETWORK_BRIDGE_USER}@${NETWORK_BRIDGE_HOST}"
+      _NETWORK_BRIDGE_ROOT: "/usr/home/usrftp/smb/saspd/SASPD"
+
+      TASKS: |
+
+        # -----------------------------------------------------------------
+        # Архивация бюллетеней (${PATH_ARTIFACTS}/bulletins)
+        # -----------------------------------------------------------------
+        # Задача: Ночная архивация файлов из today в структуру YYYY/MM/DD
+        # Логика: Перемещение всех файлов из рабочей директории today
+        #         в архивную структуру с датой выполнения задачи.
+
+        - name: bulletins_nightly_archive_today
+          src: ${PATH_ARTIFACTS}/bulletins/today
+          filter: "."
+          dst: ${PATH_ARTIFACTS}/bulletins
+          cron: "0 0 * * *" # (Ежедневно в 00:00)
+          date_format: "+%Y/%m/%d"
+          command: |
+            mkdir -p "{{DST}}/{{DATE_PATH}}" && \
+            find "{{SRC}}" -maxdepth 1 -type f -exec mv {} "{{DST}}/{{DATE_PATH}}/" \;
+
+
+        # -----------------------------------------------------------------
+        # Архивация АСПД черновиков (${PATH_ARTIFACTS}/aspd)
+        # -----------------------------------------------------------------
+        # Задача: Ночная архивация черновиков АСПД из today в структуру YYYY/MM/DD
+        # Логика: Перемещение всех файлов из рабочей директории today
+        #         в архивную структуру с датой выполнения задачи.
+
+        - name: aspd_nightly_archive_today
+          src: ${PATH_ARTIFACTS}/aspd/today
+          filter: "."
+          dst: ${PATH_ARTIFACTS}/aspd
+          cron: "0 0 * * *" # (Ежедневно в 00:00)
+          date_format: "+%Y/%m/%d"
+          command: |
+            mkdir -p "{{DST}}/{{DATE_PATH}}" && \
+            find "{{SRC}}" -maxdepth 1 -type f -exec mv {} "{{DST}}/{{DATE_PATH}}/" \;
+
+
+    volumes:
+      - ./application/data/artifacts:/data/artifacts
+      - ./file_dispatcher/credentials/network_bridge_key:/credentials/id_rsa:ro
+
+    networks:
+      - internal
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: [
+        "CMD-SHELL",
+        "pgrep supercronic >/dev/null || exit 1"
+      ]
+
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+
+  # -----------------------------------------------------------------------
+  # File Server: доступ к файлам через браузер
+  # -----------------------------------------------------------------------
+
+  file-server:
+    image: filebrowser/filebrowser:v2.63.5
+
+    environment:
+      TZ: ${TIME_ZONE}
+
+      FB_USERNAME: Шторм
+      FB_PASSWORD: $$2a$$10$$yTRqc9Zau57CGi.7b3aFze4FBxnnKCL.1cFdXoRv/SGKeV6fkLh3K
+
+      FB_BASEURL: /
+
+    command: [
+      "--noauth",
+      "--database", "/database/filebrowser.db",
+      "--root", "/srv"
+    ]
+
+    volumes:
+
+      # Системные файлы
+      - ./file_server/data/runtime:/database
+      - ./file_server/data/runtime:/config
+
+      # Директория по умолчанию для сохранения новых файлов
+      - ./file_server/data/content:/srv
+
+      # Сохранённые дампы базы данных приложения Шторм
+      - ./database_archiver/data/artifacts:/srv/database-archives
+
+      # Архив документов созданных в приложении Шторм
+      - ${PATH_ARTIFACTS}:/srv/meteo-documents
+
+    ports:
+      - "3312:80"
+
+    networks:
+      - internal
+
+    restart: unless-stopped
+
+
+# -------------------------------------------------------------------------
+# Сетевая инфраструктура
+# -------------------------------------------------------------------------
+# Используется изолированная внутренняя сеть. Диспетчеру требуется доступ
+# только к локальным ресурсам и сетевому мосту (АСПД) для передачи файлов по SSH/SCP.
+
+networks:
+
+  internal:
+    driver: bridge

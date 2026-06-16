@@ -403,7 +403,7 @@ if(count($mail_strASPD)>0){
 			//	unlink($file);
 
 
-			$fileMove=$dir_aspd.$mail_strASPD[$c];
+			$fileMove=$dir_public.'aspd/today/'.$mail_strASPD[$c];
 			if (!copy($file, $fileMove)) {
 			//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
 				echo "не удалось скопировать $mail_strASPD[$c]...\n";
@@ -451,7 +451,7 @@ if(count($mail_strMOS)>0){
 				//include 'mail54.php';
 			//	unlink($file);
 
-$fileMove=$dir_aspd.$mail_strMOS[$c];
+$fileMove=$dir_public.'aspd/today/'.$mail_strMOS[$c];
 
 
 			if (!copy($file, $fileMove)) {

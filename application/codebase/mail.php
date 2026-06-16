@@ -19,7 +19,8 @@ Content-Type: image/gif;
 --qwerty11--
 ";
 
-    $connect = fsockopen ($server, 925, $errno, $errstr, 30);
+    $smtp_port = getenv('SMTP_PORT') ?: '925';
+    $connect = fsockopen ($server, $smtp_port, $errno, $errstr, 30);
     fputs($connect, "HELO localhost\r\n");
     fputs($connect, "MAIL FROM: $from\n");
     fputs($connect, "RCPT TO: $to\n");
@@ -37,4 +38,4 @@ Content-Type: image/gif;
 if (!$connect) {
     echo "$errstr ($errno)<br />\n";
 }
-?> 
+?>
