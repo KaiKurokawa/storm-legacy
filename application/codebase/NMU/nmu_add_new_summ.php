@@ -526,9 +526,9 @@ echo "33333333";
 				include '../NMU/nmu_report_PDF_new_total.php';
 				$output = "Output";
 
-				$mpdf->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/nmu_daily_' . $id_nmu_contacts . "_" . $number . "_" . date('d-m-Y') . "_" . $name_for_echo . '.pdf', 'F');
+				$mpdf->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/nmu_daily_' . $id_nmu_contacts . "_" . $number . "_" . date('Y-m-d') . "_" . $name_for_echo . '.pdf', 'F');
 
-				echo ' сформирован файл: ' . $dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/nmu_daily_' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . date('d-m-Y') . "_" . $name_for_echo . '.pdf <br><br>';
+				echo ' сформирован файл: ' . $dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/nmu_daily_' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . date('Y-m-d') . "_" . $name_for_echo . '.pdf <br><br>';
 				//}
 				//}
 

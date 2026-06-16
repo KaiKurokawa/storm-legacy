@@ -148,33 +148,33 @@ header('Content-type: text/html; charset=utf-8');
             $d = (string) $xml;
 
             if (!empty($_POST['loadfiles'])) {
-                if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/ufo_regions.xml'))) {
+                if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/ufo_regions.xml'))) {
                     $xml_regions = simplexml_load_file('xml/xml_parts/ufo_regions.xml');
                     echo "<H1 align=center>Загружена информация из файла ufo_ROSTOV</H1>";
                     $files = " ufo_regions.xml ";
                 }
-                if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/ufo_agro.xml'))) {
+                if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/ufo_agro.xml'))) {
                     $xml_agro = simplexml_load_file('xml/xml_parts/ufo_agro.xml');
                     echo "<H1 align=center>Загружена информация из файла ufo_agro</H1>";
                     $files = $files . " ufo_agro.xml ";
                 }
-                if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/ufo_envwaste.xml'))) {
+                if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/ufo_envwaste.xml'))) {
                     $xml_envwaste = simplexml_load_file('xml/xml_parts/ufo_envwaste.xml');
                     echo "<H1 align=center>Загружена информация из файла ufo_envwaste</H1>";
                     $files = $files . " ufo_envwaste.xml ";
                 }
-                if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/ufo_rivers.xml'))) {
+                if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/ufo_rivers.xml'))) {
                     $xml_rivers = simplexml_load_file('xml/xml_parts/ufo_rivers.xml');
                     echo "<H1 align=center>Загружена информация из файла ufo_rivers</H1>";
                     $files = $files . " ufo_rivers.xml ";
                 }
-                if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/ufo_sea.xml'))) {
+                if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/ufo_sea.xml'))) {
                     $xml_sea = simplexml_load_file('xml/xml_parts/ufo_sea.xml');
                     echo "<H1 align=center>Загружена информация из файла ufo_sea</H1>";
                     $files = $files . " ufo_sea.xml ";
                 }
 
-                if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/ufo_synoptic.xml'))) {
+                if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/ufo_synoptic.xml'))) {
                     $xml_synop = simplexml_load_file('xml/xml_parts/ufo_synoptic.xml');
                     echo "<H1 align=center>Загружена информация из файла ufo_synoptic</H1>";
                     $files = $files . " ufo_synoptic.xml ";
@@ -183,7 +183,7 @@ header('Content-type: text/html; charset=utf-8');
                 include 'dbconn.php';
                 $login_user = $_SESSION['login'];
                 $ip = $_SERVER['REMOTE_ADDR'];
-                $data_log = date('Y-m-d-H-i-s');
+                $data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
                 $res_text = "Под учетной записью " . $login_user . " загружены данные из файлов разделов: " . $files;
                 $result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
                 mysql_query($result_log);
@@ -208,15 +208,15 @@ header('Content-type: text/html; charset=utf-8');
 
             //date.timezone;
             date_default_timezone_set("UTC");
-            $date_now = date('d-m-Y');
+            $date_now = date('Y-m-d');
 
             $time_1 = strtotime("-1 day");
             $time1 = strtotime("+1 day");
             $time3 = strtotime("+3 day");
 
-            $date_1 = date("d-m-Y", $time_1);
-            $date1 = date("d-m-Y", $time1);
-            $date3 = date("d-m-Y", $time3);
+            $date_1 = date("Y-m-d", $time_1);
+            $date1 = date("Y-m-d", $time1);
+            $date3 = date("Y-m-d", $time3);
 
             //echo "<br>".$date_1;
 

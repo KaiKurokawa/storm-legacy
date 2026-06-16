@@ -869,7 +869,7 @@ text-align: center;'>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " Сформировано оповещений: $N. Файлы сохранены в директории " . $dir . "/" . $area_send . $number . " <br> Сформировано файлов *.RTF для оповещение через АСПД: " . $aspd_count . " <br> Выбраны получатели: " . $log_reciver . " <br> Текст оповещения: "
 					. $text . " <br> Номер оповещения: " . $number;
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
@@ -902,7 +902,7 @@ text-align: center;'>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " Сформировано оповещений: $N. Файлы сохранены в директории " . $dir . "/" . $area_send . " <br> Сформировано файлов *.RTF для оповещение через АСПД: " . $aspd_count . " <br> Текст оповещения: "
 					. $text . " <br> Номер оповещения: " . $number . " Выбраны получатели: " . $log_reciver;
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";

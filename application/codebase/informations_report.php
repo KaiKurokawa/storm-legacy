@@ -434,7 +434,7 @@ function hideFields(hide){
 			echo "<p><H2> Сформировано оповещение по $N контактам из раздела MOS. Файл сохранен в папке /public/" . $user . "/DONESENIE/" . $number . " </H2></p>";
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "Под учетной записью " . $login_user . " 
 				Сформировано оповещение по $N контактам из раздела MOS Файл сохранен в папке /public/" . $user . "/DONESENIE/" . $number . "/ <br> Текст оповещения: "
 				. $text . " <br> Номер оповещения: " . $number . " Выбраны получатели: " . $name_mos;
@@ -466,7 +466,7 @@ function hideFields(hide){
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "Под учетной записью " . $login_user . " Предпринята безуспешная попытка сформировать документ донесения, т.к. не выбраны получатели <br> Текст оповещения: "
 				. $text . " <br> Номер оповещения: " . $number;
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";

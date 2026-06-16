@@ -42,9 +42,9 @@ echo "<html><head><title>ssi</title><link rel=stylesheet href=style2.css></head>
 
 
 <?php
-$data_log = date('Y-m-d-H-i-s');
+$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 include 'dbconn.php';
-$date_now = date('j-m-y');
+$date_now = date('Y-m-d');
 if (!empty($_POST['edit']) and !empty($_POST['id_edit'])) {
 	//$xml = simplexml_load_file('warning.xml');
 	//$xml = simplexml_load_file('xml/warning.xml');

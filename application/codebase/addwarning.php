@@ -95,7 +95,7 @@ if ((!empty($_POST['chk_user'])) or (($_SESSION[login] == 'agro') or ($_SESSION[
 
 	$chk_user = $_POST['chk_user'];
 
-	$date_now = date('d-m-y');
+	$date_now = date('Y-m-d');
 	$date_ = date('Y-m-d');
 	$date_zavtra = date('Y-m-d', strtotime("+1 day"));
 	if (empty($_POST['updatepost'])) {
@@ -156,7 +156,7 @@ if (!empty($_POST['updatepost'])) {
 	$date_end = $date_end . ' ' . $time_end;
 
 	include 'dbconn.php';
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$data_stamp = date('Y.m.d [H:i]');
 	$result = "INSERT INTO  `warning_active` ( datestamp, date_start, date_end, text, area, user, public) VALUES ('$data_stamp', '$date_start',  '$date_end',  '$warning', '$area', '$chk_user', '0')";
 	$res = mysql_query($result);

@@ -13,7 +13,7 @@ echo "<html><head><title>Отправка email</title><link rel=stylesheet href
 
 
 <?php
-$date = date('d-m-Y H:i');
+$date = date('Y-m-d H:i');
 include 'route.php';
 include 'dbconn.php';
 date_default_timezone_set('Europe/Moscow');
@@ -22,8 +22,8 @@ $mail_list_ASPD = "admin@rostugms.mecom.ru";
 //$mail_list_ASPD="k.tolstor@yandex.ru";
 
 
-//SE $dateFormat = "d-m-Y H:m";
-$dateFormat = "d-m-Y H:i";
+
+$dateFormat = "Y-m-d H:i";
 $chk_dir = $_POST['chk_dir'];
 $areaMOS = $_POST['areaMOS'];
 
@@ -220,7 +220,7 @@ echo "</td></tr></table>";
 
 	$login_user = $_SESSION['login'];
 	$ip = $_SERVER['REMOTE_ADDR'];
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$res_text = "Под учетной записью " . $login_user . " Отправлена рассылка получателям " . $reciver_log . "<br>. Отправлены файлы " . $fail_log . "
 				<br> По следующим почтовым адресам: " . $mail_log;
 	$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";

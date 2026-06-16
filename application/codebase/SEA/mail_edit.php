@@ -21,7 +21,7 @@ echo "<html><head><title>Отправка email</title><link rel=stylesheet href
 </script>
 
 <?php
-$date = date('d-m-Y H:i');
+$date = date('Y-m-d H:i');
 include '../SEA/sea_dbconn.php';
 include '../route.php';
 
@@ -32,8 +32,8 @@ include '../route.php';
 $mail_list_ASPD = "k.tolstor@yandex.ru";
 
 
-//SE $dateFormat = "d-m-Y H:m";
-$dateFormat = "d-m-Y H:i";
+
+$dateFormat = "Y-m-d H:i";
 $chk_dir = $_POST['chk_dir'];
 $id_report = $_POST['id_report'];
 
@@ -190,7 +190,6 @@ if (!empty($_POST['mail_ack'])) {
 	/*
 				$login_user=$_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log=date('Y-m-d-H-i-s');
 				$res_text="Под учетной записью ".$login_user." Отправлена рассылка Navtex ID:$id_report <br>. Текст: ".$text_full."
 				<br> По следующим почтовым адресам: ".$mail_log;
 				$result_log="INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";

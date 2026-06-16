@@ -31,7 +31,7 @@ echo "<html><head><title>Сохранение файлов на локальны
 
 <?php
 echo $filename;
-$dateFormat = 'd-m-Y  H:i';
+$dateFormat = 'Y-m-d H:i';
 include 'route.php';
 include 'dbconn.php';
 $area = $_POST['area'];

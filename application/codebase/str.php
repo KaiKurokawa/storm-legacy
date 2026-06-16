@@ -101,7 +101,7 @@ header("Content-Type: text/html; charset=utf-8");
 
 
 
-		$date_now = date('j-m-Y');
+		$date_now = date('Y-m-d');
 		$date_array_now = explode("-", $date_now);
 		$m_now = $date_array_now[1];
 		$date_v4era = $date_array_now[0] - 1;

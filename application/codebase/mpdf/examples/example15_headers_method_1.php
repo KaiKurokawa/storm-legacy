@@ -15,7 +15,7 @@ $mpdf->defaultfooterfontstyle = B;	/* blank, B, I, or BI */
 $mpdf->defaultfooterline = 1; 	/* 1 to include line below header/above footer */
 
 
-$mpdf->SetHeader('{DATE j-m-Y}|{PAGENO}/{nb}|My document');
+$mpdf->SetHeader('{DATE Y-m-d}|{PAGENO}/{nb}|My document');
 $mpdf->SetFooter('{PAGENO}');	/* defines footer for Odd and Even Pages - placed at Outer margin */
 
 $mpdf->SetFooter(
@@ -33,7 +33,7 @@ $mpdf->SetFooter(
 			'font-size' => '18',	/* gives default */
 		),
 		'R' => array(
-			'content' => 'Printed @ {DATE j-m-Y H:m}',
+			'content' => 'Printed @ {DATE Y-m-d H:m}',
 			'font-family' => 'monospace',
 			'font-style' => '',
 			'font-size' => '10',

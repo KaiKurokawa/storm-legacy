@@ -558,5 +558,5 @@ if (!empty($myrow['name'])) {
 	$sect->writeText('<br><br><br><br><br> Исполнитель:  ' . $myrow['name'], $Font8, $Form0);
 }
 
-$date_now = date('j-m-Y');
+$date_now = date('Y-m-d');
 $rtf->save($dir_public . 'bulletins/today/' . 'SKFO-' . $date_now . '.rtf');

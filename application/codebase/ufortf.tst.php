@@ -592,5 +592,5 @@ if (!empty($myrow['name'])) {
 	$sect->writeText('<br><br><br><br><br> Исполнитель:  ' . $myrow['name'], $Font8, $Forma);
 }
 
-$date_now = date('j-m-Y');
+$date_now = date('Y-m-d');
 $rtf->save($dir_public . 'UFO-' . $date_now . '.rtf');

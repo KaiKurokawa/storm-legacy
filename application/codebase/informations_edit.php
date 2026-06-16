@@ -43,10 +43,10 @@ echo "<html><head><title>Редактирование донесения</title>
 
 
 <?php
-$data_log = date('Y-m-d-H-i-s');
+$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 include 'dbconn.php';
 include 'route.php';
-$date_now = date('d-m-y');
+$date_now = date('Y-m-d');
 if (!empty($_POST['edit']) and !empty($_POST['id_edit'])) {
 	$id = $_POST['id_edit'];
 	$user = $_POST['user'];
@@ -144,7 +144,7 @@ if (!empty($_POST['updatepost'])) {
 
 
 	include 'dbconn.php';
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$result = ("UPDATE `informations` SET `date`='$date', `text`='$text', `type`='$type', `number`='$number' WHERE `id` ='$id'");
 	mysql_query($result);
 

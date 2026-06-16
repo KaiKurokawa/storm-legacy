@@ -877,7 +877,7 @@ if (!empty($_POST['run'])) {
 
 
 		//if ($area_send=='RO'){
-		//	$rtf->out_f($dir.'NMU/'.date('Y').'/'.date('m').'/'.date('d').'/'.$number.'/'.$id_nmu_contacts."_".$id_nmu_area_array[$l]."_".$id_last."_".date('d-m-Y')."_".$name_for_echo.'.rtf');
+		//	$rtf->out_f($dir.'NMU/'.date('Y').'/'.date('m').'/'.date('d').'/'.$number.'/'.$id_nmu_contacts."_".$id_nmu_area_array[$l]."_".$id_last."_".date('Y-m-d')."_".$name_for_echo.'.rtf');
 
 		//		if($template=="wide"){
 		//			include '../NMU/nmu_report_PDF2.php';
@@ -890,15 +890,15 @@ if (!empty($_POST['run'])) {
 		if (!empty($source_string)) {
 			$mpdf_src->SetFooter(date("d.m.Y") . '|{PAGENO}/{nb}|' . $pdf_header . '');
 			include '../NMU/nmu_report_PDF_new_src.php';
-			$mpdf_src->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/src_' . date('d-m-Y') . "_" . $number . '.pdf', 'F');
+			$mpdf_src->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/src_' . date('Y-m-d') . "_" . $number . '.pdf', 'F');
 		}
 		if (!empty($area_string)) {
 			$mpdf_ar->SetFooter(date("d.m.Y") . '|{PAGENO}/{nb}|' . $pdf_header . '');
 			include '../NMU/nmu_report_PDF_new.php';
-			$mpdf_ar->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/ar_' . date('d-m-Y') . "_" . $number . '.pdf', 'F');
+			$mpdf_ar->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/ar_' . date('Y-m-d') . "_" . $number . '.pdf', 'F');
 		}
 
-		//$mpdf->$output($dir.'NMU/'.date('Y').'/'.date('m').'/'.date('d').'/'.$number.'/'.date('d-m-Y')."_".'.pdf', 'F');
+		//$mpdf->$output($dir.'NMU/'.date('Y').'/'.date('m').'/'.date('d').'/'.$number.'/'.date('Y-m-d')."_".'.pdf', 'F');
 
 		echo '<br><br><br><br><H3> Сохранено в ' . $dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/ </H3><br><br>';
 

@@ -402,10 +402,10 @@ while( strpos($text_full,"  ")!==false){
 			include '../SEA/sea_report_PDF.php';
 			$output = "Output";
 
-			$mpdf->$output($dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('d-m-Y') . '.pdf', 'F');
+			$mpdf->$output($dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('Y-m-d') . '.pdf', 'F');
 
 			echo '<H3> Сформирован документ Навтекс</H3><br>
-' . $dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('d-m-Y') . '.pdf <br><br>';
+' . $dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('Y-m-d') . '.pdf <br><br>';
 			//}
 
 
@@ -421,7 +421,7 @@ while( strpos($text_full,"  ")!==false){
 		$login_user = $_SESSION['login'];
 		$ip = $_SERVER['REMOTE_ADDR'];
 		$data_log = date('Y-m-d H:i:s');
-		$res_text = 'Под учетной записью ' . $login_user . ' Сформировано оповещение Навтекс. Файл сохранен в директории ' . $dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('d-m-Y') . '.pdf. <br> Текст оповещения: '
+		$res_text = 'Под учетной записью ' . $login_user . ' Сформировано оповещение Навтекс. Файл сохранен в директории ' . $dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('Y-m-d') . '.pdf. <br> Текст оповещения: '
 			. $text_full . ' <br> Номер оповещения: ' . $org_number;
 		$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('$id_last','$res_text', '$login_user', '$ip', '$data_log')";
 		mysql_query($result_log);

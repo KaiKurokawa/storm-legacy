@@ -198,7 +198,7 @@ span {
           echo "<meta http-equiv='refresh' content='1;URL=admin_log.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
         }
         $ip = $_SERVER['REMOTE_ADDR'];
-        $data_log = date('Y-m-d-H-i-s');
+        $data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
         $res_text = "Выполнен вход под учетной записью " . $myrow['login'];
         $result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('1111','$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
         mysql_query($result_log);

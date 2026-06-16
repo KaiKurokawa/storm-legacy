@@ -25,12 +25,12 @@ $mail_list_ASPD = "Копирование по сети";
 //$mail_list_ASPD="admin@rostugms.mecom.ru";
 //$mail_list_ASPD="k.tolstor@yandex.ru";
 
-$date = date('d-m-Y H:i');
+$date = date('Y-m-d H:i');
 include 'route.php';
 include 'dbconn.php';
 //date_default_timezone_set("UTC");
-//SE $dateFormat = "d-m-Y H:m";
-$dateFormat = "d-m-Y H:i";
+
+$dateFormat = "Y-m-d H:i";
 //$chk_dir = $_POST['chk_dir'];
 $number = $_POST['number'];
 $folder = $_POST['folder'];
@@ -522,7 +522,7 @@ if (!empty($_POST['mail_send'])) {
 
 	echo "</table><br>";
 	$login_user = $_SESSION['login'];
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$html = $html . '</tbody></table>';
 	$output = "Output";
 	include 'mpdf/mpdf.php';

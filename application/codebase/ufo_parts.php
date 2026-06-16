@@ -71,15 +71,15 @@ header('Content-type: text/html; charset=utf-8');
 			'12' => 'Декабря'
 		);
 
-		$date_now = date('d-m-Y');
+		$date_now = date('Y-m-d');
 
 		$time_1 = strtotime("-1 day");
 		$time1 = strtotime("+1 day");
 		$time3 = strtotime("+3 day");
 
-		$date_1 = date("d-m-Y", $time_1);
-		$date1 = date("d-m-Y", $time1);
-		$date3 = date("d-m-Y", $time3);
+		$date_1 = date("Y-m-d", $time_1);
+		$date1 = date("Y-m-d", $time1);
+		$date3 = date("Y-m-d", $time3);
 
 		//echo "<br>".$date_1;
 
@@ -250,7 +250,7 @@ text-align: center;'><br><H3>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " внесены изменения в файл " . $file . ".<br> Заголовок: " . $agro_title . "<br> Текст: " . $agro_text . "<br> После изменений файл имеет дату редактирования:" . date($dateFormat, filemtime($fl));
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('3333','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
@@ -280,7 +280,7 @@ text-align: center;'><br><H3>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " внесены изменения в файл " . $file . ".<br> Заголовок: " . $regions_title . "<br> Текст: " . $regions_text3 . "<br>" . $regions_text4 . "<br> После изменений файл имеет дату редактирования:" . date($dateFormat, filemtime($fl));
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('3333','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
@@ -321,7 +321,7 @@ text-align: center;'><br><H3>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " внесены изменения в файл " . $file . ".<br>Текст: " . $synop_text0 . "<br>" . $synop_text1 . "<br>" . $synop_text2 . "<br>" . $synop_warning . "<br> После изменений файл имеет дату редактирования:" . date($dateFormat, filemtime($fl));
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('3333','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
@@ -352,7 +352,7 @@ text-align: center;'><br><H3>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " внесены изменения в файл " . $file . ".<br> Заголовок: " . $rivers_title . "<br> Текст: " . $rivers_text . "<br>" . $rivers_warning . "<br> После изменений файл имеет дату редактирования:" . date($dateFormat, filemtime($fl));
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('3333','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
@@ -413,7 +413,7 @@ text-align: center;'><br><H3>";
 
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " внесены изменения в файл " . $file . ".<br>--Раздел обзора состояния морей-- Заголовок: " . $seareport_title . "<br> Текст: " . $seareport_text . "<br>" . $rivers_warning . "<br> --Раздел прогноза погоды и состояния морей-- Заголовок: " . $seaforecast_title . "<br> Текст: " . $seaforecast_text0 . "<br>" . $seaforecast_text1 . "<br>" . $seaforecast_text2 . "<br>После изменений файл имеет дату редактирования:" . date($dateFormat, filemtime($fl));
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('3333','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
@@ -442,7 +442,7 @@ text-align: center;'><br><H3>";
 				echo "</table>";
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " внесены изменения в файл " . $file . ".<br> Заголовок: " . $envwaste_title . "<br> Текст: " . $envwaste_text0 . "<br>" . $envwaste_text1 . "<br> После изменений файл имеет дату редактирования:" . date($dateFormat, filemtime($fl));
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('3333','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);

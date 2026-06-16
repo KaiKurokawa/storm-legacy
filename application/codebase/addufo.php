@@ -66,7 +66,7 @@ header('Content-type: text/html; charset=utf-8');
 
 
 		date_default_timezone_set("UTC");
-		$date_now = date('j-m-Y');
+		$date_now = date('Y-m-d');
 		$date_array_now = explode("-", $date_now);
 		$m_now = $date_array_now[1];
 
@@ -75,7 +75,7 @@ header('Content-type: text/html; charset=utf-8');
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "UFO. Под учетной записью " . $login_user . " сохранен предварительный отчет раздела UFO";
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
 			mysql_query($result_log);
@@ -600,7 +600,7 @@ header('Content-type: text/html; charset=utf-8');
 			include 'route.php';
 			$release = $_POST['release'];
 			$signature = $_POST['signature'];
-			$date = date('j-m-Y');
+			$date = date('Y-m-d');
 			$file = 'xml/ufotest.xml';
 			$newfile = $dir_public . 'ufo.xml';
 			$release_ex = explode("-", $release);
@@ -673,7 +673,7 @@ header('Content-type: text/html; charset=utf-8');
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "UFO. Под учетной записью " . $login_user . " раздел UFO отправлен на публикацию без формирования бюллетеня. Номер публикации: " . $release;
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
 			mysql_query($result_log);
@@ -685,7 +685,7 @@ header('Content-type: text/html; charset=utf-8');
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "UFO. Под учетной записью " . $login_user . " сформирован бюллетень";
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
 			mysql_query($result_log);
@@ -694,7 +694,7 @@ header('Content-type: text/html; charset=utf-8');
 		if (isset($_POST['publicrtf'])) {
 			include 'route.php';
 			$release = $_POST['release'];
-			$date = date('j-m-Y');
+			$date = date('Y-m-d');
 			$file = 'xml/ufotest.xml';
 			$newfile = $dir_public . 'ufo.xml';
 			$release_ex = explode("-", $release);
@@ -761,7 +761,7 @@ header('Content-type: text/html; charset=utf-8');
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "UFO. Под учетной записью " . $login_user . " раздел UFO отправлен на публикацию с формированием бюллетеня. Номер публикации: " . $release;
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
 			mysql_query($result_log);
@@ -780,7 +780,7 @@ header('Content-type: text/html; charset=utf-8');
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "UFO. Под учетной записью " . $login_user . " Бюллетень сформирован и сохранен в сетевой папке<br> Публикация готова к согласованию";
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
 			mysql_query($result_log);

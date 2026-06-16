@@ -98,33 +98,33 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			if (!empty($_POST['loadfiles'])) {
-				/*SE20180707	if (date('d-m-Y')==date('d-m-Y', filemtime('xml/xml_parts/skfo_regions.xml'))){
+				/*SE20180707	if (date('Y-m-d')==date('Y-m-d', filemtime('xml/xml_parts/skfo_regions.xml'))){
 	$xml_regions =simplexml_load_file('xml/xml_parts/skfo_regions.xml');
 	echo "<H1 align=center>Загружена информация из файла skfo_regions</H1>";
 	}
 */
-				if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/skfo_agro.xml'))) {
+				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_agro.xml'))) {
 					$xml_agro = simplexml_load_file('xml/xml_parts/skfo_agro.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_agro</H1>";
 					$files = " skfo_agro.xml ";
 				}
-				if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/skfo_envwaste.xml'))) {
+				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_envwaste.xml'))) {
 					$xml_envwaste = simplexml_load_file('xml/xml_parts/skfo_envwaste.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_envwaste</H1>";
 					$files = $files . " skfo_envwaste.xml ";
 				}
-				if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/skfo_rivers.xml'))) {
+				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_rivers.xml'))) {
 					$xml_rivers = simplexml_load_file('xml/xml_parts/skfo_rivers.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_rivers</H1>";
 					$files = $files . " skfo_rivers.xml ";
 				}
-				if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/skfo_sea.xml'))) {
+				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_sea.xml'))) {
 					$xml_sea = simplexml_load_file('xml/xml_parts/skfo_sea.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_sea</H1>";
 					$files = $files . " skfo_sea.xml ";
 				}
 
-				if (date('d-m-Y') == date('d-m-Y', filemtime('xml/xml_parts/skfo_synoptic.xml'))) {
+				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_synoptic.xml'))) {
 					//SE20180707	$xml_synop =simplexml_load_file('xml/xml_parts/skfo_synoptic.xml');
 					$xml_regions = simplexml_load_file('xml/xml_parts/skfo_synoptic.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_synoptic</H1>";
@@ -134,7 +134,7 @@ header('Content-type: text/html; charset=utf-8');
 				include 'dbconn.php';
 				$login_user = $_SESSION['login'];
 				$ip = $_SERVER['REMOTE_ADDR'];
-				$data_log = date('Y-m-d-H-i-s');
+				$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 				$res_text = "Под учетной записью " . $login_user . " загружены данные из файлов разделов: " . $files;
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('4444','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
@@ -159,14 +159,14 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			date_default_timezone_set("UTC");
-			$date_now = date('d-m-Y');
+			$date_now = date('Y-m-d');
 			$time_1 = strtotime("-1 day");
 			$time1 = strtotime("+1 day");
 			$time3 = strtotime("+3 day");
 
-			$date_1 = date("d-m-Y", $time_1);
-			$date1 = date("d-m-Y", $time1);
-			$date3 = date("d-m-Y", $time3);
+			$date_1 = date("Y-m-d", $time_1);
+			$date1 = date("Y-m-d", $time1);
+			$date3 = date("Y-m-d", $time3);
 
 			//echo "<br>".$date_1;
 

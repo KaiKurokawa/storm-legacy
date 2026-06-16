@@ -420,7 +420,7 @@ text-align: center;'>";
 
 
 						//if ($area_send=='RO'){
-						$rtf->out_f($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . $id_last . "_" . date('d-m-Y') . "_" . $name_for_echo . '.rtf');
+						$rtf->out_f($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . $id_last . "_" . date('Y-m-d') . "_" . $name_for_echo . '.rtf');
 
 						//		if($template=="wide"){
 						//			include '../NMU/nmu_report_PDF2.php';
@@ -430,9 +430,9 @@ text-align: center;'>";
 						//		}
 						$output = "Output";
 
-						$mpdf->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . $id_last . "_" . date('d-m-Y') . "_" . $name_for_echo . '.pdf', 'F');
+						$mpdf->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . $id_last . "_" . date('Y-m-d') . "_" . $name_for_echo . '.pdf', 'F');
 
-						echo ' сформирован файл: ' . $dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . $id_last . "_" . date('d-m-Y') . "_" . $name_for_echo . '.rtf/.pdf <br><br>';
+						echo ' сформирован файл: ' . $dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . $id_last . "_" . date('Y-m-d') . "_" . $name_for_echo . '.rtf/.pdf <br><br>';
 						//}
 					}
 				}

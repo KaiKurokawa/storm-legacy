@@ -111,7 +111,7 @@ header('Content-type: text/html; charset=utf-8');
 
 
 
-				$date_now = date('j-m-Y');
+				$date_now = date('Y-m-d');
 				$date_array_now = explode("-", $date_now);
 				$m_now = $date_array_now[1];
 				$date_v4era = $date_array_now[0] - 1;
@@ -466,7 +466,7 @@ header('Content-type: text/html; charset=utf-8');
 			include 'route.php';
 			include 'dbconn.php';
 
-			$date = date('j-m-Y');
+			$date = date('Y-m-d');
 			$file_ufo = 'xml/ufo_done.xml';
 			$newfile = $dir_public . 'ufo.xml';
 
@@ -574,7 +574,7 @@ header('Content-type: text/html; charset=utf-8');
 			include 'route.php';
 			include 'dbconn.php';
 
-			$date = date('j-m-Y');
+			$date = date('Y-m-d');
 			$file_ufo = 'xml/ufo_done.xml';
 			$newfile = $dir_public . 'ufo.xml';
 

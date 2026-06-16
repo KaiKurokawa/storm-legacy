@@ -21,7 +21,7 @@ echo "<html><head><title>Удаление файлов</title><link rel=styleshe
 </script>
 
 <?php
-$dateFormat = 'd-m-Y  H:i';
+$dateFormat = 'Y-m-d H:i';
 include 'route.php';
 $area = $_POST['area'];
 //$area=$area."MOS/";
@@ -72,7 +72,7 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='' method=POST>
 						$id=$id[0];
 						$fl=$dir.$area.$file;
 						$size_mb=intval(filesize($fl)/1024);
-                        $grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'>".$file."</td><td style= 'background: #5D6D7E; height: 10px;'><i> ".date('d-m-Y  H:i', filemtime($fl))."</td><td style= 'background: #5D6D7E; height: 10px;'>".$size_mb." КБ</td></tr>";
+                        $grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'>".$file."</td><td style= 'background: #5D6D7E; height: 10px;'><i> ".date('Y-m-d H:i', filemtime($fl))."</td><td style= 'background: #5D6D7E; height: 10px;'>".$size_mb." КБ</td></tr>";
 
                 }
 				}
@@ -98,7 +98,7 @@ if (isset($_POST['delite_files'])) {
 	include 'dbconn.php';
 	$login_user = $_SESSION['login'];
 	$ip = $_SERVER['REMOTE_ADDR'];
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$res_text = "Под учетной записью " . $login_user . " в каталоге " . $area . " <br> выполнено удаление файлов " . $files;
 	$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
 	mysql_query($result_log);

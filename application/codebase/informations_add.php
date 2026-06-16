@@ -92,7 +92,7 @@ text-align: center;'><caption><tr></tr></caption>";
 if ((!empty($_POST['chk_user'])) or (($_SESSION[login] == 'agro') or ($_SESSION['login'] == 'rostov') or ($_SESSION['login'] == 'rivers') or ($_SESSION[login] == 'sea') or ($_SESSION['login'] == 'envwaste'))) {
 
 
-	$date_now = date('d-m-y');
+	$date_now = date('Y-m-d');
 	$date_ = date('Y-m-d');
 	if (empty($_POST['inf_add'])) {
 		echo "<H2><p style= 'text-align: left; padding-left: 5%; padding-right: 5%;'>Добавление донесения</p></H2>";
@@ -140,7 +140,7 @@ if (!empty($_POST['inf_add'])) {
 	$chk_user = $_POST['chk_user'];
 
 	include 'dbconn.php';
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$result = "INSERT INTO  `informations` ( date, number, type, text, user) VALUES ('$date',  '$number',  '$type', '$text', '$chk_user')";
 	$res = mysql_query($result);
 

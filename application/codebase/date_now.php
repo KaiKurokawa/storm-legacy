@@ -19,7 +19,7 @@ $monthes = array(
 
 //date.timezone;
 date_default_timezone_set("UTC");
-$date_now = date('d-m-Y');
+$date_now = date('Y-m-d');
 
 
 $date_array_now = explode("-", $date_now);

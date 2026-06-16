@@ -7,9 +7,9 @@ $html = '
 
 <!--mpdf
 <pageheader name="odds" content-right="My document" header-style-right="color: #880000; font-style: italic;" line="1" />
-<pageheader name="evens" content-right="{DATE j-m-Y}" content-center="{PAGENO}/{nb}" header-style="color: #880000; font-style: italic;" />
+<pageheader name="evens" content-right="{DATE Y-m-d}" content-center="{PAGENO}/{nb}" header-style="color: #880000; font-style: italic;" />
 <pagefooter name="odds" content-right="Odd Footer" footer-style-right="color: #880000; font-style: italic;" line="1" />
-<pagefooter name="evens" content-right="{DATE j-m-Y}" content-center="{PAGENO}/{nb}" footer-style="color: #880000; font-style: italic;" />
+<pagefooter name="evens" content-right="{DATE Y-m-d}" content-center="{PAGENO}/{nb}" footer-style="color: #880000; font-style: italic;" />
 
 <pageheader name="display" content-center="New header called Display" header-style="color: #000088; font-weight: bold;" />
 mpdf-->

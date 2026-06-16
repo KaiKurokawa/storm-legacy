@@ -23,13 +23,13 @@ echo "<html><head><title>Отправка email</title><link rel=stylesheet href
 
 
 <?php
-$date = date('d-m-Y H:i');
+$date = date('Y-m-d H:i');
 include '../route.php';
 include '../dbconn.php';
 //date_default_timezone_set("UTC");
 
-//SE $dateFormat = "d-m-Y H:m";
-$dateFormat = "d-m-Y H:i";
+
+$dateFormat = "Y-m-d H:i";
 $chk_dir = $_POST['chk_dir'];
 $areaMOS = $_POST['areaMOS'];
 

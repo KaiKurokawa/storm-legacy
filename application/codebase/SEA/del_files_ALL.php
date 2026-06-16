@@ -11,7 +11,7 @@ echo "<html><head><title>Удаление файлов</title><link rel=styleshe
 
 
 <?php
-$dateFormat = 'd-m-Y  H:i';
+$dateFormat = 'Y-m-d H:i';
 include 'route.php';
 $area = $_POST['area'];
 
@@ -60,7 +60,7 @@ if (isset($_POST['delite_files'])) {
 	include 'dbconn.php';
 	$login_user = $_SESSION['login'];
 	$ip = $_SERVER['REMOTE_ADDR'];
-	$data_log = date('Y-m-d-H-i-s');
+	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$res_text = "Под учетной записью " . $login_user . " в каталоге " . $area . " <br> выполнено удаление файлов " . $files;
 	$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
 	mysql_query($result_log);

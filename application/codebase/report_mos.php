@@ -452,7 +452,7 @@ function hideFields(hide){
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
-			$data_log = date('Y-m-d-H-i-s');
+			$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 			$res_text = "Под учетной записью " . $login_user . " Сформировано оповещение под номером " . $number . ", по $count_mos контактам из раздела MOS. Файл сохранен в папке /public/" . $_SESSION['login'] . "/MOS/<br> 
 				Текст оповещения: " . $text_mos . " <br> Выбраны получатели: " . $name_mos;
 			$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";

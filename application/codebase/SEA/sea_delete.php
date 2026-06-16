@@ -15,7 +15,7 @@ $data_log = date('Y-m-d H:i:s');
 include '../SEA/sea_dbconn.php';
 include '../route.php';
 
-$date_now = date('j-m-y');
+$date_now = date('Y-m-d');
 
 
 if (!empty($_POST['id_delete'])) {

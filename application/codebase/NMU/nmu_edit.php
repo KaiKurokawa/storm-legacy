@@ -14,7 +14,7 @@ echo "<html><head><title>Удаление НМУ</title><link rel=stylesheet hre
 $data_log = date('Y-m-d H:i:s');
 include '../dbconn.php';
 include '../route.php';
-$date_now = date('j-m-y');
+$date_now = date('Y-m-d');
 
 if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 	//$xml = simplexml_load_file('warning.xml');

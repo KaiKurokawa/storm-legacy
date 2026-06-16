@@ -1,7 +1,7 @@
 <?php
 date_default_timezone_set("UTC");
-//SE $dateFormat = "d-m-Y H:m";
-$dateFormat = "d-m-Y H:i";
+
+$dateFormat = "Y-m-d H:i";
 
 $mtime = filemtime($f);
 
@@ -21,9 +21,9 @@ $fl = "xml/xml_parts/" . $file;
 if ($file == "ufo_regions.xml") {
 	$file = "ufo_ROSTOV.xml";
 }
-if (date('d-m-Y') !== date('d-m-Y', filemtime($fl))) {
+if (date('Y-m-d') !== date('Y-m-d', filemtime($fl))) {
 	echo "<tr><td style= 'background: Crimson;'> Файл $file</td><td style= 'background: Crimson;'>Изменен: " . date($dateFormat, filemtime($fl)) . "</td></tr>";
 }
-if (date('d-m-Y') == date('d-m-Y', filemtime($fl))) {
+if (date('Y-m-d') == date('Y-m-d', filemtime($fl))) {
 	echo "<tr><td style= 'background: LimeGreen;'>Файл $file</td><td style= 'background: LimeGreen;'> Изменен: " . date($dateFormat, filemtime($fl)) . "</td></tr>";
 }
