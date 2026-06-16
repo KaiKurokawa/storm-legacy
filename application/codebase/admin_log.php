@@ -32,7 +32,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<a href='/skfo_parts.php'>Раздел СКФО</a>";
 			}
 			if (($_SESSION['access'] !== "agro") and ($_SESSION['access'] !== "synop") and ($_SESSION['access'] !== "rivers")) {
-				echo "<a href='/main.php'>Согласование отчетов ЮФО и СКФО</a>";
 				echo "<a href='/ufo.php'>Новый выпуск по ЮФО</a>";
 				echo "<a href='/skfo.php'>Новый выпуск по СКФО</a>";
 				echo "<a href='/warning.php'>Опасные явления</a>";

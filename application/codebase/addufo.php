@@ -26,7 +26,6 @@ header('Content-type: text/html; charset=utf-8');
 		</H3>
 		<br>
 		<H4>
-			<a href="/main.php">Согласование отчетов ЮФО и СКФО</a>
 			<a href="/ufo.php">Новый выпуск по ЮФО</a>
 			<a href="/skfo.php">Новый выпуск по СКФО</a>
 			<a href="/warning.php">Опасные явления</a>
