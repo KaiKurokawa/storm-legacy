@@ -261,9 +261,9 @@ class PHPRtfLite_DocHead_Note
     public function getContent()
     {
         $content = self::getNumberingTypeAsRtf($this->_footnoteNumberingType) . ' '
-                 . self::getNumberingTypeAsRtf($this->_endnoteNumberingType, '\aftnn') . ' '
-                 . '\ftnstart' . $this->_footnoteStartNumber . ' '
-                 . '\aftnstart' . $this->_endnoteStartNumber . ' ';
+            . self::getNumberingTypeAsRtf($this->_endnoteNumberingType, '\aftnn') . ' '
+            . '\ftnstart' . $this->_footnoteStartNumber . ' '
+            . '\aftnstart' . $this->_endnoteStartNumber . ' ';
 
         if ($this->_footnoteRestartEachPage) {
             $content .= '\ftnrstpg ';
@@ -274,5 +274,4 @@ class PHPRtfLite_DocHead_Note
 
         return $content;
     }
-
 }

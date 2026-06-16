@@ -1,6 +1,6 @@
 <?php
 session_start();
-if(!isset($_SESSION['login'])){
+if (!isset($_SESSION['login'])) {
 	header("Location: index.php");
 }
 //header('Content-type: text/html; charset=utf-8');
@@ -26,23 +26,23 @@ $config['smtp_charset'] = 'utf-8';	//кодировка сообщений. (win
 $config['smtp_from'] = 'oper-ugms@skgmc';
 //$config['smtp_from'] = 'synoptic@skgmc';
 //$config['smtp_email'] = 'k.tolstor@yandex.ru'; 
-$config['smtp_email'] = 'oper-ugms@skgmc'; 
+$config['smtp_email'] = 'oper-ugms@skgmc';
 //$user_email='synoptic@skgmc'; 
 //$config['email_to']= "k.tolstor@yandex.ru, a.tsvetov93@gmail.com"; 
 
 //$config['email_to']= 'a.tsvetov93@gmail.com';
 
 //$config['email_to']= 'kostyan_76@rambler.ru';
-$config['email_to']= $to;
+$config['email_to'] = $to;
 //$config['email_to']= 'k.tolstor@yandex.ru kostyan_76@rambler.ru';
 
 
-$subject = "Донесение о неблагоприятных метео условиях"; 
+$subject = "Донесение о неблагоприятных метео условиях";
 
-$message ="Подтвердите получение.
+$message = "Подтвердите получение.
 
-Ростовский гидрометцентр "." 
-ФГБУ Северо-Кавказское УГМС";//.$mail_array[$x]; 
+Ростовский гидрометцентр " . " 
+ФГБУ Северо-Кавказское УГМС"; //.$mail_array[$x]; 
 // текст сообщения, здесь вы можете вставлять таблицы, рисунки, заголовки, оформление цветом и т.п.
 
 //$filename = $file_str[$c];
@@ -57,43 +57,42 @@ $filepath = $file;
 
 //исьмо с вложением состоит из нескольких частей, которые разделяются разделителем
 
-$boundary = "--".md5(uniqid(time())); 
+$boundary = "--" . md5(uniqid(time()));
 // генерируем разделитель
 
-$mailheaders = "MIME-Version: 1.0;\r\n"; 
-$mailheaders .="Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n"; 
+$mailheaders = "MIME-Version: 1.0;\r\n";
+$mailheaders .= "Content-Type: multipart/mixed; boundary=\"$boundary\"\r\n";
 // разделитель указывается в заголовке в параметре boundary 
 
-$mailheaders .= "From: $user_email <".$config['smtp_email'].">\r\n"; 
+$mailheaders .= "From: $user_email <" . $config['smtp_email'] . ">\r\n";
 //$mailheaders .= "To: ".$config['email_to']; 
-$mailheaders .= "To: ".$config['email_to']."\r\n"; 
+$mailheaders .= "To: " . $config['email_to'] . "\r\n";
 //$mailheaders .= "Cc: ".$config['email_to2']."\r\n";
 //$mailheaders .="Subject: =?utf-8?Q?".str_replace("+","_",str_replace("%","=",urlencode(''.$subject.'')));
-$mailheaders .="Subject: =?utf-8?Q?".str_replace("+","_",str_replace("%","=",urlencode(''.$subject.'')))."?=\r\n";
-$multipart = "--$boundary\r\n"; 
+$mailheaders .= "Subject: =?utf-8?Q?" . str_replace("+", "_", str_replace("%", "=", urlencode('' . $subject . ''))) . "?=\r\n";
+$multipart = "--$boundary\r\n";
 $multipart .= "Content-Type: text/plain; charset=utf-8\r\n";
-$multipart .= "Content-Transfer-Encoding: base64\r\n";    
+$multipart .= "Content-Transfer-Encoding: base64\r\n";
 $multipart .= "\r\n";
 $multipart .= chunk_split(base64_encode($message));
 
 // первая часть само сообщение
- 
+
 // Закачиваем файл 
-	$fp = fopen($filepath,"r"); 
-		if (!$fp) 
-		{ 
-			print "Не удается открыть файл $filepath"; 
-			exit(); 
-		} 
-$file = fread($fp, filesize($filepath)); 
-fclose($fp); 
+$fp = fopen($filepath, "r");
+if (!$fp) {
+	print "Не удается открыть файл $filepath";
+	exit();
+}
+$file = fread($fp, filesize($filepath));
+fclose($fp);
 // чтение файла
 
 
-$message_part = "\r\n--$boundary\r\n"; 
-$message_part .= "Content-Type: application/octet-stream; name=\"$filename\"\r\n";  
-$message_part .= "Content-Transfer-Encoding: base64\r\n"; 
-$message_part .= "Content-Disposition: attachment; filename=\"$filename\"\r\n"; 
+$message_part = "\r\n--$boundary\r\n";
+$message_part .= "Content-Type: application/octet-stream; name=\"$filename\"\r\n";
+$message_part .= "Content-Transfer-Encoding: base64\r\n";
+$message_part .= "Content-Disposition: attachment; filename=\"$filename\"\r\n";
 $message_part .= "\r\n";
 $message_part .= chunk_split(base64_encode($file));
 $message_part .= "\r\n--$boundary--\r\n";
@@ -107,30 +106,35 @@ $multipart .= $message_part;
 
 
 if (!function_exists('get_data')) {
-   function get_data($smtp_conn)
+	function get_data($smtp_conn)
 	{
-		$data="";
-		while($str = fgets($smtp_conn,515))
-			{
-				$data .= $str;
-				if(substr($str,3,1) == " ") { break; }
+		$data = "";
+		while ($str = fgets($smtp_conn, 515)) {
+			$data .= $str;
+			if (substr($str, 3, 1) == " ") {
+				break;
 			}
+		}
 		return $data;
 	}
-} 
+}
 
 
 $smtp_conn = fsockopen($config['smtp_host'], $config['smtp_port'], $errno, $errstr, 30);
 //$smtp_conn = fsockopen($config['smtp_host'],"127.0.0.1", 925, $errno, $errstr, 30);
-	if(!$smtp_conn) {print "соединение с серверов не прошло"; fclose($smtp_conn); exit;}
-	$data = get_data($smtp_conn);
-	
+if (!$smtp_conn) {
+	print "соединение с серверов не прошло";
+	fclose($smtp_conn);
+	exit;
+}
+$data = get_data($smtp_conn);
+
 //	fputs($smtp_conn,"EHLO localhost\r\n");
-	fputs($smtp_conn,"HELO localhost\r\n");
+fputs($smtp_conn, "HELO localhost\r\n");
 usleep(200000);
 //	$code = substr(get_data($smtp_conn),0,3000);
 //	if($code != 250) {print "ошибка приветсвия EHLO"; fclose($smtp_conn); exit;}
-	
+
 /*	fputs($smtp_conn,"AUTH LOGIN\r\n");
 	$code = substr(get_data($smtp_conn),0,3000);
 	if($code != 334) {print "сервер не разрешил начать авторизацию"; fclose($smtp_conn); exit;}
@@ -145,32 +149,32 @@ usleep(200000);
 //	$code = substr(get_data($smtp_conn),0,3000);
 //	if($code != 235) {print "не правильный пароль"; fclose($smtp_conn); exit;}
 
-	fputs($smtp_conn,"MAIL FROM: ".$config['smtp_username']."\r\n");
+fputs($smtp_conn, "MAIL FROM: " . $config['smtp_username'] . "\r\n");
 usleep(200000);
 //	$code = substr(get_data($smtp_conn),0,3000);
 //	if($code != 250) {print "сервер отказал в команде MAIL FROM"; fclose($smtp_conn); exit;}
 
 //	fputs($smtp_conn,"RCPT TO:".$config['email_to']);
-	fputs($smtp_conn,"RCPT TO:".$config['email_to']."\r\n");
+fputs($smtp_conn, "RCPT TO:" . $config['email_to'] . "\r\n");
 usleep(200000);
 //	$code = substr(get_data($smtp_conn),0,3000);
 //	if($code != 250 AND $code != 251) {print "Сервер не принял команду RCPT TO"; fclose($smtp_conn); exit;}
 
-	fputs($smtp_conn,"DATA\r\n");
+fputs($smtp_conn, "DATA\r\n");
 usleep(200000);
 //	$code = substr(get_data($smtp_conn),0,3000);
 //	if($code != 354) {print "сервер не принял DATA"; fclose($smtp_conn); exit;}
 
 //	fputs($smtp_conn,$mailheaders."\r\n".$multipart."\r\n"."\r\n");
-	fputs($smtp_conn,$mailheaders."\r\n".$multipart."\r\n.\r\n");
+fputs($smtp_conn, $mailheaders . "\r\n" . $multipart . "\r\n.\r\n");
 usleep(200000);
 //	$code = substr(get_data($smtp_conn),0,3000);
-	
+
 //	if($code != 250) {print "ошибка отправки письма"; fclose($smtp_conn); exit;}
 
-	fputs($smtp_conn,"QUIT\r\n");
+fputs($smtp_conn, "QUIT\r\n");
 usleep(200000);
-	fclose($smtp_conn);
+fclose($smtp_conn);
 usleep(200000);
 
 //sleep(3);

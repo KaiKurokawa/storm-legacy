@@ -43,5 +43,4 @@ class PHPRtfLite_Table_Nested extends PHPRtfLite_Table
             $this->renderRowCells($row);
         }
     }
-
 }

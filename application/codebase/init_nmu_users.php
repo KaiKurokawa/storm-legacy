@@ -16,12 +16,12 @@ if (!mysql_query($sql)) {
 }
 
 $users = [
-    array('О.Б. Божанова','admin','RO'),
-    array('О.А. Грищенко','user','RO'),
-    array('Н.А. Деревянко','user','RO'),
-    array('Е.В. Царалунга','user','RO'),
-    array('И.А. Горохова','user','RO'),
-    array('О.Г. Чупрова','user','RO')
+    array('О.Б. Божанова', 'admin', 'RO'),
+    array('О.А. Грищенко', 'user', 'RO'),
+    array('Н.А. Деревянко', 'user', 'RO'),
+    array('Е.В. Царалунга', 'user', 'RO'),
+    array('И.А. Горохова', 'user', 'RO'),
+    array('О.Г. Чупрова', 'user', 'RO')
 ];
 
 foreach ($users as $u) {
@@ -34,4 +34,3 @@ foreach ($users as $u) {
 }
 
 echo "OK: таблица signature_nmu создана и заполнена";
-?>

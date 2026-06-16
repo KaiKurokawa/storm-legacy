@@ -27,9 +27,9 @@
 /** THEME
 ===================================*/
 .bxslider {
-	left:1px;
-	margin-left:-1px;
-	position:relative;
+	left: 1px;
+	margin-left: -1px;
+	position: relative;
 }
 
 .bx-wrapper .bx-pager,
@@ -37,7 +37,7 @@
 	position: absolute;
 	bottom: -30px;
 	width: 100%;
-	display:none;
+	display: none;
 }
 
 /* LOADER */
@@ -95,6 +95,7 @@
 	right: 24px;
 	background: url(images/controls.png) no-repeat 0 -25px;
 }
+
 .bx-wrapper .bx-next {
 	right: 0;
 	background: url(images/controls.png) no-repeat -24px -25px;
@@ -117,6 +118,7 @@
 	text-indent: -9999px;
 	z-index: 9999;
 }
+
 /*
 .bx-wrapper .bx-prev {
 	left: 10px;

@@ -89,5 +89,4 @@ class PHPRtfLite_Writer_String implements PHPRtfLite_Writer_Interface
         }
         $this->_content .= $data;
     }
-
 }

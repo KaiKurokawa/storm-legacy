@@ -110,5 +110,4 @@ class PHPRtfLite_Table_Column
     {
         return $this->_columnIndex;
     }
-
 }

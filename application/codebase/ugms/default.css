@@ -16,23 +16,25 @@ body {
 	color: #40ACC7;
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
 	font-weight: normal;
 }
 
-h2 {
-}
+h2 {}
 
-h3 {
-}
+h3 {}
 
-p, blockquote, ul, ol {
+p,
+blockquote,
+ul,
+ol {
 	margin-bottom: 1.5em;
 	text-align: justify;
 }
 
-p {
-}
+p {}
 
 blockquote {
 	margin-left: 3em;
@@ -42,15 +44,13 @@ ul {
 	margin-left: 3em;
 }
 
-ul li {
-}
+ul li {}
 
 ol {
 	margin-left: 3em;
 }
 
-ol li {
-}
+ol li {}
 
 a {
 	color: #FF7700;
@@ -60,13 +60,11 @@ a:hover {
 	text-decoration: none;
 }
 
-img {
-}
+img {}
 
 /* Boxed Style */
 
-.boxed {
-}
+.boxed {}
 
 .boxed .title {
 	padding: 5px 0 5px 20px;
@@ -121,13 +119,14 @@ img {
 	font-size: x-small;
 }
 
-.post .meta p {
-}
+.post .meta p {}
 
-.post .story {
-}
+.post .story {}
 
-.post .story p, .post .story blockquote, .post .story ul, .post .story ol {
+.post .story p,
+.post .story blockquote,
+.post .story ul,
+.post .story ol {
 	line-height: 180%;
 }
 
@@ -175,8 +174,7 @@ img {
 	border: 5px solid #40ACC7;
 }
 
-#extra {
-}
+#extra {}
 
 /* Content > Main */
 
@@ -185,18 +183,15 @@ img {
 	width: 505px;
 }
 
-#main a {
-}
+#main a {}
 
 /* Content > Main > Welcome */
 
-#welcome {
-}
+#welcome {}
 
 /* Content > Main > Example */
 
-#example {
-}
+#example {}
 
 /* Content > Sidebar */
 
@@ -206,16 +201,13 @@ img {
 	background: url(images/img04.gif) no-repeat;
 }
 
-#sidebar a {
-}
+#sidebar a {}
 
 /* Content > Sidebar > Login */
 
-#login {
-}
+#login {}
 
-#login form {
-}
+#login form {}
 
 #login fieldset {
 	border: none;
@@ -237,7 +229,8 @@ img {
 	font-family: Verdana, Arial, Helvetica, sans-serif;
 }
 
-#inputtext1, #inputtext2 {
+#inputtext1,
+#inputtext2 {
 	color: #40ACC7;
 }
 
@@ -271,15 +264,15 @@ img {
 	color: #40ACC7;
 }
 
-#menu a:hover, #menu .active a {
+#menu a:hover,
+#menu .active a {
 	background-image: url(images/img05.gif);
 	color: #FF7700;
 }
 
 /* Content > Sidebar > Updates*/
 
-#updates {
-}
+#updates {}
 
 #updates ul {
 	margin: 0;
@@ -312,10 +305,8 @@ img {
 
 /* Footer > Legal */
 
-#legal {
-}
+#legal {}
 
 /* Footer > Links */
 
-#links {
-}
+#links {}

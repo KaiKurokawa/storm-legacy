@@ -1,10 +1,9 @@
 <?php
 include 'route.php';
-if($x==1){
+if ($x == 1) {
 	$xml = simplexml_load_file('xml/skfo_done.xml');
-}
-else{
-$xml = simplexml_load_file($dir_public . 'skfo.xml');
+} else {
+	$xml = simplexml_load_file($dir_public . 'skfo.xml');
 }
 $xml_table = simplexml_load_file('xml/table-skfo.xml');
 require_once './lib/PHPRtfLite.php';
@@ -13,7 +12,7 @@ require_once './lib/PHPRtfLite.php';
 PHPRtfLite::registerAutoloader();
 // rtf document instance
 $rtf = new PHPRtfLite();
-$rtf -> setCharset ( 'UTF-8' );
+$rtf->setCharset('UTF-8');
 $parGreyCenter = new PHPRtfLite_ParFormat(PHPRtfLite_ParFormat::TEXT_ALIGN_CENTER);
 $FormaC = new PHPRtfLite_ParFormat(PHPRtfLite_ParFormat::TEXT_ALIGN_CENTER);
 $Form0 = new PHPRtfLite_ParFormat();
@@ -44,34 +43,33 @@ $table->writeToCell(2, 2, '<br><br>', $Font13, $Form0 );
 $sect->addImage('./img/logo.png', $parGreyCenter, 1.6);
 
 // write text
-$sect->writeText('<br> Росгидромет <br>', $Font12 );
-$sect->writeText('<b>ФГБУ «СЕВЕРО-КАВКАЗСКОЕ УГМС» </b><br>', $Font9 );
-$sect->writeText('<b>ЕЖЕДНЕВНЫЙ ГИДРОМЕТЕОРОЛОГИЧЕСКИЙ БЮЛЛЕТЕНЬ</b><br>', $Font13 );
-$sect->writeText('<b>ПО СЕВЕРО-КАВКАЗСКОМУ ФЕДЕРАЛЬНОМУ ОКРУГУ</b><br>', $Font12 );
+$sect->writeText('<br> Росгидромет <br>', $Font12);
+$sect->writeText('<b>ФГБУ «СЕВЕРО-КАВКАЗСКОЕ УГМС» </b><br>', $Font9);
+$sect->writeText('<b>ЕЖЕДНЕВНЫЙ ГИДРОМЕТЕОРОЛОГИЧЕСКИЙ БЮЛЛЕТЕНЬ</b><br>', $Font13);
+$sect->writeText('<b>ПО СЕВЕРО-КАВКАЗСКОМУ ФЕДЕРАЛЬНОМУ ОКРУГУ</b><br>', $Font12);
 
- $sect->writeText('<b>№ '.$xml->number.'                                               '.$xml->date.'</b>', new PHPRtfLite_Font(12));
- //$sect->writeText('<b>'.$xml->number.'</b>', new PHPRtfLite_Font(10), new PHPRtfLite_ParFormat(PHPRtfLite_ParFormat::TEXT_ALIGN_LEFT));
+$sect->writeText('<b>№ ' . $xml->number . '                                               ' . $xml->date . '</b>', new PHPRtfLite_Font(12));
+//$sect->writeText('<b>'.$xml->number.'</b>', new PHPRtfLite_Font(10), new PHPRtfLite_ParFormat(PHPRtfLite_ParFormat::TEXT_ALIGN_LEFT));
 
- if (file_exists('xml/map_skfo.png')) {
-		unlink('xml/map_skfo.png');
- }
-		imagepng(imagecreatefromstring(file_get_contents($dir_public . 'map_skfo.gif')), "xml/map_skfo.png");
-		chmod($dir_public . 'map_skfo.gif', 00666);
+if (file_exists('xml/map_skfo.png')) {
+	unlink('xml/map_skfo.png');
+}
+imagepng(imagecreatefromstring(file_get_contents($dir_public . 'map_skfo.gif')), "xml/map_skfo.png");
+chmod($dir_public . 'map_skfo.gif', 00666);
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 $xml_mapLegend = simplexml_load_file('xml/MapLegend.xml');
-	$mapLegend=$xml_mapLegend->legend;
+$mapLegend = $xml_mapLegend->legend;
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 $table = $sect->addTable(PHPRtfLite_Table::ALIGN_CENTER);
 
-if($mapLegend=="winter"){
-$table->addRows(8, 0.5);
-}
-else {
-$table->addRows(7, 0.5);	
+if ($mapLegend == "winter") {
+	$table->addRows(8, 0.5);
+} else {
+	$table->addRows(7, 0.5);
 }
 
 $table->addColumnsList(array(1, 4.5, 2, 4.7, 1, 2.4));
@@ -101,7 +99,7 @@ $table->addImageToCell(1, 1, 'xml/map_skfo.png', $parGreyCenter, 15.62);
 $table->mergeCellRange(2, 1, 2, 6);
 $table->writeToCell(2, 1, $xml->map->title, $Font11, $FormaC);
 //----------
- ///
+///
 
 $table->mergeCellRange(3, 1, 3, 5);
 $table->writeToCell(3, 1, '      Условные обозначения:', $Font11, $Form0);
@@ -109,23 +107,23 @@ $table->writeToCell(3, 1, '      Условные обозначения:', $Fon
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 $table->addImageToCell(4, 1, './img/light_precipitation.png');
-$cell  =  $table -> getCell (4, 2);
+$cell  =  $table->getCell(4, 2);
 //$cell -> setCellPaddings(0 , 0, 0, 0);
 $table->writeToCell(4, 2, ' - небольшие осадки', $Font9, $Form0);
 //-----------
 //----------
 $table->addImageToCell(5, 1, './img/moderate_precipitation.png');
-$cell  =  $table -> getCell (5, 2);
+$cell  =  $table->getCell(5, 2);
 $table->writeToCell(5, 2, ' - умеренные осадки', $Font9, $Form0);
 //-----------
 //-----------
 $table->addImageToCell(6, 1, './img/heavy_precipitation.png');
-$cell  =  $table -> getCell (6, 2);
+$cell  =  $table->getCell(6, 2);
 $table->writeToCell(6, 2, ' - сильные осадки',  $Font9, $Form0);
 //-----------
 //-----------
 $table->addImageToCell(7, 1, './img/heavyOY_precipitation.png');
-$cell  =  $table -> getCell (7, 2);
+$cell  =  $table->getCell(7, 2);
 $table->writeToCell(7, 2, ' - осадки категории ОЯ',  $Font9, $Form0);
 //-----------
 /*
@@ -159,40 +157,39 @@ $table->writeToCell(8, 2, ' - фронт окклюзии (слияние теп
 //-----------
 //----------
 */
-if($mapLegend=="winter"){
-$table->addImageToCell(8, 1, './img/wind.png');
-$cell  =  $table -> getCell (8, 2);
-$table->writeToCell(8, 2, ' - скорость ветра 25 м/с и более',  $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(8, 1, './img/wind.png');
+	$cell  =  $table->getCell(8, 2);
+	$table->writeToCell(8, 2, ' - скорость ветра 25 м/с и более',  $Font9, $Form0);
 }
 //-----------
 
 //----------
 $table->addImageToCell(4, 3, './img/temp_day.png');
-$cell  =  $table -> getCell (4, 4);
+$cell  =  $table->getCell(4, 4);
 $table->writeToCell(4, 4, ' - температура воздуха днём', $Font9, $Form0);
 //-----------
 //----------
 $table->addImageToCell(5, 3, './img/temp_night.png');
-$cell  =  $table -> getCell (5, 4);
+$cell  =  $table->getCell(5, 4);
 $table->writeToCell(5, 4, ' - температура воздуха ночью', $Font9, $Form0);
 //-----------
 //----------
-if($mapLegend=="winter"){
-$table->addImageToCell(6, 3, './img/rainsnow.png');
-$cell  =  $table -> getCell (6, 4);
-$table->writeToCell(6, 4, ' - дождь (снег)',  $Font9, $Form0);
-}
-else{
-$table->addImageToCell(6, 3, './img/rain_powerrain.png');
-$cell  =  $table -> getCell (6, 4);
-$table->writeToCell(6, 4, ' - дождь (сильный дождь)',  $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(6, 3, './img/rainsnow.png');
+	$cell  =  $table->getCell(6, 4);
+	$table->writeToCell(6, 4, ' - дождь (снег)',  $Font9, $Form0);
+} else {
+	$table->addImageToCell(6, 3, './img/rain_powerrain.png');
+	$cell  =  $table->getCell(6, 4);
+	$table->writeToCell(6, 4, ' - дождь (сильный дождь)',  $Font9, $Form0);
 }
 //-----------
 //----------
-if($mapLegend=="winter"){
-$table->addImageToCell(7, 3, './img/hrain.png');
-$cell  =  $table -> getCell (7, 4);
-$table->writeToCell(7, 4, ' - сильный дождь (сильный снег)',  $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(7, 3, './img/hrain.png');
+	$cell  =  $table->getCell(7, 4);
+	$table->writeToCell(7, 4, ' - сильный дождь (сильный снег)',  $Font9, $Form0);
 }
 /*
 else{
@@ -204,15 +201,14 @@ $table->writeToCell(7, 4, ' - сильный дождь',  $Font9, $Form0);
 //-----------
 
 //----------
-if($mapLegend=="winter"){
-$table->addImageToCell(8, 3, './img/rainwatersnow.png');
-$cell  =  $table -> getCell (8, 4);
-$table->writeToCell(8, 4, ' - дождь с мокрым снегом',  $Font9, $Form0);
-}
-else{
-$table->addImageToCell(7, 3, './img/grade.png');
-$cell  =  $table -> getCell (7, 4);
-$table->writeToCell(7, 4, ' - град',  $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(8, 3, './img/rainwatersnow.png');
+	$cell  =  $table->getCell(8, 4);
+	$table->writeToCell(8, 4, ' - дождь с мокрым снегом',  $Font9, $Form0);
+} else {
+	$table->addImageToCell(7, 3, './img/grade.png');
+	$cell  =  $table->getCell(7, 4);
+	$table->writeToCell(7, 4, ' - град',  $Font9, $Form0);
 }
 //
 //
@@ -222,43 +218,41 @@ $table->writeToCell(7, 4, ' - град',  $Font9, $Form0);
 
 //
 //----------
-if($mapLegend=="winter"){
-$table->addImageToCell(4, 5, './img/gololed.png');
-$cell  =  $table -> getCell (4, 6);
-$table->writeToCell(4, 6, ' - гололёд', $Font9, $Form0);
-}
-else{
-$table->addImageToCell(4, 5, './img/wind.png');
-$cell  =  $table -> getCell (4, 6);
-$table->writeToCell(4, 6, ' - скорость ветра 25 м/с и более', $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(4, 5, './img/gololed.png');
+	$cell  =  $table->getCell(4, 6);
+	$table->writeToCell(4, 6, ' - гололёд', $Font9, $Form0);
+} else {
+	$table->addImageToCell(4, 5, './img/wind.png');
+	$cell  =  $table->getCell(4, 6);
+	$table->writeToCell(4, 6, ' - скорость ветра 25 м/с и более', $Font9, $Form0);
 }
 //
 //----------
-if($mapLegend=="winter"){
-$table->addImageToCell(5, 5, './img/metel.png');
-$cell  =  $table -> getCell (5, 6);
-$table->writeToCell(5, 6, ' - метель',  $Font9, $Form0);
-}
-else{
-$table->addImageToCell(5, 5, './img/duststorm.png');
-$cell  =  $table -> getCell (5, 6);
-$table->writeToCell(5, 6, ' - пыльная буря',  $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(5, 5, './img/metel.png');
+	$cell  =  $table->getCell(5, 6);
+	$table->writeToCell(5, 6, ' - метель',  $Font9, $Form0);
+} else {
+	$table->addImageToCell(5, 5, './img/duststorm.png');
+	$cell  =  $table->getCell(5, 6);
+	$table->writeToCell(5, 6, ' - пыльная буря',  $Font9, $Form0);
 }
 //
 //----------
 $table->addImageToCell(6, 5, './img/smogue.png');
-$cell  =  $table -> getCell (6, 6);
+$cell  =  $table->getCell(6, 6);
 $table->writeToCell(6, 6, ' - туман', $Font9, $Form0);
 //
 //----------
 $table->addImageToCell(7, 5, './img/light.png');
-$cell  =  $table -> getCell (7, 6);
+$cell  =  $table->getCell(7, 6);
 $table->writeToCell(7, 6, ' - гроза', $Font9, $Form0);
 //
-if($mapLegend=="winter"){
-$table->addImageToCell(8, 5, './img/hrainwatersnow.png');
-$cell  =  $table -> getCell (8, 6);
-$table->writeToCell(8, 6, ' - сильный дождь с мокрым снегом', $Font9, $Form0);
+if ($mapLegend == "winter") {
+	$table->addImageToCell(8, 5, './img/hrainwatersnow.png');
+	$cell  =  $table->getCell(8, 6);
+	$table->writeToCell(8, 6, ' - сильный дождь с мокрым снегом', $Font9, $Form0);
 }
 /*
 //----------
@@ -274,16 +268,16 @@ $table->writeToCell(9, 6, ' - гроза', $Font9, $Form0);
 */
 //$table->mergeCellRange(8, 1, 8, 6);
 //$table->addImageToCell(8, 1, 'xml/map.png', $parGreyCenter, 16.7);
- ///////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////
 
 $sect->writeText('<b>ПРЕДУПРЕЖДЕНИЯ ОБ ОПАСНЫХ ЯВЛЕНИЯХ И НЕБЛАГОПРИЯТНЫХ 
-ГИДРОМЕТЕОРОЛОГИЧЕСКИХ УСЛОВИЯХ</b><br>', $Font12, $FormaC );
+ГИДРОМЕТЕОРОЛОГИЧЕСКИХ УСЛОВИЯХ</b><br>', $Font12, $FormaC);
 
-$sect->writeText('<i><b>'.$xml->warning->text[0].'</b></i>', $Font12, $Forma );
-$sect->writeText('<i><b>'.$xml->warning->text[1].'</b></i>', $Font12, $Forma );
-$sect->writeText('<i><b>'.$xml->warning->text[2].'</b></i>', $Font12, $Forma );
-$sect->writeText('<i><b>'.$xml->warning->text[3].'</b></i>', $Font12, $Forma );
-$sect->writeText('', $Font12, $Forma );
+$sect->writeText('<i><b>' . $xml->warning->text[0] . '</b></i>', $Font12, $Forma);
+$sect->writeText('<i><b>' . $xml->warning->text[1] . '</b></i>', $Font12, $Forma);
+$sect->writeText('<i><b>' . $xml->warning->text[2] . '</b></i>', $Font12, $Forma);
+$sect->writeText('<i><b>' . $xml->warning->text[3] . '</b></i>', $Font12, $Forma);
+$sect->writeText('', $Font12, $Forma);
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 /*
@@ -458,8 +452,8 @@ $table->setBackgroundForCellRange('#e8e8e8', 9, 1, 9, 8);
 ////////////////////////////////////////////////////////////////////////////////////ОБЗОР  ПОГОДЫ ПРОШЕДШИХ СУТОК
 $sect = $rtf->addSection();
 $report = mb_convert_case($xml->report->title, MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<i><b>'.$report.'</b></i>', $Font12, $FormaC );
-$sect->writeText($xml->report->text, $Font14, $Forma );
+$sect->writeText('<i><b>' . $report . '</b></i>', $Font12, $FormaC);
+$sect->writeText($xml->report->text, $Font14, $Forma);
 
 
 /*
@@ -472,101 +466,97 @@ if($xml->agro->text!=''){
 }
 */
 /////////////////////////////////////////////////////////////////////////////////////раздел снежного покрова
-if($xml->montain->text!=''){
+if ($xml->montain->text != '') {
 	$montain = mb_convert_case($xml->montain->title, MB_CASE_UPPER, "UTF-8");
-	$sect->writeText('<i><b>'.$montain.'</b></i>', $Font12, $FormaC );
-	$sect->writeText($xml->montain->text, $Font14, $Forma );
+	$sect->writeText('<i><b>' . $montain . '</b></i>', $Font12, $FormaC);
+	$sect->writeText($xml->montain->text, $Font14, $Forma);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////ПРОГНОЗ  ПОГОДЫ 
 
 $regions = mb_convert_case($xml->regions->title[0], MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<i><b>'.$regions.'</b></i>', $Font12, $FormaC );
+$sect->writeText('<i><b>' . $regions . '</b></i>', $Font12, $FormaC);
 
-$sect->writeText($xml->regions->text[0], $Font14, $Forma );
+$sect->writeText($xml->regions->text[0], $Font14, $Forma);
 
 $regions2 = mb_convert_case($xml->regions->title[1], MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<i><b>'.$regions2.'</b></i>', $Font12, $FormaC );
+$sect->writeText('<i><b>' . $regions2 . '</b></i>', $Font12, $FormaC);
 
-$sect->writeText($xml->regions->text[1], $Font14, $Forma );
-$sect->writeText($xml->regions->text[2], $Font14, $Forma );
-$sect->writeText('', $Font12, $Forma );
+$sect->writeText($xml->regions->text[1], $Font14, $Forma);
+$sect->writeText($xml->regions->text[2], $Font14, $Forma);
+$sect->writeText('', $Font12, $Forma);
 
 /////////////////////////////////////////////////////////////////////////////////////ГИДРОЛОГИЧЕСКАЯ ОБСТАНОВКА
 $sect = $rtf->addSection();
 $rivers = mb_convert_case($xml->rivers->title, MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<i><b>'.$rivers.'</b></i>', $Font12, $FormaC );
+$sect->writeText('<i><b>' . $rivers . '</b></i>', $Font12, $FormaC);
 
-$sect->writeText($xml->rivers->text[0],  $Font14, $Forma );
+$sect->writeText($xml->rivers->text[0],  $Font14, $Forma);
 
 /////////////////////////////////////////////////////////////////////////////////////СОСТОЯНИЯ МОРЕЙ
 $seareport = mb_convert_case($xml->seareport->title, MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<br><i><b>'.$seareport.'</b></i>', $Font12, $FormaC );
+$sect->writeText('<br><i><b>' . $seareport . '</b></i>', $Font12, $FormaC);
 
-$sect->writeText($xml->seareport->text[0],  $Font14, $Forma );
+$sect->writeText($xml->seareport->text[0],  $Font14, $Forma);
 
 $sect->writeText('<br><br>');
 
 /////////////////////////////////////////////////////////////////////////////////////Прогноз погоды и состояния морей
 $seaforecast = mb_convert_case($xml->seaforecast->title, MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<i><b>'.$seaforecast.'</b></i>', $Font12, $FormaC );
-$sect->writeText($xml->seaforecast->sea->text[0],  $Font14, $Forma );
+$sect->writeText('<i><b>' . $seaforecast . '</b></i>', $Font12, $FormaC);
+$sect->writeText($xml->seaforecast->sea->text[0],  $Font14, $Forma);
 
 
 
 /////////////////////////////////////////////////////////////////////////////////////Агро
-if($xml->agro->text!=''){
-//	$sect = $rtf->addSection();
+if ($xml->agro->text != '') {
+	//	$sect = $rtf->addSection();
 	$agro = mb_convert_case($xml->agro->title, MB_CASE_UPPER, "UTF-8");
-	$sect->writeText('<i><b><br>'.$agro.'</b></i>', $Font12, $FormaC );
-	$sect->writeText($xml->agro->text,  $Font14, $Forma );
+	$sect->writeText('<i><b><br>' . $agro . '</b></i>', $Font12, $FormaC);
+	$sect->writeText($xml->agro->text,  $Font14, $Forma);
 }
 
 /////////////////////////////////////////////////////////////////////////////////////ЗАГРЯЗНЕНИЯ ОКРУЖАЮЩЕЙ СРЕДЫ
 $envwaste = mb_convert_case($xml->envwaste->title, MB_CASE_UPPER, "UTF-8");
-$sect->writeText('<i><b><br><br>'.$envwaste.'</b></i>', $Font12, $FormaC );
+$sect->writeText('<i><b><br><br>' . $envwaste . '</b></i>', $Font12, $FormaC);
 
-$sect->writeText($xml->envwaste->text[0], $Font14, $Forma );
-$sect->writeText($xml->envwaste->text[1], $Font14, $Forma );
+$sect->writeText($xml->envwaste->text[0], $Font14, $Forma);
+$sect->writeText($xml->envwaste->text[1], $Font14, $Forma);
 $sect->writeText('<br>');
 
 
-if(isset($_POST['signature'])){
-$signature = $_POST['signature'];
-$xml_signature = simplexml_load_file('xml/signature.xml');
+if (isset($_POST['signature'])) {
+	$signature = $_POST['signature'];
+	$xml_signature = simplexml_load_file('xml/signature.xml');
 
-if($signature==0){
-$sect->writeText($xml_signature->sub[0],  $Font14, $FormaC );
-}
-if($signature==1){
-$sect->writeText($xml_signature->sub[1],  $Font14, $FormaC );
-}
-if($signature==2){
-$sect->writeText($xml_signature->sub[2],  $Font14, $FormaC );
-}
-if($signature==3){
-$sect->writeText($xml_signature->sub[3],  $Font14, $FormaC );
-}
-if($signature==4){
-$sect->writeText($xml_signature->sub[4],  $Font14, $FormaC );
-}
-}
-
-if(isset($signature_skfo)){
-	$sect->writeText($signature_skfo,  $Font14, $FormaC );
-	
+	if ($signature == 0) {
+		$sect->writeText($xml_signature->sub[0],  $Font14, $FormaC);
+	}
+	if ($signature == 1) {
+		$sect->writeText($xml_signature->sub[1],  $Font14, $FormaC);
+	}
+	if ($signature == 2) {
+		$sect->writeText($xml_signature->sub[2],  $Font14, $FormaC);
+	}
+	if ($signature == 3) {
+		$sect->writeText($xml_signature->sub[3],  $Font14, $FormaC);
+	}
+	if ($signature == 4) {
+		$sect->writeText($xml_signature->sub[4],  $Font14, $FormaC);
+	}
 }
 
+if (isset($signature_skfo)) {
+	$sect->writeText($signature_skfo,  $Font14, $FormaC);
+}
 
-$login=$_SESSION['login'];
+
+$login = $_SESSION['login'];
 $result = mysql_query("SELECT * FROM users WHERE login='$login'"); //извлекаем из базы все данные о пользователе с введенным логином
 $myrow = mysql_fetch_array($result);
-if (!empty($myrow['name'])){
-	$sect->writeText('<br><br><br><br><br> Исполнитель:  '.$myrow['name'], $Font8, $Form0 );
+if (!empty($myrow['name'])) {
+	$sect->writeText('<br><br><br><br><br> Исполнитель:  ' . $myrow['name'], $Font8, $Form0);
 }
 
-$date_now=date('j-m-Y');
-$rtf->save($dir_public . 'bulletins/today/' . 'SKFO-'.$date_now.'.rtf');
-
-
-?>
+$date_now = date('j-m-Y');
+$rtf->save($dir_public . 'bulletins/today/' . 'SKFO-' . $date_now . '.rtf');

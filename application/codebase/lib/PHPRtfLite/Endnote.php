@@ -40,5 +40,4 @@ class PHPRtfLite_Endnote extends PHPRtfLite_Footnote
     {
         return '\footnote\ftnalt';
     }
-
 }

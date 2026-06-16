@@ -49,5 +49,4 @@ interface PHPRtfLite_Writer_Interface
      * @return string
      */
     public function getContent();
-
 }

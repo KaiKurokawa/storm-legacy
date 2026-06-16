@@ -110,7 +110,8 @@ abstract class PHPRtfLite_List
      * @param   boolean                 $convertTagsToRtf
      * @return  $this
      */
-    public function addItem($text,
+    public function addItem(
+        $text,
         PHPRtfLite_Font $font = null,
         PHPRtfLite_ParFormat $parFormat = null,
         $convertTagsToRtf = true
@@ -257,5 +258,4 @@ abstract class PHPRtfLite_List
             }
         }
     }
-
 }

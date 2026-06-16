@@ -85,5 +85,4 @@ class PHPRtfLite_FormField_Dropdown extends PHPRtfLite_FormField
         $content .= '}';
         return $content;
     }
-
 }

@@ -1,7 +1,7 @@
 <?php
 session_start();
-if(isset($_SESSION['login']) and isset($_SESSION['pass'])){
-	header("Location: http://skgmc.ru/ufo.php");
+if (isset($_SESSION['login']) and isset($_SESSION['pass'])) {
+  header("Location: http://skgmc.ru/ufo.php");
 }
 header('Content-type: text/html; charset=utf-8');
 ?>
@@ -9,48 +9,51 @@ header('Content-type: text/html; charset=utf-8');
 <html>
 
 <head>
-<title>СК УГМС</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <title>СК УГМС</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
   <meta charset="utf-8">
-  
-  
+
+
   <style type="text/css">
-   .block1 { 
-    width: 100%; 
-	height: 600px; 
-    background: #ccc;
-    padding: 0px;
-    
-    border: solid 1px green; 
-    float: center;
-	
-   }
-   .block2 { 
-    width: 150px; 
-	height:600px;
-	align: left;
-    background: #FFF;
-    padding: 0px;
-    padding-left: 0px; 
-  
-    float:left;
-   }
-  </style> 
+    .block1 {
+      width: 100%;
+      height: 600px;
+      background: #ccc;
+      padding: 0px;
+
+      border: solid 1px green;
+      float: center;
+
+    }
+
+    .block2 {
+      width: 150px;
+      height: 600px;
+      align: left;
+      background: #FFF;
+      padding: 0px;
+      padding-left: 0px;
+
+      float: left;
+    }
+  </style>
 
 </head>
 
 <body style="font-family:Tahoma;">
 
 
-<div class="block1" align="center" style="background-color:#206080;">
+  <div class="block1" align="center" style="background-color:#206080;">
 
-<img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0"  align="center">
-<br><H3> <p style="color:#FFF";>Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>
-</H3>
+    <img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0" align="center">
+    <br>
+    <H3>
+      <p style="color:#FFF" ;>Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>
+    </H3>
 
 
 
-<pre>
+    <pre>
   <form onsubmit='return checkForm(this)' name='form' action='' method="POST">
 
     <table style="width: 350px; background: rgba(185, 212, 255, 0.27);
@@ -110,10 +113,11 @@ span {
   </div>
  
 					</pre>
-				</div>
-	</section>
-    <script>
+  </div>
+  </section>
+  <script>
     var validated;
+
     function showError(container, errorMessage) {
       container.className = 'error';
       var msgElem = document.createElement('span');
@@ -131,7 +135,7 @@ span {
     }
 
     function validate(form) {
-       window.validated = true;
+      window.validated = true;
       var elems = form.elements;
 
       resetError(elems.auth_name.parentNode);
@@ -142,97 +146,93 @@ span {
       resetError(elems.auth_pass.parentNode);
       if (!elems.auth_pass.value) {
         showError(elems.auth_pass.parentNode, 'Не указан пароль');
-      } 
-      
+      }
 
-      if(window.validated) {
+
+      if (window.validated) {
         document.forms.form.submit('index.php');
       }
     }
   </script>
-  
+
   <?php
-//если логин и пароль введены,то обрабатываем их, чтобы теги и скрипты не работали
-  if (isset($_POST['auth_name']) and isset($_POST['auth_pass'])){
-//подключаемся к БД
-include'dbconn.php';
+  //если логин и пароль введены,то обрабатываем их, чтобы теги и скрипты не работали
+  if (isset($_POST['auth_name']) and isset($_POST['auth_pass'])) {
+    //подключаемся к БД
+    include 'dbconn.php';
 
-	$name = strip_tags($_POST['auth_name']);
-	$name=mysql_real_escape_string($name);
-	$name = stripslashes($name);
-	$name = htmlspecialchars($name);
-	$pass = strip_tags($_POST['auth_pass']);
-	$pass=mysql_real_escape_string($pass);
-	$pass = stripslashes($pass);
-	$pass = htmlspecialchars($pass);
-//удаляем лишние пробелы
-	$name = trim($name);
-	$pass = trim($pass);
-	
+    $name = strip_tags($_POST['auth_name']);
+    $name = mysql_real_escape_string($name);
+    $name = stripslashes($name);
+    $name = htmlspecialchars($name);
+    $pass = strip_tags($_POST['auth_pass']);
+    $pass = mysql_real_escape_string($pass);
+    $pass = stripslashes($pass);
+    $pass = htmlspecialchars($pass);
+    //удаляем лишние пробелы
+    $name = trim($name);
+    $pass = trim($pass);
 
 
-$result = mysql_query("SELECT * FROM users WHERE login='$name'"); //извлекаем из базы все данные о пользователе с введенным логином
-$myrow = mysql_fetch_array($result);
-if (empty($myrow['id']))
-{
-//если пользователя с введенным логином не существует
-exit ("Введённый вами логин или пароль неверный.<p>&nbsp;</p><p>&nbsp;</p>");
-}
-else {
-//если существует, то сверяем пароли
-          if ($myrow['passwd']==$pass) {
-          //если пароли совпадают, то запускаем пользователю сессию! 
-          $_SESSION['login']=$myrow['login']; 
-          $_SESSION['id']=$myrow['id'];
-		$_SESSION['access'] = $myrow['access'];
-//		if (($myrow['access']!=="agro") or ($myrow['access']!=="regions") or ($myrow['access']!=="rivers") or ($myrow['access']!=="sea") or ($myrow['access']!=="envwaste")){
-		if (($myrow['access']!=="agro") and ($myrow['access']!=="regions") and ($myrow['access']!=="rivers") and ($myrow['access']!=="sea") and ($myrow['access']!=="envwaste") and ($myrow['access']!=="synop") ){
-			echo "<meta http-equiv='refresh' content='1;URL=main.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
-		}
-		if (($myrow['access']=="agro") or ($myrow['access']=="regions") or ($myrow['access']=="rivers") or ($myrow['access']=="sea") or ($myrow['access']=="envwaste") or ($myrow['access']=="synop") ){
-			echo "<meta http-equiv='refresh' content='1;URL=ufo_parts.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
-		}
-				if ($myrow['access']=="root"){
-			echo "<meta http-equiv='refresh' content='1;URL=admin_log.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
-		}
-		$ip = $_SERVER['REMOTE_ADDR'];
-		$data_log=date('Y-m-d-H-i-s');
-		$res_text="Выполнен вход под учетной записью ".$myrow['login'];
-		$result_log="INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('1111','$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
-		mysql_query($result_log);
-	  }
 
-	  else {
-       //если пароли не сошлись
-           exit ("<p> Введённый вами логин или пароль неверный</p><a href='enter.php'>Назад</a>
+    $result = mysql_query("SELECT * FROM users WHERE login='$name'"); //извлекаем из базы все данные о пользователе с введенным логином
+    $myrow = mysql_fetch_array($result);
+    if (empty($myrow['id'])) {
+      //если пользователя с введенным логином не существует
+      exit("Введённый вами логин или пароль неверный.<p>&nbsp;</p><p>&nbsp;</p>");
+    } else {
+      //если существует, то сверяем пароли
+      if ($myrow['passwd'] == $pass) {
+        //если пароли совпадают, то запускаем пользователю сессию! 
+        $_SESSION['login'] = $myrow['login'];
+        $_SESSION['id'] = $myrow['id'];
+        $_SESSION['access'] = $myrow['access'];
+        //		if (($myrow['access']!=="agro") or ($myrow['access']!=="regions") or ($myrow['access']!=="rivers") or ($myrow['access']!=="sea") or ($myrow['access']!=="envwaste")){
+        if (($myrow['access'] !== "agro") and ($myrow['access'] !== "regions") and ($myrow['access'] !== "rivers") and ($myrow['access'] !== "sea") and ($myrow['access'] !== "envwaste") and ($myrow['access'] !== "synop")) {
+          echo "<meta http-equiv='refresh' content='1;URL=main.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
+        }
+        if (($myrow['access'] == "agro") or ($myrow['access'] == "regions") or ($myrow['access'] == "rivers") or ($myrow['access'] == "sea") or ($myrow['access'] == "envwaste") or ($myrow['access'] == "synop")) {
+          echo "<meta http-equiv='refresh' content='1;URL=ufo_parts.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
+        }
+        if ($myrow['access'] == "root") {
+          echo "<meta http-equiv='refresh' content='1;URL=admin_log.php'>Вы успешно вошли в систему <p>&nbsp;</p>";
+        }
+        $ip = $_SERVER['REMOTE_ADDR'];
+        $data_log = date('Y-m-d-H-i-s');
+        $res_text = "Выполнен вход под учетной записью " . $myrow['login'];
+        $result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('1111','$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
+        mysql_query($result_log);
+      } else {
+        //если пароли не сошлись
+        exit("<p> Введённый вами логин или пароль неверный</p><a href='enter.php'>Назад</a>
 	  <p>&nbsp;</p>
 
 <p>&nbsp;</p>");
-	}
-}
+      }
+    }
   }
-//  }  
+  //  }  
   ?>
 
   <script type="text/javascript">
-function checkForm(form){
-	var rel=document.getElementById('release').value;
-	var pas=document.getElementById('pas').value;
-	if(rel=='' || pas=='') {
+    function checkForm(form) {
+      var rel = document.getElementById('release').value;
+      var pas = document.getElementById('pas').value;
+      if (rel == '' || pas == '') {
 
-       // document.getElementById('err_release').innerHTML='Поле заполняется в формате "00-ю или 00-ск';
-		
-		window.scrollTo(0, 0);
-		window.alert("Необходимо заполнить все поля");
-		release.focus();
-	//	 document.getElementById("input").focus();
-		
+        // document.getElementById('err_release').innerHTML='Поле заполняется в формате "00-ю или 00-ск';
+
+        window.scrollTo(0, 0);
+        window.alert("Необходимо заполнить все поля");
+        release.focus();
+        //	 document.getElementById("input").focus();
+
         return false;
+      };
+      return true;
     };
-    return true;
-};
-</script>
-  
+  </script>
+
 </body>
 
 </html>

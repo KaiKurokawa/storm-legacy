@@ -396,13 +396,14 @@ class PHPRtfLite_Table
      * @param   boolean                 $convertTagsToRtf   If false, then html style tags are not replaced with rtf code.
      * @return  PHPRtfLite_Element
      */
-    public function writeToCell($rowIndex,
-                                $columnIndex,
-                                $text,
-                                PHPRtfLite_Font $font = null,
-                                PHPRtfLite_ParFormat $parFormat = null,
-                                $convertTagsToRtf = true)
-    {
+    public function writeToCell(
+        $rowIndex,
+        $columnIndex,
+        $text,
+        PHPRtfLite_Font $font = null,
+        PHPRtfLite_ParFormat $parFormat = null,
+        $convertTagsToRtf = true
+    ) {
         $cell = $this->getCell($rowIndex, $columnIndex);
         if ($font === null) {
             $font = $cell->getFont();
@@ -474,8 +475,7 @@ class PHPRtfLite_Table
     {
         if ($endRow === null) {
             $endRow = $startRow;
-        }
-        elseif ($startRow > $endRow) {
+        } elseif ($startRow > $endRow) {
             $temp = $startRow;
             $startRow = $endRow;
             $endRow = $temp;
@@ -483,8 +483,7 @@ class PHPRtfLite_Table
 
         if ($endColumn === null) {
             $endColumn = $startColumn;
-        }
-        elseif ($startColumn > $endColumn) {
+        } elseif ($startColumn > $endColumn) {
             $temp = $startColumn;
             $startColumn = $endColumn;
             $endColumn = $temp;
@@ -535,11 +534,12 @@ class PHPRtfLite_Table
         $endColumn = null
     ) {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
-        if ($this->checkIfCellExists($startRow, $startColumn)
-            && $this->checkIfCellExists($endRow, $endColumn))
-        {
+        if (
+            $this->checkIfCellExists($startRow, $startColumn)
+            && $this->checkIfCellExists($endRow, $endColumn)
+        ) {
             $cells = $this->getCellsByCellRange($startRow, $startColumn, $endRow, $endColumn);
             foreach ($cells as $cell) {
                 $cell->setVerticalAlignment($verticalAlignment);
@@ -566,11 +566,12 @@ class PHPRtfLite_Table
     public function setTextAlignmentForCellRange($alignment, $startRow, $startColumn, $endRow = null, $endColumn = null)
     {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
-        if ($this->checkIfCellExists($startRow, $startColumn)
-            && $this->checkIfCellExists($endRow, $endColumn))
-        {
+        if (
+            $this->checkIfCellExists($startRow, $startColumn)
+            && $this->checkIfCellExists($endRow, $endColumn)
+        ) {
             $cells = $this->getCellsByCellRange($startRow, $startColumn, $endRow, $endColumn);
             foreach ($cells as $cell) {
                 $cell->setTextAlignment($alignment);
@@ -591,11 +592,12 @@ class PHPRtfLite_Table
     public function setFontForCellRange(PHPRtfLite_Font $font, $startRow, $startColumn, $endRow = null, $endColumn = null)
     {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
-        if ($this->checkIfCellExists($startRow, $startColumn)
-            && $this->checkIfCellExists($endRow, $endColumn))
-        {
+        if (
+            $this->checkIfCellExists($startRow, $startColumn)
+            && $this->checkIfCellExists($endRow, $endColumn)
+        ) {
             $cells = $this->getCellsByCellRange($startRow, $startColumn, $endRow, $endColumn);
             foreach ($cells as $cell) {
                 $cell->setFont($font);
@@ -619,11 +621,12 @@ class PHPRtfLite_Table
     public function rotateCellRange($rotateTo, $startRow, $startColumn, $endRow = null, $endColumn = null)
     {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
-        if ($this->checkIfCellExists($startRow, $startColumn)
-            && $this->checkIfCellExists($endRow, $endColumn))
-        {
+        if (
+            $this->checkIfCellExists($startRow, $startColumn)
+            && $this->checkIfCellExists($endRow, $endColumn)
+        ) {
             $cells = $this->getCellsByCellRange($startRow, $startColumn, $endRow, $endColumn);
             foreach ($cells as $cell) {
                 $cell->rotateTo($rotateTo);
@@ -649,11 +652,12 @@ class PHPRtfLite_Table
         $endColumn = null
     ) {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
-        if ($this->checkIfCellExists($startRow, $startColumn)
-            && $this->checkIfCellExists($endRow, $endColumn))
-        {
+        if (
+            $this->checkIfCellExists($startRow, $startColumn)
+            && $this->checkIfCellExists($endRow, $endColumn)
+        ) {
             $cells = $this->getCellsByCellRange($startRow, $startColumn, $endRow, $endColumn);
             foreach ($cells as $cell) {
                 $cell->setBackgroundColor($backgroundColor);
@@ -679,11 +683,12 @@ class PHPRtfLite_Table
         $endColumn = null
     ) {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
-        if ($this->checkIfCellExists($startRow, $startColumn)
-            && $this->checkIfCellExists($endRow, $endColumn))
-        {
+        if (
+            $this->checkIfCellExists($startRow, $startColumn)
+            && $this->checkIfCellExists($endRow, $endColumn)
+        ) {
             $cells = $this->getCellsByCellRange($startRow, $startColumn, $endRow, $endColumn);
             foreach ($cells as $cell) {
                 $cell->setBorder(clone($border));
@@ -739,7 +744,7 @@ class PHPRtfLite_Table
     public function mergeCellRange($startRow, $startColumn, $endRow, $endColumn)
     {
         list($startRow, $startColumn, $endRow, $endColumn)
-                = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
+            = PHPRtfLite_Table::getValidCellRange($startRow, $startColumn, $endRow, $endColumn);
 
         if ($startRow == $endRow && $startColumn == $endColumn) {
             return;
@@ -772,8 +777,7 @@ class PHPRtfLite_Table
                 $cell = $this->getCell($j, $i);
                 if ($j == $startRow) {
                     $cell->setVerticalMergeStart();
-                }
-                else {
+                } else {
                     $cell->setVerticalMerged();
                 }
 
@@ -970,5 +974,4 @@ class PHPRtfLite_Table
             }
         }
     }
-
 }

@@ -2,9 +2,9 @@
 header('Cache-Control: no cache'); //no cache
 session_cache_limiter('private_no_expire'); // works
 session_start();
-if(!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
+if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	header("Location: /index.php");
-		exit ( "Error, wrong way to file. <a href=\"/\">Go to main</a>." );
+	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set('Europe/Moscow');
 header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
@@ -12,7 +12,7 @@ echo "<html><head><title>Отправка email</title><link rel=stylesheet href
 ?>
 
 <script language="JavaScript" type="text/JavaScript">
-function selectall(source) {
+	function selectall(source) {
   checkboxes = document.getElementsByName('file[]');
   for(var i=0, n=checkboxes.length;i<n;i++) {
     checkboxes[i].checked = source.checked;
@@ -21,11 +21,11 @@ function selectall(source) {
 </script>
 <?php
 
-$mail_list_ASPD="Копирование по сети";
+$mail_list_ASPD = "Копирование по сети";
 //$mail_list_ASPD="admin@rostugms.mecom.ru";
 //$mail_list_ASPD="k.tolstor@yandex.ru";
 
-$date=date('d-m-Y H:i');
+$date = date('d-m-Y H:i');
 include 'route.php';
 include 'dbconn.php';
 //date_default_timezone_set("UTC");
@@ -36,20 +36,20 @@ $number = $_POST['number'];
 $folder = $_POST['folder'];
 $chk_dir = $_POST['folder'];
 $id_report = $_POST['id_report'];
-$number=mb_strtoupper($number);
-if(!empty($_POST['mail_edit'])){
-$mtime = filemtime($f);
+$number = mb_strtoupper($number);
+if (!empty($_POST['mail_edit'])) {
+	$mtime = filemtime($f);
 
-$number=str_replace('/', '-', $number);
+	$number = str_replace('/', '-', $number);
 
-//$chk_dir = $user."DONESENIE"."/".$number;
-//$chk_dir = $folder;
-echo "<p><H2 align=center>Выберите файлы для отправки</H2></p> <br>";
+	//$chk_dir = $user."DONESENIE"."/".$number;
+	//$chk_dir = $folder;
+	echo "<p><H2 align=center>Выберите файлы для отправки</H2></p> <br>";
 
 
-echo "<form style= 'font-size: 11px; border-radius: 0px; text-align: center; padding-left: 5%; padding-right: 5%;' action='informations_send_mail_4list.php' method=POST>";
+	echo "<form style= 'font-size: 11px; border-radius: 0px; text-align: center; padding-left: 5%; padding-right: 5%;' action='informations_send_mail_4list.php' method=POST>";
 
-/*
+	/*
 echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
 <caption>Список файлов  $folder</caption></H5><p>
 <tr><td style= 'background: SteelBlue; width: 60%; height: 10px;'>Имя файла</p></td><td style= 'background: SteelBlue; height: 10px;'>Дата создания/редактирования</td><td style= 'background: SteelBlue; height: 10px;'>Размер</td></tr>";
@@ -74,149 +74,140 @@ $grupa .= "</td></tr></select>";
 echo $grupa;
 echo "</table>";
 */
-///////////////////////////////////////////////////////////////////////////////////////	
+	///////////////////////////////////////////////////////////////////////////////////////	
 
 
-$query = mysql_query("SELECT * FROM  `report` where `id_signal`=$id_report");
+	$query = mysql_query("SELECT * FROM  `report` where `id_signal`=$id_report");
 
-for ($ce=0; $ce<mysql_num_rows($query); $ce++)
-{
-	$result = mysql_fetch_array($query);
-	$f = scandir($chk_dir); 
-                foreach ($f as $file)
-                {
-						if(preg_match('/\.(pdf)/', $file) and !preg_match('/(_ASPD_)/', $file)){
-						$fl=$chk_dir."/".$file;
-						$size_mb=intval(filesize($fl)/1024);						
-						if ($result['file_name']==$file){					
-							$id_contacts=$result['id_contacts'];						
-							$id_contacts_array=explode(";", $id_contacts);
-							for ($v=0; $v<count($id_contacts_array); $v++){																				
-							$query_contacts = mysql_query("SELECT * FROM  `contacts` where `id`=$id_contacts_array[$v]");
-							$result_contacts = mysql_fetch_array($query_contacts);
-							$grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'><label><input type='checkbox' checked='checked' name='file[]' value=".$file."***".$id_contacts_array[$v].">".$file."</td><td style= 'background: #5D6D7E; height: 10px;'><i> ".date($dateFormat, filemtime($fl))."</td><td style= 'background: #5D6D7E; height: 10px;'>".$size_mb." КБ</td><td style= 'background: #5D6D7E; height: 10px;'>".$result_contacts['name']."</td>
-							<td style= 'background: #5D6D7E; height: 10px;'>".$result_contacts['email']."</td>
+	for ($ce = 0; $ce < mysql_num_rows($query); $ce++) {
+		$result = mysql_fetch_array($query);
+		$f = scandir($chk_dir);
+		foreach ($f as $file) {
+			if (preg_match('/\.(pdf)/', $file) and !preg_match('/(_ASPD_)/', $file)) {
+				$fl = $chk_dir . "/" . $file;
+				$size_mb = intval(filesize($fl) / 1024);
+				if ($result['file_name'] == $file) {
+					$id_contacts = $result['id_contacts'];
+					$id_contacts_array = explode(";", $id_contacts);
+					for ($v = 0; $v < count($id_contacts_array); $v++) {
+						$query_contacts = mysql_query("SELECT * FROM  `contacts` where `id`=$id_contacts_array[$v]");
+						$result_contacts = mysql_fetch_array($query_contacts);
+						$grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'><label><input type='checkbox' checked='checked' name='file[]' value=" . $file . "***" . $id_contacts_array[$v] . ">" . $file . "</td><td style= 'background: #5D6D7E; height: 10px;'><i> " . date($dateFormat, filemtime($fl)) . "</td><td style= 'background: #5D6D7E; height: 10px;'>" . $size_mb . " КБ</td><td style= 'background: #5D6D7E; height: 10px;'>" . $result_contacts['name'] . "</td>
+							<td style= 'background: #5D6D7E; height: 10px;'>" . $result_contacts['email'] . "</td>
 							</tr>";
-							}
-						}
-						}
-                }
+					}
 				}
-				
-if((count(glob($chk_dir."/*")))>0){
-echo "<table align='center' style= 'width: 100%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
+			}
+		}
+	}
+
+	if ((count(glob($chk_dir . "/*"))) > 0) {
+		echo "<table align='center' style= 'width: 100%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
 <caption>Список файлов $chk_dir</caption></H5><p>
 <tr><td style= 'background: SteelBlue; width: 15%; height: 10px;'>Имя файла</p></td><td style= 'background: SteelBlue; height: 10px;'>Дата создания/редактирования</td><td style= 'background: SteelBlue; height: 10px; width: 5%;'>Размер</td>
 <td style= 'background: SteelBlue; height: 10px; width: 35%;'>Имя получателя</td>
 <td style= 'background: SteelBlue; height: 10px; width: 15%;'>Email получателя</td></tr>";
-echo "<tr><td colspan='5' style= 'background: #5D6D7E;'><label><input type='checkbox' checked='checked' onClick='selectall(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>"; 
-$f = scandir($chk_dir); 
-                foreach ($f as $file)
-                {
-						if(preg_match('/\.(pdf)/', $file)){
-						$id_array=explode("_", $file);
-						$id=end($id_array);
-						$id=explode(".",$id);
-						$id=$id[0];
-						$fl=$chk_dir."/".$file;
-						$size_mb=intval(filesize($fl)/1024);
-						$query = mysql_query("SELECT * FROM  `report` where `id_signal`=$id_report");
-						$result = mysql_fetch_array($query);
-                }
-				}
+		echo "<tr><td colspan='5' style= 'background: #5D6D7E;'><label><input type='checkbox' checked='checked' onClick='selectall(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>";
+		$f = scandir($chk_dir);
+		foreach ($f as $file) {
+			if (preg_match('/\.(pdf)/', $file)) {
+				$id_array = explode("_", $file);
+				$id = end($id_array);
+				$id = explode(".", $id);
+				$id = $id[0];
+				$fl = $chk_dir . "/" . $file;
+				$size_mb = intval(filesize($fl) / 1024);
+				$query = mysql_query("SELECT * FROM  `report` where `id_signal`=$id_report");
+				$result = mysql_fetch_array($query);
+			}
+		}
 
-$grupa .= "</td></tr></select>";
-echo $grupa;
-echo "</table>";
-}
+		$grupa .= "</td></tr></select>";
+		echo $grupa;
+		echo "</table>";
+	}
 
-///////////////////////////////////////////////////////////////////////////////////////	
-//////////////////////////////////////////////////////////////////////////////////////
-if((count(glob($folder."/*")))>0){
-echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
+	///////////////////////////////////////////////////////////////////////////////////////	
+	//////////////////////////////////////////////////////////////////////////////////////
+	if ((count(glob($folder . "/*"))) > 0) {
+		echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
 <caption>Список файлов для оповещения контактов с помощью АСПД</caption></H5><p>
 <tr><td style= 'background: SteelBlue; width: 60%; height: 10px;'>Имя файла</p></td><td style= 'background: SteelBlue; height: 10px;'>Дата создания/редактирования</td><td style= 'background: SteelBlue; height: 10px;'>Размер</td></tr>";
-echo "<tr><td colspan='3' style= 'background: #2E8D7E;'><label><input type='checkbox' checked='checked' onClick='selectallASPD(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>"; 
-$fASPD = scandir($folder); 
-                foreach ($fASPD as $fileASPD)
-                {
-						if(preg_match('/(_ASPD_)/', $fileASPD)){
-						$id_array=explode("_", $fileASPD);
-						$id=end($id_array);
-						$id=explode(".",$id);
-						$id=$id[0];
-						$fl=$folder."/".$fileASPD;
-						$size_mb=intval(filesize($fl)/1024);
-						$grupaASPD .= "<tr><td style= 'background: #2E8D7E; height: 10px;'><label><input type='checkbox' checked='checked' name='fileASPD[]' value=".$fileASPD.">".$fileASPD."</td><td style= 'background: #2E8D7E; height: 10px;'><i> ".date($dateFormat, filemtime($fl))."</td><td style= 'background: #2E8D7E; height: 10px;'>".$size_mb." КБ</td></tr>";
+		echo "<tr><td colspan='3' style= 'background: #2E8D7E;'><label><input type='checkbox' checked='checked' onClick='selectallASPD(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>";
+		$fASPD = scandir($folder);
+		foreach ($fASPD as $fileASPD) {
+			if (preg_match('/(_ASPD_)/', $fileASPD)) {
+				$id_array = explode("_", $fileASPD);
+				$id = end($id_array);
+				$id = explode(".", $id);
+				$id = $id[0];
+				$fl = $folder . "/" . $fileASPD;
+				$size_mb = intval(filesize($fl) / 1024);
+				$grupaASPD .= "<tr><td style= 'background: #2E8D7E; height: 10px;'><label><input type='checkbox' checked='checked' name='fileASPD[]' value=" . $fileASPD . ">" . $fileASPD . "</td><td style= 'background: #2E8D7E; height: 10px;'><i> " . date($dateFormat, filemtime($fl)) . "</td><td style= 'background: #2E8D7E; height: 10px;'>" . $size_mb . " КБ</td></tr>";
+			}
+		}
 
-
-                }
-				}
-
-$grupaASPD .= "</td></tr></select>";
-echo $grupaASPD;
-echo "</table>";
-}
-///////////////////////////////////////////////////////////////////////////////////////	
-//////////////////////////////////////////////////////////////////////////////////////
-if((count(glob($folder."/*")))>0){
-echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'>
+		$grupaASPD .= "</td></tr></select>";
+		echo $grupaASPD;
+		echo "</table>";
+	}
+	///////////////////////////////////////////////////////////////////////////////////////	
+	//////////////////////////////////////////////////////////////////////////////////////
+	if ((count(glob($folder . "/*"))) > 0) {
+		echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'>
 <caption style= ' align: left; font-size: 10pt; padding: 2px;'>Список файлов для оповещения МОС</caption>
 <tr><td style= 'background: SteelBlue; width: 60%; height: 10px;'>Имя файла</td><td style= 'background: SteelBlue; height: 10px;'>Дата создания/редактирования</td><td style= 'background: SteelBlue; height: 10px;'>Размер</td></tr>";
-echo "<tr><td colspan='3' style= 'background: #7E8E7E;'><label><input type='checkbox' checked='checked' onClick='selectallMOS(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>"; 
-$fMOS = scandir($folder); 
-                foreach ($fMOS as $fileMOS)
-                {
-						if(preg_match('/(MOS_)/', $fileMOS)){
-						$id_array=explode("_", $fileMOS);
-						$id=end($id_array);
-						$id=explode(".",$id);
-						$id=$id[0];
-						$fl=$folder."/".$fileMOS;
-						$size_mb=intval(filesize($fl)/1024);
-						$grupaMOS .= "<tr><td style= 'background: #8E8D7E; height: 10px;'><label>
-						<input type='checkbox' checked='checked' name='fileMOS[]' value=".$fileMOS.">".$fileMOS."</td>
-						<td style= 'background: #8E8D7E; height: 10px;'><i> ".date($dateFormat, filemtime($fl))."</td>
-						<td style= 'background: #8E8D7E; height: 10px;'>".$size_mb." КБ</td></tr>";
+		echo "<tr><td colspan='3' style= 'background: #7E8E7E;'><label><input type='checkbox' checked='checked' onClick='selectallMOS(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>";
+		$fMOS = scandir($folder);
+		foreach ($fMOS as $fileMOS) {
+			if (preg_match('/(MOS_)/', $fileMOS)) {
+				$id_array = explode("_", $fileMOS);
+				$id = end($id_array);
+				$id = explode(".", $id);
+				$id = $id[0];
+				$fl = $folder . "/" . $fileMOS;
+				$size_mb = intval(filesize($fl) / 1024);
+				$grupaMOS .= "<tr><td style= 'background: #8E8D7E; height: 10px;'><label>
+						<input type='checkbox' checked='checked' name='fileMOS[]' value=" . $fileMOS . ">" . $fileMOS . "</td>
+						<td style= 'background: #8E8D7E; height: 10px;'><i> " . date($dateFormat, filemtime($fl)) . "</td>
+						<td style= 'background: #8E8D7E; height: 10px;'>" . $size_mb . " КБ</td></tr>";
+			}
+		}
 
-
-                }
-				}
-
-$grupaMOS .= "</td></tr></select>";
-echo $grupaMOS;
-echo "</table>";
-}
-///////////////////////////////////////////////////////////////////////////////////////	
+		$grupaMOS .= "</td></tr></select>";
+		echo $grupaMOS;
+		echo "</table>";
+	}
+	///////////////////////////////////////////////////////////////////////////////////////	
 
 
 
 
-echo "<br><br><a href='#' class='btn-style2' onclick='history.go(-1);return false;'>Назад</a>
-<input type='hidden' name='chk_dir' value=".$chk_dir." />
-<input type='hidden' name='number' value=".$number." />
+	echo "<br><br><a href='#' class='btn-style2' onclick='history.go(-1);return false;'>Назад</a>
+<input type='hidden' name='chk_dir' value=" . $chk_dir . " />
+<input type='hidden' name='number' value=" . $number . " />
 <input align=center type='Submit' class='btn-style2' name='mail_ack' value='Далее'></form>";
 }
 
 
-if(!empty($_POST['mail_ack'])){
+if (!empty($_POST['mail_ack'])) {
 
 	$number = $_POST['number'];
 	$file = $_POST['file'];
 	$fileASPD = $_POST['fileASPD'];
 	$fileMOS = $_POST['fileMOS'];
-	
-	for ($c=0; $c<count($file); $c++){
-		$id_array=explode("***", $file[$c]);
-		$id=end($id_array);
-		$id=explode(".",$id);
-		$id_arr[$c]=$id[0];
-		$query1 = mysql_query("SELECT * FROM  `contacts` where `id`=".$id_arr[$c]."");
+
+	for ($c = 0; $c < count($file); $c++) {
+		$id_array = explode("***", $file[$c]);
+		$id = end($id_array);
+		$id = explode(".", $id);
+		$id_arr[$c] = $id[0];
+		$query1 = mysql_query("SELECT * FROM  `contacts` where `id`=" . $id_arr[$c] . "");
 		$result1 = mysql_fetch_array($query1);
-		$mail_list[]=$result1['email']."==".$id_array[0]."==".$result1['name'];
+		$mail_list[] = $result1['email'] . "==" . $id_array[0] . "==" . $result1['name'];
 	}
 
-	$id_post =$id_arr;
+	$id_post = $id_arr;
 	$chk_dir = $_POST['chk_dir'];
 
 	echo "<form onsubmit='return checkForm(this)' style= 'font-size: 11px; border-radius: 0px; text-align: center; padding-left: 5%; padding-right: 5%;' action='informations_send_mail_4list.php' method=POST>";
@@ -226,72 +217,68 @@ if(!empty($_POST['mail_ack'])){
 <td style= 'background: SteelBlue; height: 10px;'>Получатель</td></tr>";
 
 
-	for ($c=0; $c<count($mail_list); $c++){
+	for ($c = 0; $c < count($mail_list); $c++) {
 
-	$mail_str=$mail_list[$c];
-	$mail_str=explode("==",$mail_str);
+		$mail_str = $mail_list[$c];
+		$mail_str = explode("==", $mail_str);
 
-	echo "<tr><td style= 'background: #5D6D7E;'>$mail_str[0]</td><td style= 'background: #5D6D7E;'>$mail_str[1]</td>
+		echo "<tr><td style= 'background: #5D6D7E;'>$mail_str[0]</td><td style= 'background: #5D6D7E;'>$mail_str[1]</td>
 	<td style= 'background: #5D6D7E;'>$mail_str[2]</td></tr>
-	<input type='hidden' name='mail_str[]' value=$mail_str[1] />"; 
+	<input type='hidden' name='mail_str[]' value=$mail_str[1] />";
+	}
 
-					}
-					
-	for ($c=0; $c<count($file); $c++){
+	for ($c = 0; $c < count($file); $c++) {
 		echo "<input type='hidden' name='file_send[]' value=$file[$c] />";
 	}
-					
-	for ($c=0; $c<count($fileASPD); $c++){
 
-	$mail_strASPD=$fileASPD[$c];
-	
-	$id_array_aspd=explode("_", $mail_strASPD);
-	$id_aspd=end($id_array_aspd);
-	$id_array_aspd_done=explode(".", $id_aspd);
-	$query_aspd = mysql_query("SELECT * FROM  `contacts` where `id`=".$id_array_aspd_done[0]."");
-	$result_aspd = mysql_fetch_array($query_aspd);
+	for ($c = 0; $c < count($fileASPD); $c++) {
 
-	echo "<tr><td style= 'background: #2E8D7E;'>$mail_list_ASPD</td><td style= 'background: #2E8D7E;'>$mail_strASPD</td>
+		$mail_strASPD = $fileASPD[$c];
+
+		$id_array_aspd = explode("_", $mail_strASPD);
+		$id_aspd = end($id_array_aspd);
+		$id_array_aspd_done = explode(".", $id_aspd);
+		$query_aspd = mysql_query("SELECT * FROM  `contacts` where `id`=" . $id_array_aspd_done[0] . "");
+		$result_aspd = mysql_fetch_array($query_aspd);
+
+		echo "<tr><td style= 'background: #2E8D7E;'>$mail_list_ASPD</td><td style= 'background: #2E8D7E;'>$mail_strASPD</td>
 	<td style= 'background: #2E8D7E;'>$result_aspd[name]</td>
 	</tr>
-	<input type='hidden' name='mail_strASPD[]' value=$mail_strASPD />"; 
+	<input type='hidden' name='mail_strASPD[]' value=$mail_strASPD />";
+	}
 
-					}
-					
-					//////////////////////////////
-	for ($c=0; $c<count($fileMOS); $c++){
-	$mail_strMOS=$fileMOS[$c];
+	//////////////////////////////
+	for ($c = 0; $c < count($fileMOS); $c++) {
+		$mail_strMOS = $fileMOS[$c];
 
-	echo "<tr><td style= 'background: #2E8D7E;'>$mail_list_ASPD</td><td style= 'background: #2E8D7E;'>$mail_strMOS</td>
+		echo "<tr><td style= 'background: #2E8D7E;'>$mail_list_ASPD</td><td style= 'background: #2E8D7E;'>$mail_strMOS</td>
 	</tr>
 	
-	<input type='hidden' name='mail_strMOS[]' value=$mail_strMOS />"; 
-					}
-//////////////////////////////
+	<input type='hidden' name='mail_strMOS[]' value=$mail_strMOS />";
+	}
+	//////////////////////////////
 
 	echo "</table>";
-	$string = serialize($mail_list); 
-					
+	$string = serialize($mail_list);
+
 
 	echo "<br><br> <a href='#' class='btn-style2' onclick='history.go(-2);return false;'>Назад</a>
-<input type='hidden' name='chk_dir' value=".$chk_dir." /><input type='hidden' name='id_post[]' value=".$id_post." />
+<input type='hidden' name='chk_dir' value=" . $chk_dir . " /><input type='hidden' name='id_post[]' value=" . $id_post . " />
 <input type='hidden' name='mail_list[]' value=$mail_list />
 <input type='hidden' name='number' value=$number />
 <input align=center type='Submit' class='btn-style3' name='mail_send' value='Отправить'></form>";
-
-
 }
 
-if(!empty($_POST['mail_send'])){
+if (!empty($_POST['mail_send'])) {
 	$number = $_POST['number'];
 	$chk_dir = $_POST['chk_dir'];
 	$mail_str = $_POST['mail_str'];
 	$mail_strASPD = $_POST['mail_strASPD'];
 	$mail_strMOS = $_POST['mail_strMOS'];
 	$file_send = $_POST['file_send'];
-	
-	
-	$html = '<p style= "text-align: justify;"><H2>Таблица сформированных писем по донесению '.$number.'</H2></p>
+
+
+	$html = '<p style= "text-align: justify;"><H2>Таблица сформированных писем по донесению ' . $number . '</H2></p>
 <table align="center" border="1" style= "width: 100%; align: center; color: black; font-size: 12pt; border-style: solid; text-align: center;">
 <tbody>
 <tr><td style= "background: #F0F8FF; width: 35%;">Получатель</p></td>
@@ -300,278 +287,276 @@ if(!empty($_POST['mail_send'])){
 <td style= "background: #F0F8FF; height: 14px; width: 15%;">Телефон</td>
 <td style= "background: #F0F8FF; height: 14px; width: 10%;">Email</td>
 <td style= "background: #F0F8FF; height: 14px; width: 30%;">Подтверждение получения</td></tr>';
-	
-	
-	
+
+
+
 	echo "<table align='center' style= 'width: 80%; align: center; color: white; font-size: 7pt;'><br><H5>
 <caption>Таблица сформированных писем</caption></H5><p>
 <tr><td style= 'background: SteelBlue; '>Получатель</p></td><td style= 'background: SteelBlue; height: 10px;'>Время формирования рассылки</td><td style= 'background: SteelBlue; height: 10px;'>Отправленный файл</td>
 <td style= 'background: SteelBlue; height: 10px;'>Телефон</td>
 <td style= 'background: SteelBlue; height: 10px;'>Email</td></tr>";
 
-$symbol=array('<br>','<br />', '\r\n', '\r', '\n', ' ', '<br /><br />');
+	$symbol = array('<br>', '<br />', '\r\n', '\r', '\n', ' ', '<br /><br />');
 
-	for ($c=0; $c<count($file_send); $c++){
-		$id_array=explode("***", $file_send[$c]);
-		$id=end($id_array);
+	for ($c = 0; $c < count($file_send); $c++) {
+		$id_array = explode("***", $file_send[$c]);
+		$id = end($id_array);
 		//$id=explode(".",$id);
 		//$id=$id[0];
-		$query1 = mysql_query("SELECT * FROM  `contacts` where `id`=".$id."");
+		$query1 = mysql_query("SELECT * FROM  `contacts` where `id`=" . $id . "");
 		$result1 = mysql_fetch_array($query1);
-		$mail_list=$result1['email'];
-		$mail_list=str_replace($symbol, '', $mail_list);
-		$mail_list=trim($mail_list);
+		$mail_list = $result1['email'];
+		$mail_list = str_replace($symbol, '', $mail_list);
+		$mail_list = trim($mail_list);
 		//echo "<br>".$file_send[$c]."<br>";
 		$pos = strpos($mail_list, ";");
-		if ($pos===false){
-		
+		if ($pos === false) {
+
 			echo "<tr><td style= 'background: #5D6D7E;'><b>$result1[name]</b></td>
 			<td style= 'background: #5D6D7E;'><b>$date</b></td>
 			<td style= 'background: #5D6D7E;'><b>$id_array[0]</b></td>
 			<td style= 'background: #5D6D7E;'><b>$result1[phone]</b></td>
-			<td style= 'background: #5D6D7E;'><b>$mail_list</b></td></tr>"; 
-			
-			$html = $html.'
-			<tr><td>'.$result1[name].'</td>
-			<td>'.$date.'</td>
-			<td>'.$id_array[0].'</td>
-			<td>'.$result1[phone].'</td>
-			<td>'.$mail_list.'</td>
+			<td style= 'background: #5D6D7E;'><b>$mail_list</b></td></tr>";
+
+			$html = $html . '
+			<tr><td>' . $result1[name] . '</td>
+			<td>' . $date . '</td>
+			<td>' . $id_array[0] . '</td>
+			<td>' . $result1[phone] . '</td>
+			<td>' . $mail_list . '</td>
 			<td></td></tr>';
-		
-			
-			$reciver_log=$reciver_log.$result1[name]."; ";
-			$filel_log=$filel_log.$file_send[$c]."; ";
-			$mail_log=$mail_log.$mail_list."; ";
-			
-		//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
+
+
+			$reciver_log = $reciver_log . $result1[name] . "; ";
+			$filel_log = $filel_log . $file_send[$c] . "; ";
+			$mail_log = $mail_log . $mail_list . "; ";
+
+			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
 			////вызов функции отправки письма
-				$to=$mail_list;
-				$filename=$id_array[0];
-				$file=$chk_dir.$id_array[0];
-				////////////////////////////////////////////////////////////////$file=$chk_dir."/".$id_array[0];
-				//echo $file;
-				include 'mail54.php';
+			$to = $mail_list;
+			$filename = $id_array[0];
+			$file = $chk_dir . $id_array[0];
+			////////////////////////////////////////////////////////////////$file=$chk_dir."/".$id_array[0];
+			//echo $file;
+			include 'mail54.php';
 			//	unlink($file);
 
-		}
-		else{
-			$mail_array=explode(";",$mail_list);
-			for ($x=0; $x<count($mail_array); $x++){
-					$mail_array[$x]=str_replace($symbol, '', $mail_array[$x]);
-					$mail_array[$x]=trim($mail_array[$x]);
-			echo "<tr><td style= 'background: #5D6D7E;'><b>$result1[name]</b></td>
+		} else {
+			$mail_array = explode(";", $mail_list);
+			for ($x = 0; $x < count($mail_array); $x++) {
+				$mail_array[$x] = str_replace($symbol, '', $mail_array[$x]);
+				$mail_array[$x] = trim($mail_array[$x]);
+				echo "<tr><td style= 'background: #5D6D7E;'><b>$result1[name]</b></td>
 			<td style= 'background: #5D6D7E;'><b>$date</b></td>
 			<td style= 'background: #5D6D7E;'><b>$id_array[0]</b></td>
 			<td style= 'background: #5D6D7E;'><b>$result1[phone]</b></td>
 			<td style= 'background: #5D6D7E;'><b>$mail_array[$x]</b></td></tr>";
-			
-			
-			$html = $html.'
-		<tr><td> '.$result1[name].' </td>
-			<td> '.$date.' </td>
-			<td> '.$id_array[0].' </td>
-			<td> '.$result1[phone].' </td>
-			<td> '.$mail_array[$x].' </td>
+
+
+				$html = $html . '
+		<tr><td> ' . $result1[name] . ' </td>
+			<td> ' . $date . ' </td>
+			<td> ' . $id_array[0] . ' </td>
+			<td> ' . $result1[phone] . ' </td>
+			<td> ' . $mail_array[$x] . ' </td>
 			<td></td></tr>';
-			
-			
-			$reciver_log=$reciver_log.$result1[name]."; ";
-			$filel_log=$filel_log.$mail_str[$c]."; ";
-			$mail_log=$mail_log.$mail_array[$x]."; ";
-			
+
+
+				$reciver_log = $reciver_log . $result1[name] . "; ";
+				$filel_log = $filel_log . $mail_str[$c] . "; ";
+				$mail_log = $mail_log . $mail_array[$x] . "; ";
+
 				//echo "Письмо будет отправлено получателю: ".$mail_array[$x]."  Во вложении файл: ".$mail_str[$c]."<br><br>";
 				////вызов функции отправки письма
-				$to=$mail_array[$x];
-				$filename=$id_array[0];
-				$file=$chk_dir.$id_array[0];
+				$to = $mail_array[$x];
+				$filename = $id_array[0];
+				$file = $chk_dir . $id_array[0];
 				/////////////////////////////////////////////////////////////////////$file=$chk_dir."/".$id_array[0];
 				include 'mail54.php';
 				//unlink($file);
 			}
 			//unlink($file);
 		}
-			//if (!copy($filepath, $dir."archive/".$mail_str[$c])) {
-			if (!copy($file, $dir."archive/".$mail_str[$c])) {
-			if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
+		//if (!copy($filepath, $dir."archive/".$mail_str[$c])) {
+		if (!copy($file, $dir . "archive/" . $mail_str[$c])) {
+			if (!copy($chk_dir . "/" . $mail_str[$c], $dir . "archive/" . $mail_str[$c])) {
 				echo "не удалось скопировать $mail_str[$c]...\n";
 			}
-			}
-			
-		if (!in_array($mail_str[$c], $file_array)) {
-			$file_array[]=$mail_str[$c];
 		}
-			}
-		
-		$fl = scandir($chk_dir); 
-                foreach ($fl as $files){
-					
-						if (in_array($files, $file_array)) {
-						$files_rtf=str_replace('.pdf', '.rtf', $files);
-						unlink ($chk_dir.$files);
-						unlink ($chk_dir.$files_rtf);
-		}	
-                }
-	
-	
+
+		if (!in_array($mail_str[$c], $file_array)) {
+			$file_array[] = $mail_str[$c];
+		}
+	}
+
+	$fl = scandir($chk_dir);
+	foreach ($fl as $files) {
+
+		if (in_array($files, $file_array)) {
+			$files_rtf = str_replace('.pdf', '.rtf', $files);
+			unlink($chk_dir . $files);
+			unlink($chk_dir . $files_rtf);
+		}
+	}
+
+
 	///////////////////////////////////////////
-//ASPD
-if(count($mail_strASPD)>0){
-	for ($c=0; $c<count($mail_strASPD); $c++){
-		
+	//ASPD
+	if (count($mail_strASPD) > 0) {
+		for ($c = 0; $c < count($mail_strASPD); $c++) {
+
 
 			echo "<tr><td style= 'background: #5D6D7E;'><b>Дежурный АСПД</b></td>
 			<td style= 'background: #5D6D7E;'><b>$date</b></td>
 			<td style= 'background: #5D6D7E;'><b>$mail_strASPD[$c]</b></td>
 			<td style= 'background: #5D6D7E;'><b>---</b></td>
-			<td style= 'background: #5D6D7E;'><b>$mail_list_ASPD</b></td></tr>"; 
-			
-			$html = $html.'
+			<td style= 'background: #5D6D7E;'><b>$mail_list_ASPD</b></td></tr>";
+
+			$html = $html . '
 		<tr><td> Дежурный АСПД </td>
-			<td> '.$date.' </td>
-			<td> '.$mail_strASPD[$c].' </td>
+			<td> ' . $date . ' </td>
+			<td> ' . $mail_strASPD[$c] . ' </td>
 			<td> --- </td>
-			<td> '.$mail_list_ASPD.' </td>
+			<td> ' . $mail_list_ASPD . ' </td>
 			<td></td></tr>';
-			
-			$reciver_log=$reciver_log."Дежурный АСПД; ";
-			$fail_log=$fail_log.$mail_strASPD[$c]."; ";
-			$mail_log=$mail_log.$mail_list_ASPD."; ";
-			
-		//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
+
+			$reciver_log = $reciver_log . "Дежурный АСПД; ";
+			$fail_log = $fail_log . $mail_strASPD[$c] . "; ";
+			$mail_log = $mail_log . $mail_list_ASPD . "; ";
+
+			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
 			////вызов функции отправки письма
-				//$to=$mail_list_ASPD;
-				$filename=$mail_strASPD[$c];
-				$file=$chk_dir."/".$mail_strASPD[$c];
-				
-				$file=str_replace("//", '/', $file);
-				//echo $file;
+			//$to=$mail_list_ASPD;
+			$filename = $mail_strASPD[$c];
+			$file = $chk_dir . "/" . $mail_strASPD[$c];
+
+			$file = str_replace("//", '/', $file);
+			//echo $file;
 			//	include 'mail54.php';
 			//	unlink($file);
-			
-			$fileMove=$dir_public.'aspd/today/'.$mail_strASPD[$c];
+
+			$fileMove = $dir_public . 'aspd/today/' . $mail_strASPD[$c];
 			if (!copy($file, $fileMove)) {
 				echo "не удалось скопировать $mail_strASPD[$c]...\n";
-			}		
-		chmod($fileMove, 00777);
-		chgrp($fileMove, "tc_upr");
+			}
+			chmod($fileMove, 00777);
+			chgrp($fileMove, "tc_upr");
 
-			if (!copy($file, $dir."archive/".$mail_strASPD[$c])) {
-			//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
+			if (!copy($file, $dir . "archive/" . $mail_strASPD[$c])) {
+				//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
 				echo "не удалось скопировать $mail_strASPD[$c]...\n";
 			}
 			//if(file_exists($dir."archive/".$mail_str[$c])) {
 			//	unlink($file);
 			//echo $file."<br>";
-			unlink ( $file);
+			unlink($file);
 			//$filepath_rtf=str_replace('.pdf', '.rtf', $file);
 			//unlink ( $filepath_rtf);
 			//}
 
+		}
 	}
-	}
-//ASPD
+	//ASPD
 
-//MOS
-if(count($mail_strMOS)>0){
-	for ($c=0; $c<count($mail_strMOS); $c++){
-		
+	//MOS
+	if (count($mail_strMOS) > 0) {
+		for ($c = 0; $c < count($mail_strMOS); $c++) {
+
 
 			echo "<tr><td style= 'background: #5D6D7E;'><b>Дежурный АСПД</b></td>
 			<td style= 'background: #5D6D7E;'><b>$date</b></td>
 			<td style= 'background: #5D6D7E;'><b>$mail_strMOS[$c]</b></td>
 			<td style= 'background: #5D6D7E;'><b>---</b></td>
-			<td style= 'background: #5D6D7E;'><b>$mail_list_ASPD</b></td></tr>"; 
-			
-			$html = $html.'
+			<td style= 'background: #5D6D7E;'><b>$mail_list_ASPD</b></td></tr>";
+
+			$html = $html . '
 			<tr><td> Дежурный АСПД </td>
-			<td> '.$date.' </td>
-			<td> '.$mail_strMOS[$c].' </td>
+			<td> ' . $date . ' </td>
+			<td> ' . $mail_strMOS[$c] . ' </td>
 			<td> --- </td>
-			<td> '.$mail_list_ASPD.' </td>
+			<td> ' . $mail_list_ASPD . ' </td>
 			<td></td></tr>';
-			
-			$reciver_log=$reciver_log."Дежурный АСПД; ";
-			$fail_log=$fail_log.$mail_strMOS[$c]."; ";
-			$mail_log=$mail_log.$mail_list_ASPD."; ";
-			
-		//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
+
+			$reciver_log = $reciver_log . "Дежурный АСПД; ";
+			$fail_log = $fail_log . $mail_strMOS[$c] . "; ";
+			$mail_log = $mail_log . $mail_list_ASPD . "; ";
+
+			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
 			////вызов функции отправки письма
-				//$to=$mail_list_ASPD;
-				$filename=$mail_strMOS[$c];
-				
-				$file=$chk_dir."/".$mail_strMOS[$c];
-				$file=str_replace("//", '/', $file);
-				//echo $file;
-//				echo $filename;
-				//include 'mail54.php';
+			//$to=$mail_list_ASPD;
+			$filename = $mail_strMOS[$c];
+
+			$file = $chk_dir . "/" . $mail_strMOS[$c];
+			$file = str_replace("//", '/', $file);
+			//echo $file;
+			//				echo $filename;
+			//include 'mail54.php';
 			//	unlink($file);
 
-$fileMove=$dir_public.'aspd/today/'.$mail_strMOS[$c];	
-	
+			$fileMove = $dir_public . 'aspd/today/' . $mail_strMOS[$c];
+
 			if (!copy($file, $fileMove)) {
-			//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
-				echo "не удалось скопировать ".$mail_strMOS[$c]."...\n";
+				//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
+				echo "не удалось скопировать " . $mail_strMOS[$c] . "...\n";
 			}
 			chmod($fileMove, 00777);
-			chgrp ($fileMove, "tc_upr");
-			if (!copy($file, $dir."archive/".$mail_strMOS[$c])) {
-			//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
+			chgrp($fileMove, "tc_upr");
+			if (!copy($file, $dir . "archive/" . $mail_strMOS[$c])) {
+				//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
 				echo "не удалось скопировать $mail_strASPD[$c]...\n";
 			}
 			//if(file_exists($dir."archive/".$mail_str[$c])) {
 			//	unlink($file);
 			//echo $file."<br>";
-			unlink ( $file);
+			unlink($file);
 			//$filepath_rtf=str_replace('.pdf', '.rtf', $filepath);
 			//unlink ( $filepath_rtf);
 			//}
 
+		}
 	}
-	}
-//MOS
+	//MOS
 
-////////////////////////////////////////////
-	
-	
+	////////////////////////////////////////////
+
+
 	echo "</table><br>";
-	$login_user=$_SESSION['login'];
-	$data_log=date('Y-m-d-H-i-s');
-	$html = $html.'</tbody></table>';
-	$output="Output";
+	$login_user = $_SESSION['login'];
+	$data_log = date('Y-m-d-H-i-s');
+	$html = $html . '</tbody></table>';
+	$output = "Output";
 	include 'mpdf/mpdf.php';
-	$mpdf= new mPDF('', 'A4', '', '', 20, 10, 20);
+	$mpdf = new mPDF('', 'A4', '', '', 20, 10, 20);
 	include  'report_PDF_mail_report.php';
-	
-//	$mpdf->$output($dir.'RO/'.$area_send.$date_now_file.'_'.$number.'_'.$contacts[$i].'.pdf', 'F');
-	$mpdf->$output($dir.'mail_report/'.$login_user.'_'.$data_log.'_'.$number.'.pdf', 'F');
-	echo '<H3>Отчет сформированных писем сссохранен в: <b>'.$dir.'mail_report/'.$login_user.'_'.$data_log.'_'.$number.'.pdf </b></H3>';
-	
-	
+
+	//	$mpdf->$output($dir.'RO/'.$area_send.$date_now_file.'_'.$number.'_'.$contacts[$i].'.pdf', 'F');
+	$mpdf->$output($dir . 'mail_report/' . $login_user . '_' . $data_log . '_' . $number . '.pdf', 'F');
+	echo '<H3>Отчет сформированных писем сссохранен в: <b>' . $dir . 'mail_report/' . $login_user . '_' . $data_log . '_' . $number . '.pdf </b></H3>';
+
+
 	echo "<table align='center' style= 'width: 40%; align: center; background: #f5f5f5'><tr><td><a align=center class='btn-style4' href='/informations.php' style= 'float: center;'>Донесения</a></td><td>
 <form style= 'float: center;'><input type='button' class='btn-style4' value='Печать страницы' onClick='window.print()' style= 'float: center;'></form></td></tr></table>";
 
-		
-				$ip = $_SERVER['REMOTE_ADDR'];
-				
-				$res_text="Под учетной записью ".$login_user." Отправлена рассылка получателям ".$reciver_log."<br>. Отправлены файлы ".$fail_log."
-				<br> По следующим почтовым адресам: ".$mail_log;
-				$result_log="INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
-				mysql_query($result_log);
 
+	$ip = $_SERVER['REMOTE_ADDR'];
+
+	$res_text = "Под учетной записью " . $login_user . " Отправлена рассылка получателям " . $reciver_log . "<br>. Отправлены файлы " . $fail_log . "
+				<br> По следующим почтовым адресам: " . $mail_log;
+	$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
+	mysql_query($result_log);
 }
 ?>
 
 <script type="text/javascript">
-function checkForm(form){
-var promt = confirm("Рассылка будет произведена после нажатия на кнопку 'OK' \n Не нажимайте повторно 'Отправить', дождитесь отчетной таблицы по выполненной рассылке.");
-  if (promt == true) {
-    return true;
-  } else {
-    return false;
-  }
+	function checkForm(form) {
+		var promt = confirm("Рассылка будет произведена после нажатия на кнопку 'OK' \n Не нажимайте повторно 'Отправить', дождитесь отчетной таблицы по выполненной рассылке.");
+		if (promt == true) {
+			return true;
+		} else {
+			return false;
+		}
 
 
-alert( isAdmin );
-};
+		alert(isAdmin);
+	};
 </script>

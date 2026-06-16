@@ -17,7 +17,8 @@
 //  limitations under the License.
 //
 
-class pdf_context {
+class pdf_context
+{
 
 	var $file;
 	var $buffer;
@@ -28,7 +29,8 @@ class pdf_context {
 
 	// Constructor
 
-	function __construct($f) {
+	function __construct($f)
+	{
 		$this->file = $f;
 		$this->reset();
 	}
@@ -37,9 +39,10 @@ class pdf_context {
 	// pointer to a new location
 	// and reset the buffered data
 
-	function reset($pos = null, $l = 100) {
-		if (!is_null ($pos)) {
-			fseek ($this->file, $pos);
+	function reset($pos = null, $l = 100)
+	{
+		if (!is_null($pos)) {
+			fseek($this->file, $pos);
 		}
 
 		$this->buffer = $l > 0 ? fread($this->file, $l) : '';
@@ -54,7 +57,8 @@ class pdf_context {
 	// from attempting to access data that does
 	// not exist
 
-	function ensure_content() {
+	function ensure_content()
+	{
 		if ($this->offset >= $this->length - 1) {
 			return $this->increase_length();
 		} else {
@@ -64,7 +68,8 @@ class pdf_context {
 
 	// Forcefully read more data into the buffer
 
-	function increase_length($l=100) {
+	function increase_length($l = 100)
+	{
 		if (feof($this->file)) {
 			return false;
 		} else {
@@ -73,6 +78,4 @@ class pdf_context {
 			return true;
 		}
 	}
-
 }
-?>

@@ -50,8 +50,8 @@ class PHPRtfLite_DocHead_ColorTable
 
         if (strlen($color) == 3) {
             $color = str_repeat(substr($color, 0, 1), 2)
-                   . str_repeat(substr($color, 1, 1), 2)
-                   . str_repeat(substr($color, 2, 1), 2);
+                . str_repeat(substr($color, 1, 1), 2)
+                . str_repeat(substr($color, 2, 1), 2);
         }
 
         return strtoupper($color);
@@ -127,5 +127,4 @@ class PHPRtfLite_DocHead_ColorTable
 
         return $content;
     }
-
 }

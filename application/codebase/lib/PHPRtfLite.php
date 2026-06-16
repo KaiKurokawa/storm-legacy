@@ -355,10 +355,10 @@ class PHPRtfLite
                 $minutes    = date('i', $value);
 
                 $value = '\yr' . $year
-                       . '\mo' . $month
-                       . '\dy' . $day
-                       . '\hr' . $hours
-                       . '\min' . $minutes;
+                    . '\mo' . $month
+                    . '\dy' . $day
+                    . '\hr' . $hours
+                    . '\min' . $minutes;
                 break;
             default:
                 $value = self::quoteRtfCode($value);
@@ -377,8 +377,8 @@ class PHPRtfLite
     public function getProperty($name)
     {
         return isset($this->_properties[$name])
-               ? $this->_properties[$name]
-               : null;
+            ? $this->_properties[$name]
+            : null;
     }
 
 
@@ -1017,10 +1017,13 @@ class PHPRtfLite
      * @param boolean                   $right
      * @param boolean                   $bottom
      */
-    public function setBorders(PHPRtfLite_Border_Format $borderFormat,
-                               $left = true, $top = true,
-                               $right = true, $bottom = true)
-    {
+    public function setBorders(
+        PHPRtfLite_Border_Format $borderFormat,
+        $left = true,
+        $top = true,
+        $right = true,
+        $bottom = true
+    ) {
         if ($this->_border === null) {
             $this->_border = new PHPRtfLite_Border($this);
         }
@@ -1035,7 +1038,7 @@ class PHPRtfLite
      */
     public function setOddEvenDifferent($different = true)
     {
-         $this->_useOddEvenDifferent = $different;
+        $this->_useOddEvenDifferent = $different;
     }
 
 
@@ -1243,8 +1246,7 @@ class PHPRtfLite
 
         if (false !== strpos($_SERVER['HTTP_USER_AGENT'], 'MSIE 5.5')) {
             header('Content-Disposition: filename="' . $filename . '"');
-        }
-        else {
+        } else {
             header('Content-Disposition: attachment; filename="' . $filename . '"');
         }
         header('Content-type: application/msword');
@@ -1265,14 +1267,14 @@ class PHPRtfLite
      */
     protected function getInfoPart()
     {
-        $part = '{\info'."\r\n";
+        $part = '{\info' . "\r\n";
 
         foreach ($this->_properties as $key => $value) {
             $value = PHPRtfLite_Utf8::getUnicodeEntities($value, $this->_charset);
-            $part .= '{\\' . $key . ' ' . $value . '}'."\r\n";
+            $part .= '{\\' . $key . ' ' . $value . '}' . "\r\n";
         }
 
-        $part .= '}'."\r\n";
+        $part .= '}' . "\r\n";
 
         return $part;
     }
@@ -1349,8 +1351,7 @@ class PHPRtfLite
                 $file = sys_get_temp_dir() . '/' . md5(microtime(true)) . '.rtf';
             }
             $this->_writer->setFilename($file);
-        }
-        else if (!($this->_writer instanceof PHPRtfLite_Writer_String)) {
+        } else if (!($this->_writer instanceof PHPRtfLite_Writer_String)) {
             $this->_writer = new PHPRtfLite_Writer_String();
         }
     }
@@ -1412,7 +1413,7 @@ class PHPRtfLite
             }
         }
 
-        $this->_writer->write('\paperw' . PHPRtfLite_Unit::getUnitInTwips($paperWidth)  .' ');
+        $this->_writer->write('\paperw' . PHPRtfLite_Unit::getUnitInTwips($paperWidth)  . ' ');
         $this->_writer->write('\paperh' . PHPRtfLite_Unit::getUnitInTwips($paperHeight) . ' ');
 
         // hyphenation
@@ -1486,5 +1487,4 @@ class PHPRtfLite
         $this->_writer->write('}');
         $this->_writer->close();
     }
-
 }

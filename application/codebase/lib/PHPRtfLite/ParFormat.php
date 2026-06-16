@@ -401,19 +401,19 @@ class PHPRtfLite_ParFormat
         }
 
         if ($this->_indentRight > 0) {
-            $content .= '\ri' . PHPRtfLite_Unit::getUnitInTwips($this->_indentRight) .' ';
+            $content .= '\ri' . PHPRtfLite_Unit::getUnitInTwips($this->_indentRight) . ' ';
         }
 
         if ($this->_spaceBefore > 0) {
-            $content .= '\sb' . $this->_spaceBefore.' ';
+            $content .= '\sb' . $this->_spaceBefore . ' ';
         }
 
         if ($this->_spaceAfter > 0) {
-            $content .= '\sa' . $this->_spaceAfter.' ';
+            $content .= '\sa' . $this->_spaceAfter . ' ';
         }
 
         if ($this->_spaceBetweenLines > 0) {
-            $content .= '\sl' . $this->_spaceBetweenLines.' ';
+            $content .= '\sl' . $this->_spaceBetweenLines . ' ';
         }
 
         if ($this->_border) {
@@ -433,5 +433,4 @@ class PHPRtfLite_ParFormat
 
         return $content;
     }
-
 }

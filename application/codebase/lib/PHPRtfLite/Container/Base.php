@@ -170,11 +170,12 @@ abstract class PHPRtfLite_Container_Base
      * @param   boolean                 $convertTagsToRtf   if false, then html style tags are not replaced with rtf code
      * @return  PHPRtfLite_Element
      */
-    public function writeText($text,
-                              PHPRtfLite_Font $font = null,
-                              PHPRtfLite_ParFormat $parFormat = null,
-                              $convertTagsToRtf = true)
-    {
+    public function writeText(
+        $text,
+        PHPRtfLite_Font $font = null,
+        PHPRtfLite_ParFormat $parFormat = null,
+        $convertTagsToRtf = true
+    ) {
         $element = new PHPRtfLite_Element($this->_rtf, $text, $font, $parFormat);
         if ($convertTagsToRtf) {
             $element->setConvertTagsToRtf();
@@ -195,12 +196,13 @@ abstract class PHPRtfLite_Container_Base
      * @param boolean               $convertTagsToRtf   if false, then html style tags are not replaced with rtf code
      * @return  PHPRtfLite_Element
      */
-    public function writeHyperLink($hyperlink,
-                                   $text,
-                                   PHPRtfLite_Font $font = null,
-                                   PHPRtfLite_ParFormat $parFormat = null,
-                                   $convertTagsToRtf = true)
-    {
+    public function writeHyperLink(
+        $hyperlink,
+        $text,
+        PHPRtfLite_Font $font = null,
+        PHPRtfLite_ParFormat $parFormat = null,
+        $convertTagsToRtf = true
+    ) {
         $element = new PHPRtfLite_Element_Hyperlink($this->_rtf, $text, $font, $parFormat);
         $element->setHyperlink($hyperlink);
         if ($convertTagsToRtf) {
@@ -412,5 +414,4 @@ abstract class PHPRtfLite_Container_Base
         }
         return false;
     }
-
 }

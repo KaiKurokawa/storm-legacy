@@ -48,5 +48,4 @@ class PHPRtfLite_Image_Gd extends PHPRtfLite_Image
                 break;
         }
     }
-
 }

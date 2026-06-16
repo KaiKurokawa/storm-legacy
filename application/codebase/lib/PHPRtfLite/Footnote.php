@@ -251,8 +251,8 @@ class PHPRtfLite_Footnote
 
         $stream->write(
             '{' . $typeSetting . '\chftn}'
-            . '{' . $this->getTypeAsRtfCode()
-            . '\pard\plain\lin283\fi-283 '
+                . '{' . $this->getTypeAsRtfCode()
+                . '\pard\plain\lin283\fi-283 '
         );
 
         if ($this->_parFormat) {
@@ -265,9 +265,8 @@ class PHPRtfLite_Footnote
         $textEncoded = PHPRtfLite::quoteRtfCode($this->_text);
         $stream->write(
             '{\up6\chftn}' . "\r\n"
-            . PHPRtfLite_Utf8::getUnicodeEntities($textEncoded, $charset)
-            . '} '
+                . PHPRtfLite_Utf8::getUnicodeEntities($textEncoded, $charset)
+                . '} '
         );
     }
-
 }

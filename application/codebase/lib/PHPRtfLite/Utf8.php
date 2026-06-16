@@ -41,10 +41,9 @@ class PHPRtfLite_Utf8
         if ($inCharset != 'UTF-8') {
             if (extension_loaded('iconv')) {
                 $text = iconv($inCharset, 'UTF-8//TRANSLIT', $text);
-            }
-            else {
+            } else {
                 throw new PHPRtfLite_Exception('Iconv extension is not available! '
-                                             . 'Activate this extension or use UTF-8 encoded texts!');
+                    . 'Activate this extension or use UTF-8 encoded texts!');
             }
         }
         $text = self::utf8ToUnicode($text);
@@ -64,13 +63,12 @@ class PHPRtfLite_Utf8
         $values = array();
         $lookingFor = 1;
 
-        for ($i = 0; $i < strlen($str); $i++ ) {
+        for ($i = 0; $i < strlen($str); $i++) {
             $thisValue = ord($str[$i]);
 
             if ($thisValue < 128) {
                 $unicode[] = $thisValue;
-            }
-            else {
+            } else {
                 if (count($values) == 0) {
                     $lookingFor = $thisValue < 224 ? 2 : 3;
                 }
@@ -79,8 +77,8 @@ class PHPRtfLite_Utf8
 
                 if (count($values) == $lookingFor) {
                     $number = $lookingFor == 3
-                              ? (($values[0] % 16) * 4096) + (($values[1] % 64) * 64) + ($values[2] % 64)
-                              : (($values[0] % 32) * 64) + ($values[1] % 64);
+                        ? (($values[0] % 16) * 4096) + (($values[1] % 64) * 64) + ($values[2] % 64)
+                        : (($values[0] % 32) * 64) + ($values[1] % 64);
 
                     $unicode[] = $number;
                     $values = array();
@@ -106,12 +104,11 @@ class PHPRtfLite_Utf8
         foreach ($unicode as $value) {
             if ($value != 65279) {
                 $entities .= $value > 127
-                             ? '\uc0{\u' . $value . '}'
-                             : chr($value);
+                    ? '\uc0{\u' . $value . '}'
+                    : chr($value);
             }
         }
 
         return $entities;
     }
-
 }

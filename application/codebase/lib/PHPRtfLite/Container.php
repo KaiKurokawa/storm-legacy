@@ -155,5 +155,4 @@ abstract class PHPRtfLite_Container extends PHPRtfLite_Container_Base
     {
         $this->addEmptyParagraph($font, $parFormat);
     }
-
 }

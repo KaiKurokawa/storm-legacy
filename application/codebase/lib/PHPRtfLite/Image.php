@@ -257,7 +257,7 @@ abstract class PHPRtfLite_Image
         $imageHeight = $this->_imageHeight ? $this->_imageHeight : 100;
         if ($this->_width > 0) {
             $imageWidth = $this->_imageWidth ? $this->_imageWidth : 100;
-            $height = ($imageHeight /$imageWidth) * $this->_width;
+            $height = ($imageHeight / $imageWidth) * $this->_width;
             return PHPRtfLite_Unit::getUnitInTwips($height);
         }
 
@@ -271,10 +271,10 @@ abstract class PHPRtfLite_Image
     private static function getMissingImage()
     {
         $string = 'iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAIAAAAC64paAAAAAXNSR0IArs4c6QAAAAlwSFlzAAALEwAA'
-                . 'CxMBAJqcGAAAAAd0SU1FB9gMGgoaGog16G8AAAAZdEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIEdJTVBX'
-                . 'gQ4XAAAAfUlEQVQ4y62TsQ3AIAwEnRcSc2T/eVIzR7p0yAn+N4K4xD49cHBctl7FzM57hWzVsBHs4Fat'
-                . '1TzNz2BsC5Im95OHfF/0F/RKZnxIBtseeUYG8IcXZAyPo+wh/ORZWGH+oK1of0h9Ch4zPhmPlBQ8tCTd'
-                . 'KjMYm9nyXPQ31PUAECcxtbZxAkYAAAAASUVORK5CYII=';
+            . 'CxMBAJqcGAAAAAd0SU1FB9gMGgoaGog16G8AAAAZdEVYdENvbW1lbnQAQ3JlYXRlZCB3aXRoIEdJTVBX'
+            . 'gQ4XAAAAfUlEQVQ4y62TsQ3AIAwEnRcSc2T/eVIzR7p0yAn+N4K4xD49cHBctl7FzM57hWzVsBHs4Fat'
+            . '1TzNz2BsC5Im95OHfF/0F/RKZnxIBtseeUYG8IcXZAyPo+wh/ORZWGH+oK1of0h9Ch4zPhmPlBQ8tCTd'
+            . 'KjMYm9nyXPQ31PUAECcxtbZxAkYAAAAASUVORK5CYII=';
 
         return $string;
     }
@@ -332,10 +332,10 @@ abstract class PHPRtfLite_Image
 
         return self::createMissingImage($rtf, $width, $height);
     }
-	
-	
-	
-	
+
+
+
+
 
 
     /**
@@ -455,5 +455,4 @@ abstract class PHPRtfLite_Image
     {
         return $this->_imageRtfType;
     }
-
 }

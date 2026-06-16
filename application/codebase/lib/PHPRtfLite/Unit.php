@@ -102,5 +102,4 @@ class PHPRtfLite_Unit
         }
         return ($value * $unitFrom) / $unitTo;
     }
-
 }

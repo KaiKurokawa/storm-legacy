@@ -132,5 +132,4 @@ class PHPRtfLite_Table_Row
     {
         return $this->_rowIndex;
     }
-
 }

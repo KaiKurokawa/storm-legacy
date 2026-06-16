@@ -36,5 +36,4 @@ class PHPRtfLite_Container_Footer extends PHPRtfLite_Container_Header
      * @var string
      */
     protected $_rtfType = 'footer';
-
 }

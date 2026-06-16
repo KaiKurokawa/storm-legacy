@@ -114,7 +114,7 @@ class PHPRtfLite_List_Numbering extends PHPRtfLite_List
                 return $this->getRomanNumber($number);
             case self::TYPE_ROMAN_LOWER:
                 return $this->getRomanNumber($number, true);
-            // default is alpha
+                // default is alpha
             default:
                 return $number;
         }
@@ -174,7 +174,7 @@ class PHPRtfLite_List_Numbering extends PHPRtfLite_List
             // Determine the number of matches
             $matches = intval($number / $romanValue);
 
-             // Store that many characters
+            // Store that many characters
             $roman .= str_repeat($romanChar, $matches);
 
             // Substract that from the number
@@ -213,5 +213,4 @@ class PHPRtfLite_List_Numbering extends PHPRtfLite_List
         $listCharacter = $this->_prefix . $this->getNumber($number) . $this->_suffix;
         return PHPRtfLite::quoteRtfCode($listCharacter);
     }
-
 }

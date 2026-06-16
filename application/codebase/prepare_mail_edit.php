@@ -1,8 +1,8 @@
 <?php
 session_start();
-if(!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
+if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	header("Location: /index.php");
-		exit ( "Error, wrong way to file. <a href=\"/\">Go to main</a>." );
+	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
 header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
@@ -26,46 +26,46 @@ padding-left: 0.1%; padding-right: 0.4%;
 border-radius: 0px;
 border-spacing: 0;
 text-align: center;'><caption>Разделы с файлами для рассылок<tr></tr></caption>";
-      
+
 echo "<label><tr><td><H3><label><input type='radio' name='chk_dir' value='UFO'>ЮФО</H3>";
-$count_files=count(glob($dir.'UFO'."/*.pdf"));
-echo "Количество файлов в каталоге /public/UFO: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'UFO' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/UFO: <b>" . $count_files . "</b>";
 echo "</td></tr></label>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='SKFO'>СКФО </H3></label>";
-$count_files=count(glob($dir.'SKFO'."/*.pdf"));
-echo "Количество файлов в каталоге /public/SKFO: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'SKFO' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/SKFO: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='RO'>РО </H3></label>";
-$count_files=count(glob($dir.'RO'."/*.pdf"));
-echo "Количество файлов в каталоге /public/RO: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'RO' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/RO: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='CHR'>ЧР </H3></label>";
-$count_files=count(glob($dir.'CHR'."/*.pdf"));
-echo "Количество файлов в каталоге /public/CHR: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'CHR' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/CHR: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='ING'>Ингушетия</H3></label>";
-$count_files=count(glob($dir.'ING'."/*.pdf"));
-echo "Количество файлов в каталоге /public/ING: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'ING' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/ING: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='KALM'>Калмыкия</H3></label>";
-$count_files=count(glob($dir.'KALM'."/*.pdf"));
-echo "Количество файлов в каталоге /public/KALM: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'KALM' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/KALM: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='ZPR'>Запорожье</H3></label>";
-$count_files=count(glob($dir.'ZPR'."/*.pdf"));
-echo "Количество файлов в каталоге /public/ZPR: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'ZPR' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/ZPR: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='HRS'>Херсон</H3></label>";
-$count_files=count(glob($dir.'HRS'."/*.pdf"));
-echo "Количество файлов в каталоге /public/HRS: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'HRS' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/HRS: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='MOS'>МОС </H3></label>";
-$count_files=count(glob($dir.'MOS'."/*.pdf"));
-echo "Количество файлов в каталоге /public/MOS: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'MOS' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/MOS: <b>" . $count_files . "</b>";
 echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='RSO'>РСО </H3></label>";
-$count_files=count(glob($dir.'RSO'."/*.pdf"));
-echo "Количество файлов в каталоге /public/RSO: <b>".$count_files."</b>";
+$count_files = count(glob($dir . 'RSO' . "/*.pdf"));
+echo "Количество файлов в каталоге /public/RSO: <b>" . $count_files . "</b>";
 //echo "</td></tr>";
 
 echo "</td></tr></select>";

@@ -26,5 +26,4 @@
  * @copyright   2010-2012 Steffen Zeidler
  * @package     PHPRtfLite
  */
-class PHPRtfLite_Exception extends Exception
-{}
+class PHPRtfLite_Exception extends Exception {}

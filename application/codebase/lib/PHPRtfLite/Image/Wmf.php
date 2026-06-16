@@ -132,5 +132,4 @@ class PHPRtfLite_Image_Wmf extends PHPRtfLite_Image
         $startFrom = $this->_headerStartBytesFound ? 22 : 0;
         $this->writeIntoRtfStream($startFrom);
     }
-
 }

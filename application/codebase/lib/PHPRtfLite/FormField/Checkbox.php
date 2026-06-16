@@ -94,5 +94,4 @@ class PHPRtfLite_FormField_Checkbox extends PHPRtfLite_FormField
     {
         return '{\fftype1\ffres25\ffhps' . $this->_size . '\ffdefres' . ($this->_checked ? '1' : '0') . '}';
     }
-
 }

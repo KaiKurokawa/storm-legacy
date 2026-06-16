@@ -415,10 +415,13 @@ class PHPRtfLite_Container_Section extends PHPRtfLite_Container
      * @param boolean                   $right
      * @param boolean                   $bottom
      */
-    public function setBorders(PHPRtfLite_Border_Format $borderFormat,
-                               $left = true, $top = true,
-                               $right = true, $bottom = true)
-    {
+    public function setBorders(
+        PHPRtfLite_Border_Format $borderFormat,
+        $left = true,
+        $top = true,
+        $right = true,
+        $bottom = true
+    ) {
         if ($this->_border === null) {
             $this->_border = new PHPRtfLite_Border($this->_rtf);
         }
@@ -487,8 +490,7 @@ class PHPRtfLite_Container_Section extends PHPRtfLite_Container
 
             if ($usedWidth <= $layoutWidth) {
                 $this->_columnWidths = $columnWidths;
-            }
-            else {
+            } else {
                 throw new PHPRtfLite_Exception('The section column widths are exceeding the defined layout width!');
             }
         }
@@ -709,8 +711,7 @@ class PHPRtfLite_Container_Section extends PHPRtfLite_Container
                 $writer->write('\pgbrdrfoot');
             }
             $writer->write($this->_border->getContent('\pg'));
-        }
-        else if ($border = $this->_rtf->getBorder()) {
+        } else if ($border = $this->_rtf->getBorder()) {
             if ($this->_rtf->borderSurroundsHeader()) {
                 $writer->write('\pgbrdrhead');
             }
@@ -732,10 +733,9 @@ class PHPRtfLite_Container_Section extends PHPRtfLite_Container
 
         if (empty($this->_columnWidths)) {
             if ($this->_spaceBetweenColumns) {
-                  $writer->write('\colsx' . PHPRtfLite_Unit::getUnitInTwips($this->_spaceBetweenColumns) . ' ');
+                $writer->write('\colsx' . PHPRtfLite_Unit::getUnitInTwips($this->_spaceBetweenColumns) . ' ');
             }
-        }
-        else {
+        } else {
             $width = 0;
             foreach ($this->_columnWidths as $value) {
                 $width += PHPRtfLite_Unit::getUnitInTwips($value);
@@ -804,5 +804,4 @@ class PHPRtfLite_Container_Section extends PHPRtfLite_Container
         parent::render();
         $writer->write("\r\n");
     }
-
 }

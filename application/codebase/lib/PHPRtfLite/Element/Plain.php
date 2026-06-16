@@ -40,11 +40,11 @@ class PHPRtfLite_Element_Plain extends PHPRtfLite_Element
      * @param PHPRtfLite_ParFormat  $parFormat
      */
     public function __construct(
-                PHPRtfLite $rtf,
-                $text,
-                PHPRtfLite_Font $font = null,
-                PHPRtfLite_ParFormat $parFormat = null)
-    {
+        PHPRtfLite $rtf,
+        $text,
+        PHPRtfLite_Font $font = null,
+        PHPRtfLite_ParFormat $parFormat = null
+    ) {
         parent::__construct($rtf, $text, $font, $parFormat);
         $this->setIsRtfCode();
     }
@@ -70,5 +70,4 @@ class PHPRtfLite_Element_Plain extends PHPRtfLite_Element
     {
         return '';
     }
-
 }

@@ -17,8 +17,9 @@
 //  limitations under the License.
 //
 
-class FilterLZW {
-    
+class FilterLZW
+{
+
     var $sTable = array();
     var $data = null;
     var $dataLength = 0;
@@ -30,18 +31,20 @@ class FilterLZW {
     var $nextBits = 0;
     var $andTable = array(511, 1023, 2047, 4095);
 
-    function error($msg) {
+    function error($msg)
+    {
         die($msg);
     }
-    
+
     /**
      * Method to decode LZW compressed data.
      *
      * @param string data    The compressed data.
      */
-    function decode($data) {
+    function decode($data)
+    {
 
-        if($data[0] == 0x00 && $data[1] == 0x01) {
+        if ($data[0] == 0x00 && $data[1] == 0x01) {
             $this->error('LZW flavour not supported.');
         }
 
@@ -73,7 +76,6 @@ class FilterLZW {
 
                 $uncompData .= $this->sTable[$code];
                 $oldCode = $code;
-
             } else {
 
                 if ($code < $this->tIdx) {
@@ -84,7 +86,7 @@ class FilterLZW {
                     $oldCode = $code;
                 } else {
                     $string = $this->sTable[$oldCode];
-                    $string = $string.$string[0];
+                    $string = $string . $string[0];
                     $uncompData .= $string;
 
                     $this->addStringToTable($string);
@@ -92,7 +94,7 @@ class FilterLZW {
                 }
             }
         }
-        
+
         return $uncompData;
     }
 
@@ -100,7 +102,8 @@ class FilterLZW {
     /**
      * Initialize the string table.
      */
-    function initsTable() {
+    function initsTable()
+    {
         $this->sTable = array();
 
         for ($i = 0; $i < 256; $i++)
@@ -113,8 +116,9 @@ class FilterLZW {
     /**
      * Add a new string to the string table.
      */
-    function addStringToTable ($oldString, $newString='') {
-        $string = $oldString.$newString;
+    function addStringToTable($oldString, $newString = '')
+    {
+        $string = $oldString . $newString;
 
         // Add this new String to the table
         $this->sTable[$this->tIdx++] = $string;
@@ -129,7 +133,8 @@ class FilterLZW {
     }
 
     // Returns the next 9, 10, 11 or 12 bits
-    function getNextCode() {
+    function getNextCode()
+    {
         if ($this->bytePointer == $this->dataLength) {
             return 257;
         }
@@ -142,13 +147,14 @@ class FilterLZW {
             $this->nextBits += 8;
         }
 
-        $code = ($this->nextData >> ($this->nextBits - $this->bitsToGet)) & $this->andTable[$this->bitsToGet-9];
+        $code = ($this->nextData >> ($this->nextBits - $this->bitsToGet)) & $this->andTable[$this->bitsToGet - 9];
         $this->nextBits -= $this->bitsToGet;
 
         return $code;
     }
-    
-    function encode($in) {
+
+    function encode($in)
+    {
         $this->error("LZW encoding not implemented.");
     }
 }

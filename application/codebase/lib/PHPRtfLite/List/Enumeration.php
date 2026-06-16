@@ -62,9 +62,12 @@ class PHPRtfLite_List_Enumeration extends PHPRtfLite_List
      * @param   PHPRtfLite_Font         $font
      * @param   PHPRtfLite_ParFormat    $parFormat
      */
-    public function __construct(PHPRtfLite $rtf, $type = null,
-                                PHPRtfLite_Font $font = null, PHPRtfLite_ParFormat $parFormat = null)
-    {
+    public function __construct(
+        PHPRtfLite $rtf,
+        $type = null,
+        PHPRtfLite_Font $font = null,
+        PHPRtfLite_ParFormat $parFormat = null
+    ) {
         parent::__construct($rtf, $type, $font, $parFormat);
 
         $this->initListCharDefinition();
@@ -125,5 +128,4 @@ class PHPRtfLite_List_Enumeration extends PHPRtfLite_List
     {
         return $this->_listChar;
     }
-
 }

@@ -1,24 +1,31 @@
 body {
-	
-    background:#ffffff;
-   margin:99 auto;
-   font-size: 14px;
-   font-family: Georgia, 'Times New Roman', Times, serif;
-   font-weight: normal;
-   font-style: normal;
-  text-indent: 4em;
+
+    background: #ffffff;
+    margin: 99 auto;
+    font-size: 14px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-weight: normal;
+    font-style: normal;
+    text-indent: 4em;
 }
-.border_bottom{
-	border-bottom: 0.1px solid #000;
-	font-size: 12px;
-	}
+
+.border_bottom {
+    border-bottom: 0.1px solid #000;
+    font-size: 12px;
+}
+
 .author {
-    left: 77px; /* Положение от правого края */
-	font-size: 13px;
+    left: 77px;
+    /* Положение от правого края */
+    font-size: 13px;
 }
+
 .author2 {
-    position: absolute; /* Абсолютное позиционирование */
-    bottom: 152; /* Положение от нижнего края */
-    left: 77px; /* Положение от правого края */
-	font-size: 13px;
+    position: absolute;
+    /* Абсолютное позиционирование */
+    bottom: 152;
+    /* Положение от нижнего края */
+    left: 77px;
+    /* Положение от правого края */
+    font-size: 13px;
 }

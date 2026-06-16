@@ -5,11 +5,11 @@
 */
 
 a {
-   color: #003082;
+	color: #003082;
 }
 
-a:focus, 
-a:hover, 
+a:focus,
+a:hover,
 a:active {
 	color: #003082;
 }
@@ -18,24 +18,24 @@ a:active {
 	color: #003082;
 }
 
-a.read-more:hover { 
-	color:#003082; 
+a.read-more:hover {
+	color: #003082;
 }
 
 .linked:hover {
-	color:#003082;
+	color: #003082;
 }
 
 /*Header v1
 ------------------------------------*/
 /*Navber*/
-.header .navbar-default .navbar-nav > .active > a {
+.header .navbar-default .navbar-nav>.active>a {
 	color: #003082;
 }
 
 /*Navbar Toggle*/
 .navbar-toggle,
-.navbar-default .navbar-toggle:hover, 
+.navbar-default .navbar-toggle:hover,
 .navbar-default .navbar-toggle:focus {
 	background: #003082;
 }
@@ -50,44 +50,45 @@ a.read-more:hover {
 
 /*Responsive Navbar*/
 @media (max-width: 767px) {
-	.header .navbar-default .navbar-nav > li > a:hover {
+	.header .navbar-default .navbar-nav>li>a:hover {
 		color: #003082;
 	}
 
-	.header .navbar-default .navbar-nav > .active > a,
-	.header .navbar-default .navbar-nav > .active > a:hover,
-	.header .navbar-default .navbar-nav > .active > a:focus {
+	.header .navbar-default .navbar-nav>.active>a,
+	.header .navbar-default .navbar-nav>.active>a:hover,
+	.header .navbar-default .navbar-nav>.active>a:focus {
 		background: #003082;
 	}
 }
 
 @media (min-width: 767px) {
+
 	/*Navbar*/
-	.header .navbar-default .navbar-nav > li > a:hover,
-	.header .navbar-default .navbar-nav > .active > a {
+	.header .navbar-default .navbar-nav>li>a:hover,
+	.header .navbar-default .navbar-nav>.active>a {
 		border-bottom: solid 2px #003082;
 	}
 
-	.header .navbar-default .navbar-nav > .open > a,
-	.header .navbar-default .navbar-nav > .open > a:hover,
-	.header .navbar-default .navbar-nav > .open > a:focus {
+	.header .navbar-default .navbar-nav>.open>a,
+	.header .navbar-default .navbar-nav>.open>a:hover,
+	.header .navbar-default .navbar-nav>.open>a:focus {
 		color: #003082;
 	}
 
 	/*Dropdown Menu*/
-	.header .dropdown-menu { 
-		border-top: solid 2px #003082; 
-	}	
+	.header .dropdown-menu {
+		border-top: solid 2px #003082;
+	}
 }
 
 /*Search Box*/
-.header .navbar .nav > li > .search:hover {
+.header .navbar .nav>li>.search:hover {
 	color: #003082;
 	border-bottom-color: #003082;
 }
 
 @media (max-width: 767px) {
-	.header .navbar .nav > li > .search:hover {
+	.header .navbar .nav>li>.search:hover {
 		background: #2050a2;
 	}
 }
@@ -100,48 +101,49 @@ a.read-more:hover {
 }
 
 /*Search Box*/
-.header-v1 .navbar .nav > li > .search:hover {
+.header-v1 .navbar .nav>li>.search:hover {
 	background: #003082;
 }
 
 /*Responsive Navbar*/
 @media (min-width: 767px) {
-	.header-v1 .navbar-default .navbar-nav > li > a:hover,
-	.header-v1 .navbar-default .navbar-nav > .active > a {
+
+	.header-v1 .navbar-default .navbar-nav>li>a:hover,
+	.header-v1 .navbar-default .navbar-nav>.active>a {
 		color: #fff;
 		background: #003082 !important;
 	}
 
-	.header-v1 .navbar-default .navbar-nav > .open > a,
-	.header-v1 .navbar-default .navbar-nav > .open > a:hover,
-	.header-v1 .navbar-default .navbar-nav > .open > a:focus {
-		background: #003082;		
+	.header-v1 .navbar-default .navbar-nav>.open>a,
+	.header-v1 .navbar-default .navbar-nav>.open>a:hover,
+	.header-v1 .navbar-default .navbar-nav>.open>a:focus {
+		background: #003082;
 	}
-}	
+}
 
 /*Sliders
 ------------------------------------*/
 /*Main Parallax Sldier*/
 .da-slide h2 i {
-	background:url(../../plugins/parallax-slider/img/bg-heading-blue.png) repeat;
+	background: url(../../plugins/parallax-slider/img/bg-heading-blue.png) repeat;
 }
 
 /*Sequence Parallax Sldier*/
 .sequence-inner {
-  background: -webkit-gradient(linear, 0 0, 0 bottom, from(#fff), to(#deeffc));
-  background: -webkit-linear-gradient(#fff, #deeffc);
-  background: -moz-linear-gradient(#fff, #deeffc);
-  background: -ms-linear-gradient(#fff, #deeffc);
-  background: -o-linear-gradient(#fff, #deeffc);
-  background: linear-gradient(#fff, #deeffc)
+	background: -webkit-gradient(linear, 0 0, 0 bottom, from(#fff), to(#deeffc));
+	background: -webkit-linear-gradient(#fff, #deeffc);
+	background: -moz-linear-gradient(#fff, #deeffc);
+	background: -ms-linear-gradient(#fff, #deeffc);
+	background: -o-linear-gradient(#fff, #deeffc);
+	background: linear-gradient(#fff, #deeffc)
 }
 
 #sequence-theme h2 {
-	background:rgba(52, 152, 219, 0.8);
+	background: rgba(52, 152, 219, 0.8);
 }
 
 #sequence-theme .info p {
-	background:rgba(52, 152, 219, 0.8);
+	background: rgba(52, 152, 219, 0.8);
 }
 
 /*Buttons
@@ -150,63 +152,67 @@ a.read-more:hover {
 	background: #003082;
 }
 
-.btn-u:hover, 
-.btn-u:focus, 
-.btn-u:active, 
-.btn-u.active, 
+.btn-u:hover,
+.btn-u:focus,
+.btn-u:active,
+.btn-u.active,
 .open .dropdown-toggle.btn-u {
 	background: #2050a2;
 }
 
 /*Buttons Color*/
 .btn-u-split.dropdown-toggle {
-   border-left: solid 1px #2050a2;
+	border-left: solid 1px #2050a2;
 }
 
 /*Bordered Buttons*/
 .btn-u.btn-brd {
-  border-color: #003082;
+	border-color: #003082;
 }
+
 .btn-u.btn-brd:hover {
-  color: #2050a2;
-  border-color: #2050a2;
+	color: #2050a2;
+	border-color: #2050a2;
 }
+
 .btn-u.btn-brd.btn-brd-hover:hover {
-   background: #2050a2;   
+	background: #2050a2;
 }
 
 /*Service
 ------------------------------------*/
 .service .service-icon {
-	color:#003082;	
+	color: #003082;
 }
 
 /*Service Blocks*/
-.service-alternative .service:hover { 
-	background:#003082;
-} 
+.service-alternative .service:hover {
+	background: #003082;
+}
 
 /*Thumbnail (Recent Work)
 ------------------------------------*/
 .thumbnail-style h3 a:hover {
-	color:#003082;
+	color: #003082;
 }
 
 .thumbnail-style a.btn-more {
-	background:#003082;
+	background: #003082;
 }
+
 .thumbnail-style a.btn-more:hover {
-	box-shadow:0 0 0 2px #2050a2;
+	box-shadow: 0 0 0 2px #2050a2;
 }
 
 /*Carousel (Recent Work)*/
 .recent-work a:hover span {
-	border-bottom:solid 2px #003082;
+	border-bottom: solid 2px #003082;
 }
 
 .bx-wrapper .bx-prev {
 	background-image: url(../../plugins/bxslider/images/controls-blue.png);
 }
+
 .bx-wrapper .bx-next {
 	background-image: url(../../plugins/bxslider/images/controls-blue.png);
 }
@@ -214,15 +220,15 @@ a.read-more:hover {
 /*Typography
 ------------------------------------*/
 /*Heading*/
-.headline h2, 
-.headline h3, 
+.headline h2,
+.headline h3,
 .headline h4 {
-	border-bottom:2px solid #003082;
+	border-bottom: 2px solid #003082;
 }
 
 /*Blockquote*/
 blockquote:hover {
-	border-left-color:#003082; 
+	border-left-color: #003082;
 }
 
 .hero {
@@ -246,23 +252,23 @@ blockquote:hover {
 
 /*Footer Blog*/
 .footer .dl-horizontal a:hover {
-	color:#003082 !important;
+	color: #003082 !important;
 }
 
 /*Blog Posts
 ------------------------------------*/
-.posts .dl-horizontal a:hover { 
-	color:#003082; 
+.posts .dl-horizontal a:hover {
+	color: #003082;
 }
 
 .posts .dl-horizontal:hover dt img,
-.posts .dl-horizontal:hover dd a { 
+.posts .dl-horizontal:hover dd a {
 	color: #003082;
 	border-color: #003082 !important;
 }
 
 /*Post Comment*/
-.post-comment h3, 
+.post-comment h3,
 .blog-item .media h3,
 .blog-item .media h4.media-heading span a {
 	color: #003082;
@@ -271,18 +277,18 @@ blockquote:hover {
 /*Tabs
 ------------------------------------*/
 /*Tabs v1*/
-.tab-v1 .nav-tabs { 
-	border-bottom: solid 2px #003082; 	
+.tab-v1 .nav-tabs {
+	border-bottom: solid 2px #003082;
 }
 
-.tab-v1 .nav-tabs > .active > a, 
-.tab-v1 .nav-tabs > .active > a:hover, 
-.tab-v1 .nav-tabs > .active > a:focus { 
-	background: #003082; 
+.tab-v1 .nav-tabs>.active>a,
+.tab-v1 .nav-tabs>.active>a:hover,
+.tab-v1 .nav-tabs>.active>a:focus {
+	background: #003082;
 }
 
-.tab-v1 .nav-tabs > li > a:hover { 
-	background: #003082; 
+.tab-v1 .nav-tabs>li>a:hover {
+	background: #003082;
 }
 
 /*Tabs v2*/
@@ -300,11 +306,12 @@ blockquote:hover {
 /*Accardion
 ------------------------------------*/
 .acc-home a.active,
-.acc-home a.accordion-toggle:hover { 
-	color:#003082; 
+.acc-home a.accordion-toggle:hover {
+	color: #003082;
 }
-.acc-home .collapse.in { 
-	border-bottom:solid 1px #003082; 
+
+.acc-home .collapse.in {
+	border-bottom: solid 1px #003082;
 }
 
 /*Testimonials
@@ -327,13 +334,13 @@ blockquote:hover {
 ------------------------------------*/
 .breadcrumb li.active,
 .breadcrumb li a:hover {
-	color:#003082;
+	color: #003082;
 }
 
 /*About Page
 ------------------------------------*/
 .team .thumbnail-style:hover h3 a {
-	color:#003082 !important;
+	color: #003082 !important;
 }
 
 /*Social Icons*/
@@ -345,25 +352,27 @@ blockquote:hover {
 ------------------------------------*/
 /*Pricing Head*/
 .pricing:hover h4 {
-	color:#003082;
+	color: #003082;
 }
 
 .pricing-head h3 {
-	background:#003082;
-	border-bottom:solid 1px #2050a2;
+	background: #003082;
+	border-bottom: solid 1px #2050a2;
 }
+
 .pricing-head h4 {
-	color:#999;
-	background:#fcfcfc;
-	border-bottom:solid 1px #deeffc;
+	color: #999;
+	background: #fcfcfc;
+	border-bottom: solid 1px #deeffc;
 }
-	
+
 /*Pricing Content*/
 .pricing-content li {
-	border-bottom:solid 1px #deeffc;
+	border-bottom: solid 1px #deeffc;
 }
+
 .pricing-content li i {
-	color:#003082;
+	color: #003082;
 }
 
 /*Pricing Extra*/
@@ -374,40 +383,42 @@ blockquote:hover {
 /*Pricing Table Mega-v1 Version
 ------------------------------------*/
 .pricing-mega-v1 .pricing:hover h4 i {
-	color:#003082;
+	color: #003082;
 }
+
 .pricing-mega-v1 .pricing-content li i {
-	color: #003082; 
+	color: #003082;
 }
 
 /*Pricing Table Colored Background Version
 ------------------------------------*/
-.pricing-bg-colored .pricing:hover {	
-	background: #2050a2; 
+.pricing-bg-colored .pricing:hover {
+	background: #2050a2;
 }
 
 .pricing-bg-colored .pricing-head i {
-	color:#003082;
+	color: #003082;
 }
 
 /*Pricing Footer*/
 .pricing-footer a,
 .pricing-footer button {
-	background:#003082;
+	background: #003082;
 }
+
 .pricing-footer a:hover,
 .pricing-footer button:hover {
-	background:#2050a2;
+	background: #2050a2;
 }
 
 /*Priceing Active*/
 .price-active h4 {
-	color:#003082;
+	color: #003082;
 }
 
 .no-space-pricing .price-active .pricing-head h4,
 .no-space-pricing .pricing:hover .pricing-head h4 {
-	color:#003082;
+	color: #003082;
 }
 
 /*Pricing Table Mega-v2 
@@ -415,9 +426,10 @@ blockquote:hover {
 .pricing-mega-v2 .block:hover .bg-color {
 	background: #003082;
 }
+
 .pricing-mega-v2 .block:hover h3,
-.pricing-mega-v2 .block:hover h4, 
-.pricing-mega-v2 .block:hover li, 
+.pricing-mega-v2 .block:hover h4,
+.pricing-mega-v2 .block:hover li,
 .pricing-mega-v2 .block:hover li i,
 .pricing-mega-v2 .block:hover h4 i {
 	background: #003082;
@@ -427,15 +439,15 @@ blockquote:hover {
 ------------------------------------*/
 /*Right Sidebar*/
 .who li i,
-.who li:hover i, 
-.who li:hover a { 
-	color:#003082; 
+.who li:hover i,
+.who li:hover a {
+	color: #003082;
 }
 
 /*Privacy Page
 ------------------------------------*/
 .privacy a:hover {
-	color:#003082; 
+	color: #003082;
 }
 
 /*Portfolio Page
@@ -458,10 +470,11 @@ blockquote:hover {
 /*Blog Page
 ------------------------------------*/
 .blog h3 {
-	color:#003082;
+	color: #003082;
 }
+
 .blog li a:hover {
-	color:#003082;
+	color: #003082;
 }
 
 /*Blog Tags*/
@@ -470,7 +483,7 @@ ul.blog-tags a:hover {
 }
 
 .blog-post-tags ul.blog-tags a:hover {
-    background: none repeat scroll 0 0 #003082;
+	background: none repeat scroll 0 0 #003082;
 }
 
 /*Blog Photos*/
@@ -481,10 +494,11 @@ ul.blog-tags a:hover {
 /*Blog Latest Tweets*/
 .blog-twitter .blog-twitter-inner:hover {
 	border-color: #003082;
-	border-top-color: #003082;	
+	border-top-color: #003082;
 }
+
 .blog-twitter .blog-twitter-inner:hover:after {
-	border-top-color: #003082;	
+	border-top-color: #003082;
 }
 
 .blog-twitter .blog-twitter-inner a {
@@ -494,7 +508,7 @@ ul.blog-tags a:hover {
 /*Blog Item Page
 ------------------------------------*/
 .blog-item h4.media-heading span a {
-	color:#003082;
+	color: #003082;
 }
 
 /*Coming Soon Page
@@ -511,8 +525,8 @@ ul.blog-tags a:hover {
 
 /*Icons Page
 ------------------------------------*/
-.icon-page li:hover { 
-	color:#003082;
+.icon-page li:hover {
+	color: #003082;
 }
 
 /*Glyphicons*/
@@ -564,42 +578,42 @@ ul.blog-tags a:hover {
 }
 
 /*Font Awesome Icon Page Style*/
-.fa-icons li:hover { 
-   color: #003082;
+.fa-icons li:hover {
+	color: #003082;
 }
 
 .fa-icons li:hover i {
-   background: #003082; 
+	background: #003082;
 }
 
 /*GLYPHICONS Icons Page Style*/
 .bs-glyphicons li:hover {
-   color: #003082;
+	color: #003082;
 }
 
 /*Navigation
 ------------------------------------*/
 /*Pagination*/
-.pagination > .active > a, 
-.pagination > .active > span, 
-.pagination > .active > a:hover, 
-.pagination > .active > span:hover, 
-.pagination > .active > a:focus, 
-.pagination > .active > span:focus {
-   background-color: #003082;
-   border-color: #003082;
+.pagination>.active>a,
+.pagination>.active>span,
+.pagination>.active>a:hover,
+.pagination>.active>span:hover,
+.pagination>.active>a:focus,
+.pagination>.active>span:focus {
+	background-color: #003082;
+	border-color: #003082;
 }
 
 .pagination li a:hover {
-   background: #2050a2;
-   border-color: #2050a2;   
+	background: #2050a2;
+	border-color: #2050a2;
 }
 
 /*Pager*/
-.pager li > a:hover, 
-.pager li > a:focus {
-   background: #2050a2;
-   border-color: #2050a2;   
+.pager li>a:hover,
+.pager li>a:focus {
+	background: #2050a2;
+	border-color: #2050a2;
 }
 
 /*Registration and Login Page v2
@@ -623,7 +637,7 @@ ul.blog-tags a:hover {
 
 /*Timeline v1 Page
 ------------------------------------*/
-.timeline-v1 > li > .timeline-badge i:hover {
+.timeline-v1>li>.timeline-badge i:hover {
 	color: #003082;
 }
 
@@ -634,14 +648,14 @@ ul.blog-tags a:hover {
 /*Timeline v2 Page
 ------------------------------------*/
 /* The icons */
-.timeline-v2 > li .cbp_tmicon {
+.timeline-v2>li .cbp_tmicon {
 	background: #003082;
 }
 
 /*Progress Bar
 ------------------------------------*/
 .progress-bar-u {
-  background: #003082;
+	background: #003082;
 }
 
 /*Job Inner Page
@@ -684,69 +698,69 @@ ul.blog-tags a:hover {
 /*Funny Boxes
 ------------------------------------*/
 .funny-boxes p a {
-  color: #003082;
+	color: #003082;
 }
 
 .funny-boxes .funny-boxes-img li i {
-  color: #003082;
+	color: #003082;
 }
 
 /*Sidebar Sub Navigation
 ------------------------------------*/
 .sidebar-nav-v1 ul li:hover a,
 .sidebar-nav-v1 ul li.active a {
-  color: #003082;
+	color: #003082;
 }
 
 /*Blockquote
 ------------------------------------*/
 blockquote.bq-green {
-  border-color: #003082;
+	border-color: #003082;
 }
 
 blockquote:hover,
 blockquote.text-right:hover {
-   border-color: #003082;
+	border-color: #003082;
 }
 
 /*Green Left Bordered Funny Box**/
 .funny-boxes-left-green {
-  border-left: solid 2px #003082;
+	border-left: solid 2px #003082;
 }
 
 .funny-boxes-left-green:hover {
-  border-left-color: #003082;
+	border-left-color: #003082;
 }
 
 /*Testimonials Default
 ------------------------------------*/
 /*Testimonials*/
 .testimonials .carousel-arrow i:hover {
-  background: #003082;
+	background: #003082;
 }
 
 /*Testimonials Default*/
 .testimonials-bg-default .item p {
-  background: #003082;
+	background: #003082;
 }
 
 .testimonials.testimonials-bg-default .item p:after,
 .testimonials.testimonials-bg-default .item p:after {
-  border-top-color: #003082;
+	border-top-color: #003082;
 }
 
 .testimonials-bg-default .carousel-arrow i {
-  background: #003082;
+	background: #003082;
 }
 
 .testimonials.testimonials-bg-default .carousel-arrow i:hover {
-  background: #2050a2;
+	background: #2050a2;
 }
 
 /*Promo Page
 ------------------------------------*/
 /*Promo Box*/
-.promo-box:hover strong, 
+.promo-box:hover strong,
 .promo-box:hover strong a {
 	color: #003082;
 }
@@ -763,35 +777,35 @@ blockquote.text-right:hover {
 }
 
 /*Breadcrumbs
-------------------------------------*/ 
+------------------------------------*/
 span.label-u,
 span.badge-u {
-  background: #003082;
+	background: #003082;
 }
 
 /*Icons
 ------------------------------------*/
 /*Icon Link*/
 .link-icon:hover i {
-  color: #003082;
-  border: solid 1px #003082;
+	color: #003082;
+	border: solid 1px #003082;
 }
 
 .link-bg-icon:hover i {
-  color: #003082;
-  background: #003082 !important;
-  border-color: #003082;
+	color: #003082;
+	background: #003082 !important;
+	border-color: #003082;
 }
 
 /*Icons Backgroun Color
-------------------------------------*/ 
+------------------------------------*/
 i.icon-color-u {
-   color: #003082;
-   border: solid 1px #003082;
+	color: #003082;
+	border: solid 1px #003082;
 }
 
 i.icon-bg-u {
-   background: #003082;
+	background: #003082;
 }
 
 /*Line Icon Page
@@ -803,19 +817,19 @@ i.icon-bg-u {
 /*Colored Content Boxes
 ------------------------------------*/
 .servive-block-u {
-  background: #003082;
+	background: #003082;
 }
 
 /*Panels (Portlets)
 ------------------------------------*/
-.panel-u > .panel-heading {
-   background: #003082;
+.panel-u>.panel-heading {
+	background: #003082;
 }
 
 /*Owl Carousel
 ------------------------------------*/
 .owl-btn:hover {
-  background: #003082;
+	background: #003082;
 }
 
 /*Counter
@@ -836,6 +850,6 @@ i.icon-bg-u {
 }
 
 /*Rating*/
-.sky-form .rating input:checked ~ label {
+.sky-form .rating input:checked~label {
 	color: #003082;
 }

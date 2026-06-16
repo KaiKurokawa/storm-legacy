@@ -7,4 +7,3 @@ $stylesheet = file_get_contents('./mpdf/style_pdf.css');
 $mpdf->WriteHTML($stylesheet, 1);
 $mpdf->list_indent_first_level = 0;
 $mpdf->WriteHTML($html, 2);
-?>

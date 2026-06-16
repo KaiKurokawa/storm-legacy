@@ -121,5 +121,4 @@ class PHPRtfLite_StreamOutput implements PHPRtfLite_Writer_Interface
         }
         return '';
     }
-
 }

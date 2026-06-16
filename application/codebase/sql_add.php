@@ -39,7 +39,7 @@
 session_start();
 include 'dbconn.php';
 
-if(!isset($_SESSION['login'])){
+if (!isset($_SESSION['login'])) {
     die("No access");
 }
 
@@ -80,4 +80,3 @@ if ($row['cnt'] == 0) {
 } else {
     echo "OK: таблица уже содержит данные, вставка пропущена";
 }
-?>

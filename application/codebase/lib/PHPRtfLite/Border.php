@@ -63,12 +63,13 @@ class PHPRtfLite_Border
      * @param PHPRtfLite_Border_Format  $right
      * @param PHPRtfLite_Border_Format  $bottom
      */
-    public function __construct(PHPRtfLite $rtf,
-                                PHPRtfLite_Border_Format $left  = null,
-                                PHPRtfLite_Border_Format $top   = null,
-                                PHPRtfLite_Border_Format $right = null,
-                                PHPRtfLite_Border_Format $bottom = null)
-    {
+    public function __construct(
+        PHPRtfLite $rtf,
+        PHPRtfLite_Border_Format $left  = null,
+        PHPRtfLite_Border_Format $top   = null,
+        PHPRtfLite_Border_Format $right = null,
+        PHPRtfLite_Border_Format $bottom = null
+    ) {
         $this->_rtf = $rtf;
         if ($left) {
             $left->setColorTable($rtf->getColorTable());
@@ -111,9 +112,17 @@ class PHPRtfLite_Border
      * @param   boolean     $bottom bottom border
      * @return  PHPRtfLite_Border
      */
-    public static function create(PHPRtfLite $rtf, $size = 0, $color = null, $type = null, $space = 0.0,
-                                  $left = true, $top = true, $right = true, $bottom = true)
-    {
+    public static function create(
+        PHPRtfLite $rtf,
+        $size = 0,
+        $color = null,
+        $type = null,
+        $space = 0.0,
+        $left = true,
+        $top = true,
+        $right = true,
+        $bottom = true
+    ) {
         $border = new self($rtf);
         $border->setBorders(new PHPRtfLite_Border_Format($size, $color, $type, $space), $left, $top, $right, $bottom);
 
@@ -130,9 +139,13 @@ class PHPRtfLite_Border
      * @param   boolean $right
      * @param   boolean $bottom
      */
-    public function setBorders(PHPRtfLite_Border_Format $borderFormat,
-                               $left = true, $top = true, $right = true, $bottom = true)
-    {
+    public function setBorders(
+        PHPRtfLite_Border_Format $borderFormat,
+        $left = true,
+        $top = true,
+        $right = true,
+        $bottom = true
+    ) {
         $borderFormat->setColorTable($this->_rtf->getColorTable());
 
         if ($left) {
@@ -268,5 +281,4 @@ class PHPRtfLite_Border
         }
         return $content;
     }
-
 }

@@ -50,5 +50,4 @@ class PHPRtfLite_FormField_Text extends PHPRtfLite_FormField
     {
         return '{\fftype0\fftypetxt0{\*\ffname Text1}}';
     }
-
 }

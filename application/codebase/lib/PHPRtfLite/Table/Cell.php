@@ -611,8 +611,7 @@ class PHPRtfLite_Table_Cell extends PHPRtfLite_Container
         if ($this->isVerticalMerged()) {
             if ($this->isVerticalMergedFirstInRange()) {
                 $stream->write('\clvmgf');
-            }
-            else {
+            } else {
                 $stream->write('\clvmrg');
             }
         }
@@ -684,9 +683,10 @@ class PHPRtfLite_Table_Cell extends PHPRtfLite_Container
 
         if ($this->_table->isNestedTable()) {
             // if last container element is not a nested table, close cell
-            if ($numOfContainerElements == 0
-                || !($containerElements[$numOfContainerElements - 1] instanceof PHPRtfLite_Table_Nested))
-            {
+            if (
+                $numOfContainerElements == 0
+                || !($containerElements[$numOfContainerElements - 1] instanceof PHPRtfLite_Table_Nested)
+            ) {
                 $stream->write('{\nestcell{\nonesttables\par}\pard}' . "\r\n");
 
                 // if last cell of row, close row
@@ -697,11 +697,11 @@ class PHPRtfLite_Table_Cell extends PHPRtfLite_Container
                     $stream->write('\nestrow}');
                 }
             }
-        }
-        else {
-            if ($numOfContainerElements > 0
-                && $containerElements[$numOfContainerElements - 1] instanceof PHPRtfLite_Table_Nested)
-            {
+        } else {
+            if (
+                $numOfContainerElements > 0
+                && $containerElements[$numOfContainerElements - 1] instanceof PHPRtfLite_Table_Nested
+            ) {
                 $stream->write('\intbl\itap1\~');
             }
             // closing tag for cell definition
@@ -732,5 +732,4 @@ class PHPRtfLite_Table_Cell extends PHPRtfLite_Container
                 return '\ql';
         }
     }
-
 }

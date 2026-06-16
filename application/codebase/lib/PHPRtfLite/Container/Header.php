@@ -103,7 +103,7 @@ class PHPRtfLite_Container_Header extends PHPRtfLite_Container_Base
                 }
 
                 throw new PHPRtfLite_Exception('Header/Footer type ' . $this->_type . ' is not allowed, '
-                                             . 'when using odd even different!');
+                    . 'when using odd even different!');
 
             case self::TYPE_LEFT:
                 if ($this->_rtf->isOddEvenDifferent()) {
@@ -111,7 +111,7 @@ class PHPRtfLite_Container_Header extends PHPRtfLite_Container_Base
                 }
 
                 throw new PHPRtfLite_Exception('Header/Footer type ' . $this->_type . ' is not allowed, '
-                                             . 'when using not odd even different!');
+                    . 'when using not odd even different!');
 
             case self::TYPE_RIGHT:
                 if ($this->_rtf->isOddEvenDifferent()) {
@@ -119,7 +119,7 @@ class PHPRtfLite_Container_Header extends PHPRtfLite_Container_Base
                 }
 
                 throw new PHPRtfLite_Exception('Header/Footer type ' . $this->_type . ' is not allowed, '
-                                             . 'when using not odd even different!');
+                    . 'when using not odd even different!');
 
             case self::TYPE_FIRST:
                 if ($this->_rtf->hasSpecialLayoutForFirstPage()) {
@@ -127,7 +127,7 @@ class PHPRtfLite_Container_Header extends PHPRtfLite_Container_Base
                 }
 
                 throw new PHPRtfLite_Exception('Header/Footer type ' . $this->_type . ' is not allowed, '
-                                             . 'when using not special layout for first page!');
+                    . 'when using not special layout for first page!');
 
             default:
                 throw new PHPRtfLite_Exception('Header/Footer type is not defined! You gave me: ', $this->_type);
@@ -162,10 +162,9 @@ class PHPRtfLite_Container_Header extends PHPRtfLite_Container_Base
         parent::render();
 
         $containerElements = $this->getElements();
-        if ($containerElements && $containerElements[count($containerElements)-1] instanceof PHPRtfLite_Element) {
+        if ($containerElements && $containerElements[count($containerElements) - 1] instanceof PHPRtfLite_Element) {
             $stream->write('\par');
         }
         $stream->write('}' . "\r\n");
     }
-
 }

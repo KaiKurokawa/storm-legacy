@@ -147,5 +147,4 @@ abstract class PHPRtfLite_FormField
         }
         $stream->write(' ');
     }
-
 }

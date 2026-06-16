@@ -191,5 +191,4 @@ class PHPRtfLite_Border_Format
 
         return $content . ' ';
     }
-
 }

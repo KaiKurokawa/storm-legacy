@@ -389,8 +389,7 @@ class PHPRtfLite_Font
         }
         if ($this->_isStriked) {
             $content .= '\strike ' . $this->_animation;
-        }
-        elseif ($this->_isDoubleStriked) {
+        } elseif ($this->_isDoubleStriked) {
             $content .= '\striked1 ' . $this->_animation;
         }
 
@@ -423,5 +422,4 @@ class PHPRtfLite_Font
         }
         return $content;
     }
-
 }
