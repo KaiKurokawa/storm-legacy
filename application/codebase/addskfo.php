@@ -563,7 +563,6 @@ echo "<p align='center'><input type='Submit' name='sk_rtf' class='btn-style2' va
 	$date=date('j-m-Y');
 	$file = 'xml/skfotest.xml';
 $newfile = $dir_public . 'skfo.xml';
-$newfile2 = $dir_xml . 'skfo.xml';
 
 if (!copy($file, $newfile)) {
     echo "не удалось скопировать $file...\n";
@@ -658,7 +657,6 @@ echo "<H1 align='center'>Данные отправлены на публикац
 	$date=date('j-m-Y');
 	$file = 'xml/skfotest.xml';
 $newfile = $dir_public . 'skfo.xml';
-$newfile2 = $dir_xml . 'skfo.xml';
 //
 	if (!copy('xml/skfotest.xml', 'xml/skfo_done.xml')) {
     echo "не удалось скопировать ufotest";

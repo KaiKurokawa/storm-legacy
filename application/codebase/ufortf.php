@@ -600,7 +600,7 @@ if (!empty($myrow['name'])){
 }
 
 $date_now=date('j-m-Y');
-$rtf->save($dir_public . 'UFO-'.$date_now.'.rtf');
+$rtf->save($dir_public . 'bulletins/today/' . 'UFO-'.$date_now.'.rtf');
 
 
 

@@ -595,7 +595,6 @@ if(isset($_POST['public'])){
 	$date=date('j-m-Y');
 	$file = 'xml/ufotest.xml';
 	$newfile = $dir_public . 'ufo.xml';
-	$newfile2 = $dir_xml . 'ufo.xml';
 	$release_ex=explode("-", $release);
 	
 //20180616bySE	if(!ctype_digit($release_ex[0]) or $release_ex==0){
@@ -692,7 +691,6 @@ if(isset($_POST['publicrtf'])){
 	$date=date('j-m-Y');
 	$file = 'xml/ufotest.xml';
 	$newfile = $dir_public . 'ufo.xml';
-	$newfile2 = $dir_xml . 'ufo.xml';
 	$release_ex=explode("-", $release);
 	
 //20180615bySE	if(!ctype_digit($release_ex[0]) or $release_ex==0){
