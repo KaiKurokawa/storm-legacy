@@ -58,23 +58,9 @@ for ($s1 = 0; $s1 < count($table_arr_string1); $s1++) {
 		$html = $html . '<tr>
 <td >' . mb_convert_encoding($table_arr_string2[0], 'CP1251') . '</td>
 <td >' . mb_convert_encoding($table_arr_string2[1], 'CP1251') . ' ' . mb_convert_encoding($table_arr_string2[2], 'CP1251') . '</td></tr>';
-		//echo "<tr><td colspan='2'><H4>$table_arr_string2[0]</H4></td><td colspan='2'><H4>$table_arr_string2[1] $table_arr_string2[2]</H4></td></tr>";
 	}
 }
 
-/*
- $cont_arr = explode(";;",$source_string);
- sort($cont_arr);
-for ($c=0; $c<count($cont_arr); $c++)
-{
-	$cont_arr_cell = explode("||",$cont_arr[$c]);
-if($cont_arr_cell[0]!=""){
-$html = $html.'<tr>
-<td >'.mb_convert_encoding($cont_arr_cell[1], 'CP1251').'</td>
-<td >'.mb_convert_encoding($cont_arr_cell[0], 'CP1251').'</td></tr>';
-}
-}
-  */
 
 $html = $html . '</table>
 
@@ -90,18 +76,4 @@ if ($editor_post_pdf !== "") {
 	$html = $html . '<br><br>
 ' . $editor_name_pdf . '<br>���. ��� ������� ' . $telephone . ' 
 ';
-	//<div class="author">'.$editor_name_pdf.'<br>���. ��� ������� '.$telephone.' </div>
 }
-
-/*
-$html = '
-<table align="center" width="88%" style= "padding:20;">
-<tr><td width="14%"></td><td align="center" style= "font-size: 16.5px;">
-<b>'.$title.'</b></td></tr>
-</table>
-<div style= "font-size: 17,5px; font-family: Times; text-align: justify"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'.$text.'</div>
-<br><br><br><br><br>
-<table align="center" width="100%">
-<tr><td width="59,4%" style= "font-size: 17,5px; font-family: Times; text-align: justify">'.$signature_post.'</td>
-<td style= "font-size: 17,5px; font-family: Times; text-align: right">'.$signature_name.'</td></tr></table>
-';*/

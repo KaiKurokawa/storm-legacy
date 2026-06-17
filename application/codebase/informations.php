@@ -1,7 +1,6 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-	//if(!isset($_SESSION['login']) or ($_SESSION['access']=="regions") or ($_SESSION['access']=="sea") or ($_SESSION['access']=="envwaste")){
 	header("Location: index.php");
 }
 header('Content-type: text/html; charset=utf-8');
@@ -47,7 +46,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<a href='/skfo.php'>Новый выпуск по СКФО</a>";
 				echo "<a href='/warning.php'>Опасные явления</a>";
 				echo "<a href='/informations.php'>Донесения</a>";
-				//echo "<a href='/informations.php'>Донесения</a>";
 				echo "<a href='/NMU/nmu.php'>НМУ</a>";
 			}
 
@@ -77,7 +75,6 @@ header('Content-type: text/html; charset=utf-8');
 		include 'dbconn.php';
 		include 'route.php';
 
-		/////////////////////
 		if (($_SESSION['login'] == 'synoptic') or ($_SESSION['login'] == 'operator') or ($_SESSION['login'] == 'region') or ($_SESSION['login'] == 'admin')) {
 			$q = mysql_query("SELECT * FROM `informations` ORDER BY id desc limit 40");
 		} else {
@@ -170,17 +167,6 @@ header('Content-type: text/html; charset=utf-8');
 ";
 		}
 		echo "</table>";
-		/////////////////////////
-
-
-		//	echo $warning;
-
-
-		//$xml = new SimpleXMLElement($pass);
-		//$xml = new SimpleXMLElement('<xml/>');
-
-
-		//$xml->asXML('test2.xml');
 
 		?>
 

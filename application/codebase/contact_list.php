@@ -1,14 +1,10 @@
 <?php
 header('Cache-Control: no cache'); //no cache
-//session_cache_limiter('private_no_expire'); // works
 session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: logout.php");
 }
-//if(!empty($_POST['area_search'])){
-//	setcookie("area_search","");
-//	setcookie("area_search",$_POST['area_search'],time()+3000);
-//}
+
 header('Content-type: text/html; charset=utf-8');
 
 ?>
@@ -73,7 +69,6 @@ header('Content-type: text/html; charset=utf-8');
 		include 'dbconn.php';
 		$simbol = array('\r\n', '\r', '\n');
 
-		/////////////////////
 		if (empty($_POST['delit'])) {
 			echo "<H3>Контакт, комментарий которого содержит  \"nmu*\", добавляется автоматически в список получателей всех рассылок НМУ<b>;</b></H3> ";
 			echo "<H3>Контакт, комментарий которого содержит  \"nmu123*\", добавляется автоматически в список получателей рассылок подтвержденных НМУ<b>;</b></H3> ";
@@ -93,8 +88,6 @@ width: 550px;
 font-size: 11px;
 padding-left: 0%; padding-right: 12%;'>";
 			echo "<form action='contact_list.php' method=POST>";
-			//echo "<caption><H3>Поиск: </H3></caption>";
-
 
 			$select = mysql_query("SELECT DISTINCT `area` FROM  `contacts` ORDER BY `area` desc");
 			echo "<tr><td width='20%'>" . $_POST['area_search'] . "</td><td><select name='area_search' style='width: 120px;'>";
@@ -110,16 +103,10 @@ padding-left: 0%; padding-right: 12%;'>";
 			echo "<td><input type='Submit' class='btn-style2' name='run' value='Показать'></td></tr></form>";
 			echo "</table>";
 
-			//$q = mysql_query("SELECT * FROM  `contacts` ORDER BY area desc");
-
-			//$area_search=$_COOKIE["area_search"];	
 
 
 			if (isset($_POST['run'])) {
 				$area_search = $_POST['area_search'];
-				//	setcookie("area_search",$area_search);
-				//$area_search=$_COOKIE["area_search"];
-
 				$q = mysql_query("SELECT * FROM  `contacts` WHERE `area` like '$area_search'");
 			}
 			if (!isset($_POST['run'])) {
@@ -153,8 +140,6 @@ padding-left: 0%; padding-right: 12%;'>";
 			}
 			echo "</table>";
 		}
-		//////////////////////////////
-
 
 		if (!empty($_POST['delit'])) {
 			$id_edit = $_POST['id_edit'];

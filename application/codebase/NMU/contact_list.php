@@ -5,10 +5,6 @@ session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: logout.php");
 }
-//if(!empty($_POST['area_search'])){
-//	setcookie("area_search","");
-//	setcookie("area_search",$_POST['area_search'],time()+3000);
-//}
 header('Content-type: text/html; charset=utf-8');
 
 ?>
@@ -73,7 +69,7 @@ header('Content-type: text/html; charset=utf-8');
 		include 'dbconn.php';
 		$simbol = array('\r\n', '\r', '\n');
 
-		/////////////////////
+		
 		if (empty($_POST['delit'])) {
 
 			echo "<H4>Если у одного контакта почтовых адресов два и более, то данные адреса должны разделяться между собой символом <b>;</b></H4> ";
@@ -91,7 +87,6 @@ width: 550px;
 font-size: 11px;
 padding-left: 0%; padding-right: 12%;'>";
 			echo "<form action='contact_list.php' method=POST>";
-			//echo "<caption><H3>Поиск: </H3></caption>";
 
 
 			$select = mysql_query("SELECT DISTINCT `area` FROM  `contacts` ORDER BY `area` desc");
@@ -108,16 +103,8 @@ padding-left: 0%; padding-right: 12%;'>";
 			echo "<td><input type='Submit' class='btn-style2' name='run' value='Показать'></td></tr></form>";
 			echo "</table>";
 
-			//$q = mysql_query("SELECT * FROM  `contacts` ORDER BY area desc");
-
-			//$area_search=$_COOKIE["area_search"];	
-
-
 			if (isset($_POST['run'])) {
 				$area_search = $_POST['area_search'];
-				//	setcookie("area_search",$area_search);
-				//$area_search=$_COOKIE["area_search"];
-
 				$q = mysql_query("SELECT * FROM  `contacts` WHERE `area` like '$area_search'");
 			}
 			if (!isset($_POST['run'])) {
@@ -151,7 +138,7 @@ padding-left: 0%; padding-right: 12%;'>";
 			}
 			echo "</table>";
 		}
-		//////////////////////////////
+		
 
 
 		if (!empty($_POST['delit'])) {

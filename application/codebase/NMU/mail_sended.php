@@ -6,7 +6,6 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	header("Location: /index.php");
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
-//date_default_timezone_set("UTC");
 header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
 echo "<html><head><title>Отправка email</title><link rel=stylesheet href=style.css></head></html>";
 ?>
@@ -19,7 +18,6 @@ include 'dbconn.php';
 date_default_timezone_set('Europe/Moscow');
 
 $mail_list_ASPD = "admin@rostugms.mecom.ru";
-//$mail_list_ASPD="k.tolstor@yandex.ru";
 
 
 
@@ -51,7 +49,6 @@ if (!empty($_POST['mail_send'])) {
 		$mail_list = $result1['email'];
 		$mail_list = str_replace($symbol, '', $mail_list);
 		$mail_list = trim($mail_list);
-		//echo $mail_list;
 		$pos = strpos($mail_list, ";");
 		if ($pos === false) {
 
@@ -66,13 +63,11 @@ if (!empty($_POST['mail_send'])) {
 			$mail_log = $mail_log . $mail_list . "; ";
 
 			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
-			////вызов функции отправки письма
+			//вызов функции отправки письма
 			$to = $mail_list;
 			$filename = $mail_str[$c];
 			$file = $chk_dir . "/" . $mail_str[$c];
-			//echo $file;
 			include 'mail54.php';
-			//	unlink($file);
 
 		} else {
 			$mail_array = explode(";", $mail_list);
@@ -90,42 +85,22 @@ if (!empty($_POST['mail_send'])) {
 				$mail_log = $mail_log . $mail_array[$x] . "; ";
 
 				//echo "Письмо будет отправлено получателю: ".$mail_array[$x]."  Во вложении файл: ".$mail_str[$c]."<br><br>";
-				////вызов функции отправки письма
+				//вызов функции отправки письма
 				$to = $mail_array[$x];
 				$filename = $mail_str[$c];
 				$file = $chk_dir . "/" . $mail_str[$c];
 				include 'mail54.php';
-				//unlink($file);
 			}
-			//unlink($file);
 		}
 		if (!copy($filepath, $dir . "archive/" . $mail_str[$c])) {
 			//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
 			echo "не удалось скопировать $mail_str[$c]...\n";
 		}
-		//if(file_exists($dir."archive/".$mail_str[$c])) {
-		//	unlink($file);
-		//echo $file."<br>";
 		unlink($filepath);
 		$filepath_rtf = str_replace('.pdf', '.rtf', $filepath);
 		unlink($filepath_rtf);
-		//}
-		/*			
-echo "<table align='center' style= 'width: 80%; align: center; color: white; font-size: 7pt;'>
-<tr><td>";
-
-ob_implicit_flush(true);
-for($i=1; $i<=5; $i++){
-echo "[".$i."]";
-for($k = 0; $k < 40000; $k++) echo ' ';
-sleep(10);
-}
-//		sleep(15);
-echo "</td></tr></table>";
-*/
 	}
 
-	///////////////////////////////////////////
 	//ASPD
 	if (count($mail_strASPD) > 0) {
 		for ($c = 0; $c < count($mail_strASPD); $c++) {
@@ -142,27 +117,20 @@ echo "</td></tr></table>";
 			$mail_log = $mail_log . $mail_list_ASPD . "; ";
 
 			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
-			////вызов функции отправки письма
+			//вызов функции отправки письма
 			$to = $mail_list_ASPD;
 			$filename = $mail_strASPD[$c];
 			$file = $chk_dir . "/" . $mail_strASPD[$c];
-			//echo $file;
 			include 'mail54.php';
-			//	unlink($file);
 
 
 
 			if (!copy($filepath, $dir . "archive/" . $mail_strASPD[$c])) {
-				//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
 				echo "не удалось скопировать $mail_strASPD[$c]...\n";
 			}
-			//if(file_exists($dir."archive/".$mail_str[$c])) {
-			//	unlink($file);
-			//echo $file."<br>";
 			unlink($filepath);
 			$filepath_rtf = str_replace('.pdf', '.rtf', $filepath);
 			unlink($filepath_rtf);
-			//}
 
 		}
 	}
@@ -184,34 +152,24 @@ echo "</td></tr></table>";
 			$mail_log = $mail_log . $mail_list_ASPD . "; ";
 
 			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
-			////вызов функции отправки письма
+			//вызов функции отправки письма
 			$to = $mail_list_ASPD;
 			$filename = $mail_strMOS[$c];
 			$file = $areaMOS . $mail_strMOS[$c];
-			//echo $file;
-			//				echo $filename;
 			include 'mail54.php';
-			//	unlink($file);
 
 
 
 			if (!copy($filepath, $dir . "archive/" . $mail_strMOS[$c])) {
-				//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
 				echo "не удалось скопировать $mail_strASPD[$c]...\n";
 			}
-			//if(file_exists($dir."archive/".$mail_str[$c])) {
-			//	unlink($file);
-			//echo $file."<br>";
 			unlink($filepath);
 			$filepath_rtf = str_replace('.pdf', '.rtf', $filepath);
 			unlink($filepath_rtf);
-			//}
 
 		}
 	}
 	//MOS
-
-	////////////////////////////////////////////	
 
 
 	echo "</table><br>";

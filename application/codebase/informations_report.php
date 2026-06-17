@@ -40,14 +40,11 @@ header('Content-type: text/html; charset=utf-8');
 	include 'file_name_funct.php';
 	include 'report_rtf.php';
 	include 'mpdf/mpdf.php';
-	//include 'translit.php';
 	$id_report = $_POST['id_report'];
 
 
 	$simbol = array('\r\n', '\r', '\n', '<br>', '<BR />', '<br />');
 
-
-	/////////////////////////////////////////////////////////////////////
 
 	$search_report = mysql_query("SELECT * FROM report_mos_log WHERE id_report='$id_report' AND `table`='informationsDonesenie'");
 	$myrow = mysql_fetch_array($search_report);
@@ -67,7 +64,6 @@ text-align: left; padding-left: 5%; padding-right: 5%;' action='' method=POST>";
 <br><br>
 </form>";
 	}
-	/////////////////////////////////////////////////////////////////////
 
 
 
@@ -99,21 +95,15 @@ text-align: center;'>";
 
 			$grupa[$i] .= "<tr><td><label><input type='checkbox' name=" . $js_cont . " value=" . $result0['id'] . ">" . str_replace($simbol, '', substr_replace($result0['name'], '', 200)) . " </td><td width='30%'><i> " . $result0['comment'] . "</i></label>";
 		} while ($result0 = mysql_fetch_array($query0));
-		//$grupa[$i] .= "</td></tr></select>";
 		echo $grupa[$i];
 
 		echo "</table>";
 
-		/////////////
-
-		/////////////
 
 		$q = mysql_query("SELECT * FROM  `informations` WHERE `id`= '$id_report'");
 		$f = mysql_fetch_array($q);
 
 
-		//////////////////////////////////////////////////////////////////////////////////////
-		//////////////////////////////////////////////////////////////////////////////////////
 		if (empty($_POST['load_report_log'])) {
 
 			$title = "Штормовое предупреждение";
@@ -137,7 +127,6 @@ text-align: center;'>";
 			$text = $f_log['text'];
 			$signature_post = $f_log['signature_post_mos'];
 
-			/////////////////////////////////////////////////////////////////////////////////////////////
 			if ($f_log['editor_post'] == "СОСТАВИЛ ДЕЖУРНЫЙ СИНОПТИК") {
 				$selected_editor_post1 = "selected='selected'";
 			}
@@ -153,16 +142,13 @@ text-align: center;'>";
 			if ($f_log['editor_post'] == " ") {
 				$selected_editor_post5 = "selected='selected'";
 			}
-			/////////////////////////////////////////////////////////////////////////////////////////////////
 			if ($f_log['type_contacts'] == "ШТОРМ") {
 				$selected_type_contacts1 = "selected='selected'";
 			}
 			if ($f_log['type_contacts'] == "АВИА") {
 				$selected_type_contacts2 = "selected='selected'";
 			}
-			//////////////////////////////////////////////////////////////////////////////////////////////////
 			$type = $f_log['type'];
-			//////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 
@@ -173,8 +159,6 @@ text-align: center;'>";
 			$number = $f_log['number'];
 			$text_end = $f_log['text_end'];
 		}
-		/////////////////////////////////////////////////////////////////////////////////////////
-		///////////////////////////////////////////////////////////////////////////////////////////
 
 
 
@@ -217,7 +201,6 @@ text-align: center;'>";
 		}
 		echo "</select> ";
 
-		//echo $signature_name;
 
 	?>
 		<input type="button" class="btn-style4" value="Редактировать список" onclick="window.open('edit_name_signature.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
@@ -234,7 +217,6 @@ text-align: center;'>";
 		echo "<H3>ФИО составителя:<br><textarea name='editor_name' cols='35' rows='1'>$editor_name</textarea></H3><br>";
 
 
-		////////////////////////////
 		echo "<H3>Контактный телефон:";
 		$select = mysql_query("SELECT * FROM `phoneNumber`");
 		echo "<br><select name='telephone'>";
@@ -257,8 +239,6 @@ text-align: center;'>";
 		<input type="button" class="btn-style4" value="Редактировать список номеров"
 			onclick="window.open('edit_phone_number.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
 		<?php
-		////////////////////////////
-		////////////////////////////
 		echo "<br><br><br><label><input type='radio' name='radio' value='gidro_off' onclick='hideFields(true)' checked> Не заполнять раздел гидролога</p></label>
 <label><input type='radio' name='radio' value='gidro_on' onclick='hideFields(false)'> Заполнить раздел гидролога</p></label>";
 		echo "<div id='hidden_fields'>
@@ -266,7 +246,6 @@ text-align: center;'>";
         <p>ФИО: <input type=text name='editor_name_gidro' size='30' value='Волкова Людмила Константиновна'></p> ";
 
 
-		////////////
 		echo "<H3>Контактный телефон:";
 		$select = mysql_query("SELECT * FROM `phoneNumber`");
 		echo "<br><select name='telephone_gidro'>";
@@ -289,7 +268,6 @@ text-align: center;'>";
 		<input type="button" class="btn-style4" value="Редактировать список номеров"
 			onclick="window.open('edit_phone_number.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
 	<?php
-		///////////
 		echo "
 </div>
 <script type='text/javascript'>
@@ -299,9 +277,6 @@ function hideFields(hide){
 }
 </script>";
 
-
-
-		////////////////////////////
 
 
 
@@ -367,7 +342,6 @@ function hideFields(hide){
 			$N = count($contacts);
 
 			$rtf_mos = new RTF_Template('RTF_Template/Doc1.rtf');
-			//$number=mb_strtoupper($number, "UTF-8");
 			$text = mb_strtoupper($text, "UTF-8");
 			$text = str_replace($simbol, '\line', $text);
 			$title = mb_strtoupper($title, "UTF-8");
@@ -443,7 +417,7 @@ function hideFields(hide){
 
 
 
-			////////////// Запись в report_log
+			// Запись в report_log
 			$search_report = mysql_query("SELECT * FROM report_mos_log WHERE id_report='$id_report' AND `table`='informationsDonesenie'");
 			$myrow = mysql_fetch_array($search_report);
 			if (empty($myrow['id'])) {
@@ -455,7 +429,6 @@ function hideFields(hide){
 				$result = ("UPDATE `report_mos_log` SET `date`='$data_log', `table`='informationsDonesenie', `id_report`='$id_report', `type_contacts`='$type_contacts', `type`='$type', `number`='$number', `title`='$title', `text`='$text', `text_end`='$text_end', `signature_post_mos`='$signature_post', `signature_name`='$signature_name', `editor_post`='$editor_post', `editor_name`='$editor_name', `user`='$login_user' WHERE id_report='$id_report' AND `table`='informationsDonesenie'");
 				mysql_query($result);
 			}
-			//////////////
 
 
 

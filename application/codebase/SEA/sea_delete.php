@@ -65,7 +65,6 @@ if (!empty($_POST['id_delete_confirm'])) {
 	$text_user = $_POST['text_user'];
 
 	$del = mysql_query("DELETE FROM `sea` WHERE `id`= '$id'");
-	//$del=("UPDATE `nmu2` SET `deleted`='1', `status_time`='$data_log' WHERE `id`= '$id'");
 	$res = mysql_query($del);
 	$ip = $_SERVER['REMOTE_ADDR'];
 	$login_user = $_SESSION['login'];
@@ -77,11 +76,6 @@ if (!empty($_POST['id_delete_confirm'])) {
 	mysql_query($result_log);
 
 
-	/*			if(file_exists($dir.'NMU/'.$date_Y[0].'/'.$date_array[1].'/'.$date_array[0].'/'.$number)) {
-					foreach(glob($dir.'NMU/'.$date_Y[0].'/'.$date_array[1].'/'.$date_array[0].'/'.$number.'/*') as $file){ unlink($file); }
-			rmdir($dir.'NMU/'.$date_Y[0].'/'.$date_array[1].'/'.$date_array[0].'/'.$number);
-		}
-		*/
 
 	echo "<meta http-equiv='refresh' content='1;URL=../SEA/sea.php'>Запись удалена<p>&nbsp;</p>";
 }

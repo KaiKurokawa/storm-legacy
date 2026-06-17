@@ -19,7 +19,6 @@ if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edi
 	echo "<tr><p><H3><td><textarea name='name' cols='26' rows='8'></textarea></td></H3></p>";
 	echo "<p><H3><td><textarea name='phone' cols='10' rows='8'></textarea></td></H3></p>";
 	echo "<p><H3><td><textarea name='email' cols='20' rows='8'></textarea></td></H3></p>";
-	///////////////////////////////////////////////////////////////////////////////////
 	echo "<td>";
 
 	$q = mysql_query("SELECT * FROM  `nmu_area` ORDER BY `name` desc");
@@ -33,7 +32,6 @@ if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edi
 	$grupa .= "</select>";
 	echo $grupa;
 	echo "</td>";
-	/////////////////////////////////////////////////////////////
 	echo "<td><label><input type='radio' name='template' value='Территория'>На территории</label><br><label>	<input type='radio' name='template' value='Источник'>Для источника</label></td></tr>";
 
 	echo "</tr></table>";
@@ -55,7 +53,6 @@ if (empty($_POST['add_contact']) and !empty($_POST['edit'])) {
 	echo "<p><H3><td><textarea name='phone' cols='15' rows='8'>" . $f[phone] . "</textarea></td></H3></p>";
 	echo "<p><H3><td><textarea name='email' cols='30' rows='8'>" . $f[email] . "</textarea></td></H3></p>";
 
-	///////////////////////////////////////////////////////
 	echo "<td>";
 
 	$q = mysql_query("SELECT * FROM  `nmu_area` ORDER BY `name` desc");
@@ -99,7 +96,6 @@ if (empty($_POST['add_contact']) and !empty($_POST['edit'])) {
 <br><label>	<input type='radio' checked name='template' value='Источник'>Для источника</label></td></tr>";
 	}
 
-	////////////////////////////////////////////////////////
 	echo "</tr></table>";
 	echo "<br><p align='left'><input type='submit' class='btn-style2' name='edit_contact' value='Сохранить'></p></form>";
 }

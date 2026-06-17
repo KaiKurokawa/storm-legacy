@@ -8,7 +8,6 @@ if (!isset($_SESSION['login'])) {
 date_default_timezone_set("UTC");
 
 header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style2.css');
-//header('Content-type: text/html; charset=cp1251; link rel=stylesheet href=style.css');
 echo "<html><head><title>Донесение</title><link rel=stylesheet href=style2.css></head></html>";
 ?>
 
@@ -144,8 +143,6 @@ if (!empty($_POST['inf_add'])) {
 	$result = "INSERT INTO  `informations` ( date, number, type, text, user) VALUES ('$date',  '$number',  '$type', '$text', '$chk_user')";
 	$res = mysql_query($result);
 
-	//$res_text=$result."_";
-	//$res_text = mysql_real_escape_string($res_text);
 	$ip = $_SERVER['REMOTE_ADDR'];
 	$res_text = "Добавлено Донесение. Дата =" . $date . "_Номер=" . $number . "_Текст:" . $text . "<br> Выбран пользовательский раздел: " . $chk_user;
 	$result_log = "INSERT INTO  `log` ( id_warning, text, user, ip, data) VALUES ('0002',  '$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
@@ -158,7 +155,6 @@ if (!empty($_POST['inf_add'])) {
 	if (!file_exists($dir . $chk_user . '/DONESENIE/' . $number)) {
 		mkdir($dir . $chk_user . '/DONESENIE/' . $number);
 	}
-	//echo ($dir.$chk_user.'/DONESENIE/'.$number);
 	echo "<meta http-equiv='refresh' content='2;URL=informations.php'>";
 }
 ?>

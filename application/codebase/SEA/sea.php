@@ -1,7 +1,6 @@
 <?php
 session_start();
 if ((!isset($_SESSION['login'])) and (($_SESSION['access'] != "sea") or ($_SESSION['access'] != "oper"))) {
-	//if(!isset($_SESSION['login']) or ($_SESSION['access']=="regions") or ($_SESSION['access']=="sea") or ($_SESSION['access']=="envwaste")){
 	header("Location: index.php");
 }
 header('Content-type: text/html; charset=utf-8');
@@ -74,7 +73,6 @@ header('Content-type: text/html; charset=utf-8');
 		include '../dbconn.php';
 		include '../route.php';
 
-		// 090422 temporary $q = mysql_query("SELECT * FROM `sea` WHERE `closed`!='y' ORDER BY `id` DESC");
 		$q = mysql_query("SELECT * FROM `sea` ORDER BY `id` DESC");
 
 		$query_last_warning = mysql_query("SELECT * FROM `sea` WHERE `type_number` like 'OB%' ORDER BY `id` DESC LIMIT 1");
@@ -95,7 +93,6 @@ header('Content-type: text/html; charset=utf-8');
 
 
 
-			//echo	"<tr background='./images/online2.png'>";
 			echo	"<tr border=2>";
 
 			$symbol = array('/', '|', '\\');
@@ -128,7 +125,6 @@ header('Content-type: text/html; charset=utf-8');
 			$date_day = mb_substr($date_array[0], 0, 2);
 			$date_year = '20' . $date_array[3];
 
-			//$date_month=mb_substr($date_array[1], 2, 2);
 			$date_month = date('m', strtotime($date_array[2]));
 			$count_files = count(glob($dir . 'sea/NAVTEX/' . $date_year . '/' . $date_month . '/' . $date_day . '/' . $f['type_number'] . '/*'));
 			echo "

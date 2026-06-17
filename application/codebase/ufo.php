@@ -128,7 +128,6 @@ header('Content-type: text/html; charset=utf-8');
             $xml_sea = simplexml_load_file('xml/ufotest.xml');
             $xml_synop = simplexml_load_file('xml/ufotest.xml');
 
-            ////////////////////////////////////////
             $xml_mapLegend = simplexml_load_file('xml/MapLegend.xml');
             $mapLegend = $xml_mapLegend->legend;
             if ($mapLegend == "summer") {
@@ -141,9 +140,6 @@ header('Content-type: text/html; charset=utf-8');
             } else {
                 $mapLegend_winter = "";
             }
-
-            //echo $mapLegend;
-            /////////////////////////////////////////////
 
             $d = (string) $xml;
 
@@ -206,7 +202,6 @@ header('Content-type: text/html; charset=utf-8');
             );
 
 
-            //date.timezone;
             date_default_timezone_set("UTC");
             $date_now = date('Y-m-d');
 
@@ -218,7 +213,6 @@ header('Content-type: text/html; charset=utf-8');
             $date1 = date("Y-m-d", $time1);
             $date3 = date("Y-m-d", $time3);
 
-            //echo "<br>".$date_1;
 
             $date_array_now = explode("-", $date_now);
             $time_array_1 = explode("-", $date_1);
@@ -281,7 +275,6 @@ header('Content-type: text/html; charset=utf-8');
 </td></tr>";
             echo "<p><H3><tr><td>Дата составления выпуска  <input type=text name='date' value='$segodnya'/> </H3></caption></p></td></tr>";
             echo "<p><H3><tr><td>Заголовок карты <input type=text name='map'  size='40' value='Карта погоды за прошедшие сутки с 06 ч " . $date_v4era . " " . $monthes[$m_1] . " до 06 ч " . $date_array_now[0] . " " . $monthes[$m_now] . "'/> </H3></caption></p></td></tr></table>";
-            //echo "<p><H3><tr><td>Заголовок карты <input type=text name='map'  size='40' value='Карта прогноза погоды на ".$zavtra."'/> </H3></caption></p></td></tr></table>";
 
 
 
@@ -313,7 +306,6 @@ function hideFields(hide){
             echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел фактической погоды за период</caption></H3><p>
 <H5><tr><td>Заголовок раздела <input type=text name='fact_pogoda' size='80'
         value='ЮФО. Фактическая погода прошедших суток с 06ч " . $date_v4era . " " . $monthes[$m_1] . " до 06ч " . $date_array_now[0] . " " . $monthes[$m_now] . "' /></p></td></tr>";
-            //echo "<p><H5><tr><td>Значения фактической погоды <br><textarea name='fact_data' cols='90' rows='20'>".$xml->real->data."</textarea></p></td></tr></table>";
 
 
 
@@ -323,7 +315,6 @@ function hideFields(hide){
             $xml_t_ufo = simplexml_load_file('xml/table-ufo.xml');
             $date_M = date('F');
 
-            //------------------------------------------
 
 
             //--------------формирование таблицы по городам
@@ -506,19 +497,13 @@ function hideFields(hide){
 <div class='bluetitle' style='text-align: left;font-size: 8pt;'><input type=text name='s6'  size='35' value='{$xml_t_ufo->Сочи->s6}'/></div></td></tr></table>";
 
 
-            //--------------
 
             echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел обзора погоды</caption></H3><p>
 <H5><tr><td>Заголовок раздела <input type=text name='obzor_title' size='80'
         value='ОБЗОР НЕБЛАГОПРИЯТНЫХ И ОПАСНЫХ МЕТЕОРОЛОГИЧЕСКИХ ЯВЛЕНИЙ ПРОШЕДШИХ СУТОК С 06 ч " . $date_v4era . " " . $monthes[$m_1] . " ДО 06 ч " . $date_array_now[0] . " " . $monthes[$m_now] . "' /></p></td></tr>";
             echo "<p><H5><tr><td>Текстовый абзац раздела <br><textarea name='obzor_text' cols='90' rows='11'>" . $xml->report->text[0] . "</textarea></p></td></tr></table>";
 
-            /*
-echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел обзора агрометеорологических условий</caption></H3><p>
-<H5><tr><td>Заголовок раздела <input type=text name='agro_title' size='80'
-        value='{$xml->agro->title}' /></p></td></tr>";
-echo "<p><H5><tr><td>Текстовый абзац раздела <br><textarea name='agro_text' cols='90' rows='11'>".$xml->agro->text[0]."</textarea></p></td></tr></table>";
-*/
+
 
             echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел прогноза погоды</caption></H3><p>
 <H5><tr><td>Заголовок раздела <input type=text name='regions_title' size='80'
@@ -638,8 +623,6 @@ value='Прогноз погоды и состояния морей с 18 ч " .
             exit('Не удалось открыть файл ufo.xml.');
         }
 
-        //<input type="button" class="btn-style2" value="Продолжить" onclick="window.open('addufo.php','Сохранить //отчет','width=800,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')"><br>
-
 
         ?>
 
@@ -657,7 +640,6 @@ value='Прогноз погоды и состояния морей с 18 ч " .
                 window.scrollTo(0, 0);
                 window.alert("Некорректно заполнено поле: Номер выпуска");
                 release.focus();
-                //     document.getElementById("input").focus();
 
                 return false;
             };

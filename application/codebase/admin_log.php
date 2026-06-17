@@ -60,15 +60,11 @@ header('Content-type: text/html; charset=utf-8');
 		include 'dbconn.php';
 		include 'route.php';
 
-		/////////////////////
-
 		echo "<table class='btn-style8' align=right style= '	
 width: 750px;
 font-size: 11px;
 padding-left: 0%; padding-right: 12%;'>";
 		echo "<form action='admin_log.php' method=POST>";
-		//echo "<caption><H3>Поиск: </H3></caption>";
-
 
 
 		$select = mysql_query("SELECT DISTINCT `login` FROM `users`");
@@ -85,13 +81,11 @@ padding-left: 0%; padding-right: 12%;'>";
 		echo "<td><input type=date name='date_search'/></td><td><input type='Submit' class='btn-style2' name='run' value='Показать'></td></tr></form>";
 		echo "</table>";
 
-		/////////////////////
 		if (isset($_POST['run'])) {
 			$user = $_POST['user'];
 			if (!empty($_POST['date_search'])) {
 				$date_search = $_POST['date_search'];
 				$date_search = $date_search . "%";
-				//echo $date_search;
 				$q = mysql_query("SELECT * FROM `log` WHERE `user` like '$user' and `data` like '$date_search' ORDER BY id desc LIMIT 200");
 			} else {
 				$q = mysql_query("SELECT * FROM `log` WHERE `user` like '$user' ORDER BY id desc LIMIT 200");
@@ -111,32 +105,12 @@ padding-left: 0%; padding-right: 12%;'>";
 
 
 			$f = mysql_fetch_array($q);
-			/*
-if ($f['public']=='1'){
-	$bgcolor="#99ff66";
-}
-if ($f['public']=='0'){
-	$bgcolor="#d6d6c2";
-}
 
-echo	"<tr bgcolor=$bgcolor>";
-*/
 
 			echo "<tr><td>$f[id]</td><td>$f[id_warning]</td> <td>$f[text]</td> <td>$f[user]</td><td>$f[IP]</td><td>$f[data]</td></tr>";
 			echo "\n";
 		}
 		echo "</table>";
-		/////////////////////////
-
-
-		//	echo $warning;
-
-
-		//$xml = new SimpleXMLElement($pass);
-		//$xml = new SimpleXMLElement('<xml/>');
-
-
-		//$xml->asXML('test2.xml');
 
 		?>
 

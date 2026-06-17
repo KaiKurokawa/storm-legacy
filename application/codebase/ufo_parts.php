@@ -33,9 +33,7 @@ header('Content-type: text/html; charset=utf-8');
 			if (($_SESSION['access'] == "sea") or ($_SESSION['access'] == "oper")) {
 				echo "<a href='/SEA/sea.php'>Навтекс</a>";
 			}
-			//		if($_SESSION['access']=="agro" or ($_SESSION['access']=="synop") or ($_SESSION['access']=="rivers")) {
 			echo "<a href='/warning.php'>Опасные явления</a>";
-			//		}
 
 			?>
 			<a href='/informations.php'>Донесения</a>
@@ -81,8 +79,6 @@ header('Content-type: text/html; charset=utf-8');
 		$date1 = date("Y-m-d", $time1);
 		$date3 = date("Y-m-d", $time3);
 
-		//echo "<br>".$date_1;
-
 		$date_array_now = explode("-", $date_now);
 		$time_array_1 = explode("-", $date_1);
 		$time_array1 = explode("-", $date1);
@@ -125,7 +121,6 @@ text-align: center;'><br><H3>";
 				echo "<table align='center' style= 'alignment: center; 
 	float: center;
 	width: 900px;'><br><H3>";
-				//echo "<caption>Раздел обзора агрометеорологических условий ЮФО</caption></H3><p>";
 				echo "<caption>Раздел обзора агрометеорологических условий ЮФО</caption></H3><p>
 <H5><tr><td colspan='2'>Заголовок раздела <br><input type=text name='agro_title' size='100'
 		value='{$xml->agro->title}' /></p></td></tr>";
@@ -159,7 +154,6 @@ text-align: center;'><br><H3>";
 				echo "<p><H5><tr><td colspan='2'>Текстовый абзац раздела <br><textarea name='synop_text0' cols='100' rows='11'>" . $xml->regions->text[0] . "</textarea></p></td></tr>";
 				echo "<p><H5><tr><td colspan='2'>Текстовый абзац раздела <br><textarea name='synop_text1' cols='100' rows='11'>" . $xml->regions->text[1] . "</textarea></p></td></tr>";
 				echo "<p><H5><tr><td colspan='2'>Текстовый абзац раздела <br><textarea name='synop_text2' cols='100' rows='11'>" . $xml->regions->text[2] . "</textarea></p></td></tr>";
-				//echo "<p><H5><tr><td>Раздел опасных явлений <br><textarea name='synop_warning' cols='110' rows='11'>".$xml->warning->text[0]."</textarea></p></td></tr>";
 				$file = "ufo_synoptic.xml";
 			}
 
@@ -191,7 +185,6 @@ text-align: center;'><br><H3>";
 
 <p><H5><tr><td colspan='2'>Текстовый абзац раздела <br><textarea name='sea_warning' cols='100' rows='6'>" . $xml->warning->text[3] . "</textarea></p></td></tr>";
 
-				//////////////////////////////////////////////
 
 
 				echo "<br><br><br><H1><tr><td colspan='2'>-------------Раздел прогноза погоды и состояния морей---------------<br></td></tr></H1><p>
@@ -311,7 +304,6 @@ text-align: center;'><br><H3>";
 				echo "<table align='center' bgcolor='ffcc55'><br><H3>";
 				echo "<caption>Раздел ПРОГНОЗ ЮФО 1-3 </caption></H3><p>";
 				echo "<p><H5><tr><td colspan='2'>{$xml->regions->text[0]}</td></tr><tr><td colspan='2'>{$xml->regions->text[1]}</td></tr><tr><td colspan='2'>{$xml->regions->text[2]}</td></tr> </p>";
-				//		echo "<p><H5><tr><td>{$xml->warning->text[0]}</td></tr><tr><td>{$xml->regions->text[0]}</td></tr><tr><td>{$xml->regions->text[1]}</td></tr><tr><td>{$xml->regions->text[2]}</td></tr> </p></table>";
 
 				$xml->asXML('xml/xml_parts/ufo_synoptic.xml');
 				$xmldb = $xml->asXML();
@@ -370,18 +362,12 @@ text-align: center;'><br><H3>";
 				$xml->warning->text[3] = $sea_warning;
 
 				$seaforecast_title = $_POST['seaforecast_title'];
-				//	$seaforecast_sea0=$_POST['seaforecast_sea0'];
 				$seaforecast_text0 = $_POST['seaforecast_text0'];
-				//	$seaforecast_sea1=$_POST['seaforecast_sea1'];
 				$seaforecast_text1 = $_POST['seaforecast_text1'];
-				//	$seaforecast_sea2=$_POST['seaforecast_sea2'];
 				$seaforecast_text2 = $_POST['seaforecast_text2'];
 				$xml->seaforecast->title = $seaforecast_title;
-				//	$xml->seaforecast->sea[0]->name=$seaforecast_sea0;
 				$xml->seaforecast->sea[0]->text[0] = $seaforecast_text0;
-				//	$xml->seaforecast->sea[1]->name=$seaforecast_sea1;
 				$xml->seaforecast->sea[1]->text[0] = $seaforecast_text1;
-				//	$xml->seaforecast->sea[2]->name=$seaforecast_sea2;
 				$xml->seaforecast->sea[2]->text[0] = $seaforecast_text2;
 
 				echo "<table align='center' bgcolor='ffcc55'><br><H3>";

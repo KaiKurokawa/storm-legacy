@@ -26,12 +26,6 @@ echo "<html><head><title>Отправка email</title><link rel=stylesheet href
 $date = date('Y-m-d H:i');
 include '../route.php';
 include '../dbconn.php';
-//date_default_timezone_set("UTC");
-
-//$mail_list_ASPD="Копирование по сети";
-//$mail_list_ASPD="admin@rostugms.mecom.ru";
-//$mail_list_ASPD="k.tolstor@yandex.ru";
-
 
 $dateFormat = "Y-m-d H:i";
 $chk_dir = $_POST['chk_dir'];
@@ -47,7 +41,7 @@ if (!empty($_POST['mail_edit'])) {
 
 	echo "<form style= 'font-size: 11px; border-radius: 0px; text-align: center; padding-left: 5%; padding-right: 5%;' action='../NMU/nmu_mail_edit.php' method=POST>";
 
-	//////////////////////////////////////////////////////////////////////////////////////
+	
 	if ((count(glob($chk_dir . "/*"))) > 0) {
 		echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
 <caption>Список файлов $chk_dir</caption></H5><p>
@@ -70,10 +64,6 @@ if (!empty($_POST['mail_edit'])) {
 		echo $grupa;
 		echo "</table>";
 	}
-	///////////////////////////////////////////////////////////////////////////////////////	
-
-	//////////////////////////////////////////////////////////////////////////////////////
-
 
 	echo "<br><br><a align=center class='btn-style4' href='/warning.php'>Назад</a>
 <input type='hidden' name='chk_dir' value=" . $chk_dir . " />
@@ -131,13 +121,13 @@ if (!empty($_POST['mail_ack'])) {
 	<input type='hidden' name='mail_strASPD[]' value=$mail_strASPD />";
 	}
 
-	//////////////////////////////
+	
 	for ($c = 0; $c < count($fileMOS); $c++) {
 		$mail_strMOS = $fileMOS[$c];
 		echo "<tr><td style= 'background: #2E8D7E;'>$mail_list_ASPD</td><td style= 'background: #2E8D7E;'>$mail_strMOS</td></tr>
 	<input type='hidden' name='mail_strMOS[]' value=$mail_strMOS />";
 	}
-	//////////////////////////////
+	
 
 
 	echo "</table>";
@@ -188,11 +178,10 @@ if (!empty($_POST['mail_send'])) {
 			$mail_log = $mail_log . $mail_list . "; ";
 
 			//	echo "Письмо будет отправлено получателю: ".$mail_list."  Во вложении файл: ".$mail_str[$c]."<br><br>";
-			////вызов функции отправки письма
+			//вызов функции отправки письма
 			$to = $mail_list;
 			$filename = $mail_str[$c];
 			$file = $chk_dir . "/" . $mail_str[$c];
-			//echo $file;
 			include '../NMU/mail54.php';
 		} else {
 			$mail_array = explode(";", $mail_list);
@@ -206,11 +195,10 @@ if (!empty($_POST['mail_send'])) {
 			<td style= 'background: #5D6D7E;'><b>$mail_array[$x]</b></td></tr>";
 
 				$reciver_log = $reciver_log . $result1[name] . "; ";
-				//$filel_log=$filel_log.$mail_str[$c]."; ";
 				$mail_log = $mail_log . $mail_array[$x] . "; ";
 
 				//echo "Письмо будет отправлено получателю: ".$mail_array[$x]."  Во вложении файл: ".$mail_str[$c]."<br><br>";
-				////вызов функции отправки письма
+				//вызов функции отправки письма
 				$to = $mail_array[$x];
 				$filename = $mail_str[$c];
 				$file = $chk_dir . "/" . $mail_str[$c];
@@ -218,25 +206,9 @@ if (!empty($_POST['mail_send'])) {
 				include '../NMU/mail54.php';
 			}
 		}
-		//if (!copy($filepath, $dir."archive/".$mail_str[$c])) {
-		//if (!copy($chk_dir."/".$mail_str[$c], $dir."archive/".$mail_str[$c])) {
-		//	echo "не удалось скопировать $mail_str[$c]...\n";
-		//}
-
-		//unlink ( $filepath);
-		//$filepath_rtf=str_replace('.pdf', '.rtf', $filepath);
-		//unlink ( $filepath_rtf);
-		//}
-		//echo "<br>ID:".$id_nmu."<br>";
 		$query1 = mysql_query("UPDATE `nmu` SET `send`='yes($countSendMail)', `send_time`='$date' WHERE `id`='$id_nmu'");
 		$result1 = mysql_fetch_array($query1);
 	}
-
-	///////////////////////////////////////////
-
-
-
-	////////////////////////////////////////////	
 
 
 	echo "</table><br>";

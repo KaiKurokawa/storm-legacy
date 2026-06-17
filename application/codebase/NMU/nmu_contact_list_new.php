@@ -1,14 +1,8 @@
 <?php
-//header('Cache-Control: no cache'); //no cache
-//session_cache_limiter('private_no_expire'); // works
 session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: index.php");
 }
-//if(!empty($_POST['area_search'])){
-//	setcookie("area_search","");
-//	setcookie("area_search",$_POST['area_search'],time()+3000);
-//}
 header('Content-type: text/html; charset=utf-8');
 
 ?>
@@ -75,7 +69,6 @@ header('Content-type: text/html; charset=utf-8');
 		include '../dbconn.php';
 		$simbol = array('\r\n', '\r', '\n');
 
-		/////////////////////
 		if (empty($_POST['delit'])) {
 
 
@@ -90,20 +83,6 @@ header('Content-type: text/html; charset=utf-8');
 			for ($c = 0; $c < mysql_num_rows($q); $c++) {
 				echo	"<tr>";
 				$f = mysql_fetch_array($q);
-				/*
-$name_area="";
-/////////////////////////////////////////
-$area=explode(",", $f['id_nmu_area']);
-$count=count($area);
-for($i=0; $i<$count; $i++){
-	$w = mysql_query("SELECT * FROM  `nmu_area` WHERE id_nmu_area=$area[$i]");
-	$z = mysql_fetch_array($w);
-	$name_area=$name_area."<br>".$z['name'];
-}
-
-////////////////////////////////////////
-*/
-
 
 				echo "<td>$f[id_nmu_contacts]</td><td>" . str_replace($simbol, '<br>', $f[name]) . "</td> <td>$f[email]</td><td>$f[phone]</td><td>$f[comment]</td>
 <td>";
@@ -124,8 +103,6 @@ for($i=0; $i<$count; $i++){
 			}
 			echo "</table>";
 		}
-		//////////////////////////////
-
 
 		if (!empty($_POST['delit'])) {
 			$id_edit = $_POST['id_edit'];

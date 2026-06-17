@@ -1,6 +1,6 @@
 <?php
 
-/////////////////
+//
 $unicode_ranges = array(
     array('starthex' => '0000', 'endhex' => '007E', 'startdec' => 0, 'enddec' => 126, 'range' => 'Basic Latin'),
     array('starthex' => '00A0', 'endhex' => '00FF', 'startdec' => 160, 'enddec' => 255, 'range' => 'Latin-1 Supplement'),

@@ -19,7 +19,7 @@ if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edi
 	echo "<tr><p><H3><td><textarea name='name' cols='26' rows='8'></textarea></td></H3></p>";
 	echo "<p><H3><td><textarea name='comment' cols='14' rows='8'></textarea></td></H3></p>";
 
-	///////////////////////////////////////////////////////////////////////////////////
+	
 	echo "<td style='text-align: left;'>";
 
 	$q = mysql_query("SELECT * FROM  `nmu_area_new` ORDER BY `name` desc");
@@ -33,8 +33,8 @@ if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edi
 	$grupa .= "</select>";
 	echo $grupa;
 	echo "</td>";
-	/////////////////////////////////////////////////////////////
-	///////////////////////////////////////////////////////////////////////////////////
+	
+	
 	echo "<td style='text-align: left;'>";
 
 	$q2 = mysql_query("SELECT * FROM  `nmu_contacts_new` ORDER BY `name` desc");
@@ -48,7 +48,7 @@ if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edi
 	$grupa2 .= "</select>";
 	echo $grupa2;
 	echo "</td>";
-	/////////////////////////////////////////////////////////////
+	
 	echo "</tr>";
 
 	echo "</tr></table>";
@@ -70,7 +70,7 @@ if (empty($_POST['add_contact']) and !empty($_POST['edit'])) {
 	echo "<p><H3><td><textarea name='comment' cols='15' rows='8'>" . $f[comment] . "</textarea></td></H3></p>";
 
 
-	///////////////////////////////////////////////////////
+	
 	echo "<td style='text-align: left;'>";
 
 	$q = mysql_query("SELECT * FROM  `nmu_area_new` ORDER BY `name` desc");
@@ -105,7 +105,7 @@ if (empty($_POST['add_contact']) and !empty($_POST['edit'])) {
 	echo $grupa;
 	echo "</td>";
 
-	///////////////////////////////////////////////////////
+	
 	echo "<td style='text-align: left;'>";
 
 	$q = mysql_query("SELECT * FROM  `nmu_contacts_new` ORDER BY `name` desc");
@@ -140,7 +140,7 @@ if (empty($_POST['add_contact']) and !empty($_POST['edit'])) {
 	echo $grupa2;
 	echo "</td>";
 
-	////////////////////////////////////////////////////////
+	
 	echo "</tr></table>";
 	echo "<p><H2><b>Перед сохранением проверьте корректность заполненных полей</b></H2></p>";
 	echo "<br><p align='left'><input type='submit' class='btn-style2' name='edit_contact' value='Сохранить'></p></form>";

@@ -17,7 +17,6 @@ include '../route.php';
 $date_now = date('Y-m-d');
 
 if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 
 	$id = $_POST['id_edit'];
 
@@ -49,12 +48,9 @@ if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 }
 
 if (!empty($_POST['drop']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 
 	$id = $_POST['id_edit'];
 	$q = mysql_query("SELECT * FROM  `nmu` WHERE `id`= '$id'");
-	//$z = mysql_query("INSERT INTO warning_arhcive SELECT * FROM warning_active WHERE id = '$id'");
-	//mysql_query($z);
 	$f = mysql_fetch_array($q);
 
 	$symbol = array('/', '|', '\\');
@@ -63,7 +59,6 @@ if (!empty($_POST['drop']) and !empty($_POST['id_edit'])) {
 	$date_array = explode('.', $f['date']);
 	$date_Y = explode(' ', $date_array[2]);
 
-	//$del = mysql_query("DELETE FROM `nmu` WHERE `id`= '$id'");
 	$del = ("UPDATE `nmu` SET `status`='deleted', `status_time`='$data_log' WHERE `id`= '$id'");
 	$res = mysql_query($del);
 

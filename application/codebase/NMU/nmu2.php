@@ -1,7 +1,6 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-	//if(!isset($_SESSION['login']) or ($_SESSION['access']=="regions") or ($_SESSION['access']=="sea") or ($_SESSION['access']=="envwaste")){
 	header("Location: index.php");
 }
 header('Content-type: text/html; charset=utf-8');
@@ -73,19 +72,13 @@ header('Content-type: text/html; charset=utf-8');
 		include '../dbconn.php';
 		include '../route.php';
 
-		//$count_files=count(glob($dir."MOS/*.rtf"))+count(glob($dir."MOS/*.pdf"));
-		//echo "<br><br><form align=right margin-right=50px action='del_files_MOS.php' method='POST'>
-		//<input margin-right=50px type='submit' class='btn-style2' name='del_files' value='Удалить файлы в каталоге /MOS - $count_files' 
-		//				  onclick=window.open('del_files.php','Создать оповещение','width=900,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')/>
-		//				  <input type='hidden' name='area' value=".$f[area]." /></form><br><br>";
 
-		///////////////////////// Просмотр истории подтвержденных НМУ
+		// Просмотр истории подтвержденных НМУ
 
 		echo "<table align=right style= '		
 width: 500px;
 font-size: 10px;'>";
 		echo "<form action='' method=POST>";
-		//echo "<caption><H3>Поиск: </H3></caption>";
 
 		echo "<tr><td>
  <input type='date' class='btn-style4' name='date_start' value=" . date('d.F.Y H:i:s') . ">
@@ -103,7 +96,7 @@ font-size: 10px;'>";
 		$count_source_all = mysql_num_rows($query_allSource);
 
 
-		/////////////////таблица контроля выбранных элементов
+		//таблица контроля выбранных элементов
 		$query_table = mysql_query("SELECT * FROM `nmu2` WHERE `date` LIKE '$date_now%' and `deleted`='0' ORDER BY `number`");
 		if (mysql_num_rows($query_table) > 0) {
 
@@ -166,7 +159,6 @@ font-size: 10px;'>
 								$count_source = $count_source_byCity + $count_source;
 							}
 						}
-						//echo "<tr><td><H4>".count($city_arr_uniq)."</H4></td></tr>";
 						echo "<tr><td><H4>Источников по Н.П. - $count_source</H4></td></tr>";
 					}
 					if ($f_result['status'] == "Уровень Источников") {
@@ -212,12 +204,7 @@ font-size: 10px;'>
 						$soutce_sum = "";
 						$soutce_sum = $count_source + $sours_count;
 
-						//	if($soutce_sum==$count_source_all){
-						//		$color="style= 'background: lime;'";
-						//	}
-						//	else {
 						$color = "style= 'background: yellow;'";
-						//	}
 
 						echo "<tr><td $color><H4>Всего учтено источников: $soutce_sum из $count_source_all</H4></td></tr>";
 
@@ -266,7 +253,6 @@ font-size: 10px;'>
 									$count_source = $count_source_byCity + $count_source;
 								}
 							}
-							//echo "<tr><td><H4>".count($city_arr_uniq)."</H4></td></tr>";
 							echo "<tr><td><H4>Источников по Н.П. - $count_source</H4></td></tr>";
 						}
 						if ($f_result['status'] == "Уровень Источников") {
@@ -282,12 +268,7 @@ font-size: 10px;'>
 			$soutce_sum = "";
 			$soutce_sum = $count_source + $sours_count;
 
-			//	if($soutce_sum==$count_source_all){
-			//		$color="style= 'background: lime;'";
-			//	}
-			//	else {
 			$color = "style= 'background: yellow;'";
-			//	}
 
 			echo "<tr><td $color><H4>Всего учтено источников: $soutce_sum из $count_source_all</H4></td></tr>";
 
@@ -310,26 +291,18 @@ font-size: 10px;'>
 			echo "</table>";
 		}
 
-		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
 		if (isset($_POST['nmu_yes'])) {
 			$date_start = $_POST['date_start'];
 			$date_end = $_POST['date_end'];
-			//	setcookie("area_search",$area_search);
-			//$area_search=$_COOKIE["area_search"];
-
 			$q = mysql_query("SELECT * FROM  `nmu2` WHERE `level` like 'yes%' and `date` between '$date_start' and '$date_end'");
 		}
 		if (isset($_POST['nmu_yes']) & empty($_POST['date_start']) & empty($_POST['date_end'])) {
-			//	$q = mysql_query("SELECT * FROM  `nmu` WHERE `confirm` like 'nmu_yes' and `date` between '$date_start' and '$date_end'");
 			$q = mysql_query("SELECT * FROM  `nmu2` WHERE `deleted`='0' ORDER BY id desc");
 		}
 		if (!isset($_POST['nmu_yes'])) {
 
 			$q = mysql_query("SELECT * FROM  `nmu2` WHERE `deleted`='0' ORDER BY id desc LIMIT 45");
 		}
-		/////////////////////////
-
 		$rows = mysql_num_rows($q);
 		$fields = mysql_num_fields($q);
 		echo "\n";
@@ -344,7 +317,6 @@ font-size: 10px;'>
 			$count_cont_arr = count($cont_arr) - 1;
 
 
-			//echo	"<tr background='./images/online2.png'>";
 			echo	"<tr border=0>";
 
 			$symbol = array('/', '|', '\\');
@@ -389,17 +361,6 @@ font-size: 10px;'>
 ";
 		}
 		echo "</table>";
-		/////////////////////////
-
-
-		//	echo $warning;
-
-
-		//$xml = new SimpleXMLElement($pass);
-		//$xml = new SimpleXMLElement('<xml/>');
-
-
-		//$xml->asXML('test2.xml');
 
 		?>
 

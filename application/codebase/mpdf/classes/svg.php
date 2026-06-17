@@ -908,7 +908,7 @@ class SVG
 		$svg_w = $this->mpdf_ref->ConvertSize($attribs['width']);	// mm (interprets numbers as pixels)
 		$svg_h = $this->mpdf_ref->ConvertSize($attribs['height']);	// mm
 
-		///*
+		//*
 		if ($this->svg_info['w']) {	// if 'w' set by viewBox
 			if ($svg_w) {	// if width also set, use these values to determine to set size of "pixel"
 				$this->kp *= ($svg_w / 0.2645) / $this->svg_info['w'];

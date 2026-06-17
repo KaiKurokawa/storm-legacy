@@ -9,8 +9,6 @@ function jsOnResponse($obj)
  ';
 }
 
-// $dir = './xml/public/';
-//$name = basename($_FILES['loadfile']['name']);
 $name = 'map.gif';
 $file = $dir_public . $name;
 

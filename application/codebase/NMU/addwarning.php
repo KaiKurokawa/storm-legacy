@@ -8,7 +8,6 @@ if (!isset($_SESSION['login'])) {
 date_default_timezone_set('Etc/GMT-3');
 
 header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style2.css');
-//header('Content-type: text/html; charset=cp1251; link rel=stylesheet href=style.css');
 echo "<html><head><title>Добавление ОЯ</title><link rel=stylesheet href=style2.css></head></html>";
 ?>
 
@@ -77,7 +76,6 @@ text-align: left; padding-left: 1%; padding-right: 1%;' action='' method=POST>";
 
 
 		echo "<br><br>Дата окончания  <input type=date name='date_end' id='date_end' autofocus/>  Время окончания <input type=time name='time_end' value='00:00' /><p id='err_release' class='error'></p>";
-		//echo "<p><H3><tr><td><textarea name='warning' cols='90' rows='5'>".$xml->warning->text."</textarea></H3></p>";
 
 
 
@@ -128,8 +126,6 @@ if (!empty($_POST['updatepost'])) {
 	$result = "INSERT INTO  `warning_active` ( datestamp, date_start, date_end, text, area, user, public) VALUES ('$data_stamp', '$date_start',  '$date_end',  '$warning', '$area', '$chk_user', '0')";
 	$res = mysql_query($result);
 
-	//$res_text=$result."_";
-	//$res_text = mysql_real_escape_string($res_text);
 	$ip = $_SERVER['REMOTE_ADDR'];
 	$res_text = "Добавлена новое ОЯ. Дата начала=" . $date_start . "Дата завершения: " . $date_end . " Текст ОЯ: " . $warning . "Зона влияния: " . $area .
 		"<br>Выбран пользовательский раздел: " . $chk_user;
@@ -138,52 +134,6 @@ if (!empty($_POST['updatepost'])) {
 
 	echo "Запись внесена в БД";
 	echo "<meta http-equiv='refresh' content='2;URL=warning.php'>";
-	//-------------------------------------------------------------------
-
-	//$xml = simplexml_load_file('warning.xml');
-
-	/* Обновление xml файла
-$xml = simplexml_load_file('xml/warning.xml');
-
-
-$c=0;
-foreach ($xml->warning as $text) {
-  
-	
-	$text[$c]="";
-	$c=$c+1;
-	}
-	
- 
-
-$q = mysql_query("SELECT * FROM  `warning_active` WHERE `date_start`<='$date_' ORDER BY date_end desc");
-$rows = mysql_num_rows($q);
-echo $rows;
-if ($rows>0) {
-$fields = mysql_num_fields($q);
-for ($c=0; $c<mysql_num_rows($q); $c++)
-{
-$f = mysql_fetch_array($q);
-$xml-> warning->area[$c] = $f[area]."\n\r";
-$xml-> warning->area[$c]->text = $f[text]."\n\r";
-
-
-				  
-}
-	$xml->asXML('xml/warning.xml');
-	$xmldb=$xml->asXML();
-}
-
-
-
-//$xml = new SimpleXMLElement($pass);
-//$xml = new SimpleXMLElement('<xml/>');
-
-
-//$xml->asXML('test2.xml');
-//$xmldb=$xml->asXML();
-
-*/
 }
 ?>
 
@@ -201,8 +151,6 @@ $xml-> warning->area[$c]->text = $f[text]."\n\r";
 			window.scrollTo(0, 0);
 			window.alert("Не указана дата окончания ОЯ");
 			date_end.focus();
-			//	 document.getElementById("input").focus();
-
 			return false;
 		};
 

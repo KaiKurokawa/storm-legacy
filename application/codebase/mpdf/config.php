@@ -279,7 +279,7 @@ $this->watermarkImgAlphaBlend = 'Normal';
 $this->autoPadding = false; // Automatically increases padding in block elements when border-radius set - if required
 
 
-//////////////////////////////////////////////
+//
 
 // Default values if no style sheet offered	(cf. http://www.w3.org/TR/CSS21/sample.html)
 $this->defaultCSS = array(
@@ -487,9 +487,9 @@ $this->defaultCSS = array(
 );
 
 
-//////////////////////////////////////////////////
+//
 // VALUES ONLY LIKELY TO BE CHANGED BY DEVELOPERS
-//////////////////////////////////////////////////
+//
 $this->pdf_version = '1.4';
 
 // Hyphenation

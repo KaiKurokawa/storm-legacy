@@ -61,9 +61,9 @@ class TTFontFile_Analysis extends TTFontFile
 		}
 		print_r($x); exit;
 */
-		///////////////////////////////////
+		//
 		// name - Naming table
-		///////////////////////////////////
+		//
 
 		/* Test purposes - displays table of names 
 			$name_offset = $this->seek_table("name");
@@ -175,9 +175,9 @@ class TTFontFile_Analysis extends TTFontFile
 			$this->styleName = 'Regular';
 		}
 
-		///////////////////////////////////
+		//
 		// head - Font header table
-		///////////////////////////////////
+		//
 		$this->seek_table("head");
 		$ver_maj = $this->read_ushort();
 		$ver_min = $this->read_ushort();
@@ -196,9 +196,9 @@ class TTFontFile_Analysis extends TTFontFile
 		$this->skip(4);
 		$indexLocFormat = $this->read_short();
 
-		///////////////////////////////////
+		//
 		// OS/2 - OS/2 and Windows metrics table
-		///////////////////////////////////
+		//
 		$sFamily = '';
 		$panose = '';
 		$fsSelection = '';
@@ -217,9 +217,9 @@ class TTFontFile_Analysis extends TTFontFile
 			$fsSelection = $this->read_short();
 		}
 
-		///////////////////////////////////
+		//
 		// post - PostScript table
-		///////////////////////////////////
+		//
 		$this->seek_table("post");
 		$this->skip(4);
 		$this->italicAngle = $this->read_short() + $this->read_ushort() / 65536.0;
@@ -228,9 +228,9 @@ class TTFontFile_Analysis extends TTFontFile
 
 
 
-		///////////////////////////////////
+		//
 		// cmap - Character to glyph index mapping table
-		///////////////////////////////////
+		//
 		$cmap_offset = $this->seek_table("cmap");
 		$this->skip(2);
 		$cmapTableCount = $this->read_ushort();

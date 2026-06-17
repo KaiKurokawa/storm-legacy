@@ -183,12 +183,10 @@ header('Content-type: text/html; charset=utf-8');
 
 			$xml_norma_ufo->asXML('xml/norma-ufo.xml');
 			$xmldb2 = $xml_norma_ufo->asXML();
-			//---------------------------------------------------------------------->	
 
 
 
 			$xml = simplexml_load_file('xml/ufotest.xml');
-			/////
 			$str = $_POST['v0'] . "\t" . $_POST['v1'] . "\t" . $_POST['v2'] . "\t" . $_POST['v3'] . "\t" . $_POST['v4'] . "\t" . $_POST['v5'] . "\t\t" . $_POST['v6'] . "\n" .
 				$_POST['r0'] . "\t" . $_POST['r1'] . "\t" . $_POST['r2'] . "\t" . $_POST['r3'] . "\t" . $_POST['r4'] . "\t" . $_POST['r5'] . "\t\t" . $_POST['r6'] . "\n" .
 				$_POST['e0'] . "\t" . $_POST['e1'] . "\t" . $_POST['e2'] . "\t" . $_POST['e3'] . "\t" . $_POST['e4'] . "\t" . $_POST['e5'] . "\t\t" . $_POST['e6'] . "\n" .
@@ -198,7 +196,7 @@ header('Content-type: text/html; charset=utf-8');
 				$_POST['c0'] . "\t" . $_POST['c1'] . "\t" . $_POST['c2'] . "\t" . $_POST['c3'] . "\t" . $_POST['c4'] . "\t" . $_POST['c5'] . "\t\t" . $_POST['c6'] . "\n" .
 				$_POST['n0'] . "\t" . $_POST['n1'] . "\t" . $_POST['n2'] . "\t" . $_POST['n3'] . "\t" . $_POST['n4'] . "\t" . $_POST['n5'] . "\t\t" . $_POST['n6'] . "\n" .
 				$_POST['s0'] . "\t" . $_POST['s1'] . "\t" . $_POST['s2'] . "\t" . $_POST['s3'] . "\t" . $_POST['s4'] . "\t" . $_POST['s5'] . "\t\t" . $_POST['s6'];
-			/////
+
 			$release = $_POST['release'];
 			$date = $_POST['date'];
 			$map = $_POST['map'];
@@ -211,10 +209,6 @@ header('Content-type: text/html; charset=utf-8');
 			$warning_text2 = str_replace("\r\n", "", $warning_text2);
 			$warning_text3 = $_POST['warning_text3'];
 			$warning_text3 = str_replace("\r\n", "", $warning_text3);
-			//	$warning_text =$warning_text.PHP_EOL;
-
-			//$warning_text= nl2br($warning_text);
-			//$warning_text=str_replace("\n","\x0A\x0D",$warning_text); 
 			$fact_pogoda = $_POST['fact_pogoda'];
 			$fact_data = $_POST['fact_data'];
 
@@ -315,9 +309,6 @@ header('Content-type: text/html; charset=utf-8');
 			$str_date = $date_array[2] . " " . $monthes[$m] . " " . $date_array[0] . " г.";
 
 			$date_prognoz = $date_array[2] + 1;
-			//	$warning = htmlspecialchars($warning);
-			//	$warning = strip_tags($warning);
-			//	$warning = stripslashes($warning);
 
 			$xml->number = $release;
 			$xml->date = $date;
@@ -328,7 +319,6 @@ header('Content-type: text/html; charset=utf-8');
 			$xml->warning->text[3] = $warning_text3;
 			$xml->map->title = $map;
 			$xml->real->title = $fact_pogoda;
-			//$xml->real->data=$fact_data;
 			$xml->real->data = $str;
 			$xml->report->title = $obzor_title;
 			$xml->report->text[0] = $obzor_text;
@@ -373,7 +363,6 @@ header('Content-type: text/html; charset=utf-8');
 			$xmldb = $xml->asXML();
 
 			echo "</table>";
-			/////////////////////////
 
 
 			echo "<H1 align='center'>Данные сохранены. Перед публикацией проверьте итоговый отчет:</H1>";
@@ -396,13 +385,11 @@ header('Content-type: text/html; charset=utf-8');
 
 			echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел фактической погоды за период</caption></H3><p>
 <H5><tr><td> {$xml->real->title}  </p></td></tr>";
-			//echo "<p><H5><tr><td><br>{$xml->real->data}</p></td></tr></table>";
 			//--------------чтение xml
 
 			$xml_t_ufo = simplexml_load_file('xml/table-ufo.xml');
 			$date_M = date('F');
 
-			//------------------------------------------
 
 			//--------------формирование таблицы по городам
 			echo "<table align='center' border='0' cellspacing='0' cellpdding='0' width='100%' style='border: 1px solid; border-color: rgb(37,43,78)'>
@@ -514,12 +501,6 @@ header('Content-type: text/html; charset=utf-8');
 <td width='34%' style='border: 1px solid; border-color: rgb(37,43,78)'>{$xml_t_ufo->Сочи->s6}</td></tr></table>";
 
 
-			//--------------
-
-
-
-
-
 
 			if (!empty($_POST['montain_title'])) {
 				echo "<table align='center' bgcolor='ffcc55'><br><H3><tr><td>Высота снежного покрова в горных районах по ЮФО</td></tr></H3><p>
@@ -605,21 +586,16 @@ header('Content-type: text/html; charset=utf-8');
 			$newfile = $dir_public . 'ufo.xml';
 			$release_ex = explode("-", $release);
 
-			//20180616bySE	if(!ctype_digit($release_ex[0]) or $release_ex==0){
-			//	if($release_ex==0){
 			if (!is_numeric($release_ex[0]) or $release_ex == 0) {
 				echo "<script type='text/javascript'> 
 	window.alert('Некорректно заполнено поле: Номер выпуска'); 
 	</script>";
-				//echo "header('Location: ufo.php')";
 				echo "<meta http-equiv='refresh' content='0; url=ufo.php'>";
 				exit;
 			}
-			//
 			if (!copy('xml/ufotest.xml', 'xml/ufo_done.xml')) {
 				echo "не удалось скопировать ufotest";
 			}
-			///
 
 			if (!copy($file, $newfile)) {
 				echo "не удалось скопировать $file...\n";
@@ -632,7 +608,6 @@ header('Content-type: text/html; charset=utf-8');
 			chmod($newfile2, 00666);
 
 			$xmlE = simplexml_load_file('xml/ufotest.xml');
-			//	 $xmlE->asXML('xml/public/ufo.xml');
 
 			$xmldb = $xmlE->asXML();
 
@@ -668,8 +643,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "</tr>";
 			}
 			echo "</table>";
-			//	include 'ufortf.php';
-			//echo $_POST['signature'];
 
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
@@ -699,21 +672,16 @@ header('Content-type: text/html; charset=utf-8');
 			$newfile = $dir_public . 'ufo.xml';
 			$release_ex = explode("-", $release);
 
-			//20180615bySE	if(!ctype_digit($release_ex[0]) or $release_ex==0){
-			//	if($release_ex==0){
 			if (!is_numeric($release_ex[0]) or $release_ex == 0) {
 				echo "<script type='text/javascript'> 
 	window.alert('Некорректно заполнено поле: Номер выпуска'); 
 	</script>";
-				//echo "header('Location: ufo.php')";
 				echo "<meta http-equiv='refresh' content='0; url=ufo.php'>";
 				exit;
 			}
-			//
 			if (!copy('xml/ufotest.xml', 'xml/ufo_done.xml')) {
 				echo "не удалось скопировать ufotest";
 			}
-			///	
 			if (!copy($file, $newfile)) {
 				echo "не удалось скопировать $file...\n";
 			}
@@ -725,7 +693,6 @@ header('Content-type: text/html; charset=utf-8');
 			chmod($newfile2, 00666);
 
 			$xmlE = simplexml_load_file('xml/ufotest.xml');
-			//	 $xmlE->asXML('xml/public/ufo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -767,7 +734,6 @@ header('Content-type: text/html; charset=utf-8');
 			mysql_query($result_log);
 		}
 
-		////////////////////////////////////////////////////////////////////////////////////////////////
 		if (isset($_POST['rtfufo'])) {
 			$file = 'xml/ufotest.xml';
 			$newfile = 'xml/ufo_done.xml';

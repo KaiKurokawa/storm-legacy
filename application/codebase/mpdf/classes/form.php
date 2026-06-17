@@ -1083,7 +1083,7 @@ class form
 			}
 		} else {
 			$title = $this->Win1252ToPDFDocEncoding($title);
-			$value = $this->Win1252ToPDFDocEncoding($value); 				//// ??? not needed
+			$value = $this->Win1252ToPDFDocEncoding($value); 				// ??? not needed
 			$uvalue = mb_convert_encoding($value, 'UTF-8', 'Windows-1252');
 			$uvalue = $this->mpdf->UTF8ToUTF16BE($uvalue, true);
 		}

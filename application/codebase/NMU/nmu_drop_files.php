@@ -7,12 +7,9 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
-//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-
 
 if (isset($_POST['filename'])) {
 	$file_name = $_POST['filename'];
-	//$file_name=$myrow['file'];
 	header("Content-Length: " . filesize($file_name));
 	header("Content-Disposition: attachment; filename=" . $file_name);
 	header("Content-Type: application/x-force-download; name=\"" . $file_name . "\"");
@@ -20,7 +17,6 @@ if (isset($_POST['filename'])) {
 }
 if (isset($_POST['filenameMos'])) {
 	$file_nameMos = $_POST['filenameMos'];
-	//$file_name=$myrow['file'];
 	header("Content-Length: " . filesize($file_nameMos));
 	header("Content-Disposition: attachment; filename=" . $file_nameMos);
 	header("Content-Type: application/x-force-download; name=\"" . $file_nameMos . "\"");
@@ -83,7 +79,6 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='' method=POST>
 <input align=center type='Submit' class='btn-style2' name='delite_files' value='Удалить папку'>
 <input type='hidden' name='areazone' value='$fl' /></form>";
 			}
-			////////////////////////////////////////////////////////////////////////////////////////////////
 			if (!is_dir($fl)) {
 				$grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'><b>" . $file . "</b></td>
 						<td style= 'background: #5D6D7E; height: 10px;'>" . $name_reciver . "</td>
@@ -107,10 +102,6 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='../savefile_fu
 
 if (isset($_POST['delite_files'])) {
 	$areazone = $_POST['areazone'];
-	//$files="";
-
-	//$file_ls="";
-
 	function delDir($dirRM)
 	{
 		$files = array_diff(scandir($dirRM), ['.', '..']);

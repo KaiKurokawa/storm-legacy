@@ -20,7 +20,6 @@ if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edi
 	echo "<p><H3><td><textarea name='email' cols='20' rows='8'></textarea></td></H3></p>";
 	echo "<p><H3><td><textarea name='phone' cols='14' rows='8'></textarea></td></H3></p>
 <p><H3><td><textarea name='comment' cols='20' rows='8'></textarea></td></H3></p></tr>";
-	///////////////////////////////////////////////////////////////////////////////////
 
 
 	echo "</tr></table>";
@@ -43,8 +42,6 @@ if (empty($_POST['add_contact']) and !empty($_POST['edit'])) {
 	echo "<p><H3><td><textarea name='phone' cols='15' rows='8'>" . $f[phone] . "</textarea></td></H3></p>";
 	echo "<p><H3><td><textarea name='comment' cols='30' rows='8'>" . $f[comment] . "</textarea></td></H3></p>";
 
-
-	////////////////////////////////////////////////////////
 	echo "</tr></table>";
 	echo "<br><p align='left'><input type='submit' class='btn-style2' name='edit_contact' value='Сохранить'></p></form>";
 }

@@ -9,43 +9,44 @@ header('Content-type: text/html; charset=utf-8');
 <html>
 
 <head>
-	<title>СКФО заполнение данных</title>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta charset="utf-8">
-	<link rel="stylesheet" href="style.css" type="text/css">
+    <title>СКФО заполнение данных</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css" type="text/css">
 </head>
 
 <body style="font-family:Tahoma;">
 
-	<div id="navigation" align="center" style=" background-color:#206080;">
+    <div id="navigation" align="center" style=" background-color:#206080;">
 
-		<img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0" align="center">
-		<br>
-		<H3>
-			<p align="center" style="color:#FFF" ;>Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>
-		</H3>
-		<br>
-		<H4>
-			<a href="/ufo.php">Новый выпуск по ЮФО</a>
-			<a href="/skfo.php">Новый выпуск по СКФО</a>
-			<a href="/warning.php">Опасные явления</a>
-			<a href='/informations.php'>Донесения</a>
-			<a href="/logout.php">Выход</a>
+        <img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0" align="center">
+        <br>
+        <H3>
+            <p align="center" style="color:#FFF" ;>Федеральное государственное бюджетное учреждение
+                <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>
+        </H3>
+        <br>
+        <H4>
+            <a href="/ufo.php">Новый выпуск по ЮФО</a>
+            <a href="/skfo.php">Новый выпуск по СКФО</a>
+            <a href="/warning.php">Опасные явления</a>
+            <a href='/informations.php'>Донесения</a>
+            <a href="/logout.php">Выход</a>
 
-		</H4>
+        </H4>
 
 
-	</div>
-	<?php
+    </div>
+    <?php
 	echo "<H5>  <p align=right text-color:#ffffff> Выполнен вход под уч.записью: " . $_SESSION['login'] . "</p</H5>";
 	?>
 
 
 
-	<div id='content'>
+    <div id='content'>
 
 
-		<?php
+        <?php
 
 		include 'dbconn.php';
 		include 'route.php';
@@ -166,13 +167,10 @@ header('Content-type: text/html; charset=utf-8');
 			$xml_table_skfo->asXML('xml/table-skfo.xml');
 			$xmldb2 = $xml_table_skfo->asXML();
 
-			//---------------------------------------------------------------------->	
-
 
 
 			$xml = simplexml_load_file('xml/skfotest.xml');
 
-			/////
 			$str = $_POST['s0'] . "\t" . $_POST['s1'] . "\t" . $_POST['s2'] . "\t" . $_POST['s3'] . "\t" . $_POST['s4'] . "\t" . $_POST['s5'] . "\t\t" . $_POST['s6'] . "\n" .
 				$_POST['ch0'] . "\t" . $_POST['ch1'] . "\t" . $_POST['ch2'] . "\t" . $_POST['ch3'] . "\t" . $_POST['ch4'] . "\t" . $_POST['ch5'] . "\t\t" . $_POST['ch6'] . "\n" .
 				$_POST['nl0'] . "\t" . $_POST['nl1'] . "\t" . $_POST['nl2'] . "\t" . $_POST['nl3'] . "\t" . $_POST['nl4'] . "\t" . $_POST['nl5'] . "\t\t" . $_POST['nl6'] . "\n" .
@@ -180,7 +178,7 @@ header('Content-type: text/html; charset=utf-8');
 				$_POST['nz0'] . "\t" . $_POST['nz1'] . "\t" . $_POST['nz2'] . "\t" . $_POST['nz3'] . "\t" . $_POST['nz4'] . "\t" . $_POST['nz5'] . "\t\t" . $_POST['nz6'] . "\n" .
 				$_POST['g0'] . "\t" . $_POST['g1'] . "\t" . $_POST['g2'] . "\t" . $_POST['g3'] . "\t" . $_POST['g4'] . "\t" . $_POST['g5'] . "\t\t" . $_POST['g6'] . "\n" .
 				$_POST['m0'] . "\t" . $_POST['m1'] . "\t" . $_POST['m2'] . "\t" . $_POST['m3'] . "\t" . $_POST['m4'] . "\t" . $_POST['m5'] . "\t\t" . $_POST['m6'];
-			/////
+
 			$map = $_POST['map'];
 			$release = $_POST['release'];
 			$date = $_POST['date'];
@@ -193,7 +191,6 @@ header('Content-type: text/html; charset=utf-8');
 			$warning_text2 = str_replace("\r\n", "", $warning_text2);
 			$warning_text3 = $_POST['warning_text3'];
 			$warning_text3 = str_replace("\r\n", "", $warning_text3);
-			//	$warning_text =$warning_text.PHP_EOL;
 
 			$fact_pogoda = $_POST['fact_pogoda'];
 			$fact_data = $_POST['fact_data'];
@@ -276,9 +273,6 @@ header('Content-type: text/html; charset=utf-8');
 			$str_date = $date_array[2] . " " . $monthes[$m] . " " . $date_array[0] . "";
 
 			$date_prognoz = $date_array[2] + 1;
-			//	$warning = htmlspecialchars($warning);
-			//	$warning = strip_tags($warning);
-			//	$warning = stripslashes($warning);
 
 			$xml->number = $release;
 			$xml->date = $str_date;
@@ -288,9 +282,7 @@ header('Content-type: text/html; charset=utf-8');
 			$xml->warning->text[2] = $warning_text2;
 			$xml->warning->text[3] = $warning_text3;
 			$xml->map->title = $map;
-			//$xml-> map->title = "Карта прогноза погоды на ". $date_prognoz ." ". $monthes[$m] ." ". $date_array[0]. " г.";
 			$xml->real->title = $fact_pogoda;
-			//	$xml->real->data=$fact_data;
 			$xml->real->data = $str;
 			$xml->report->title = $obzor_title;
 			$xml->report->text[0] = $obzor_text;
@@ -326,24 +318,16 @@ header('Content-type: text/html; charset=utf-8');
 				$xml->montain = "";
 			}
 
-			//
 			$xml->signature->sub = $_POST['signature'];
-			//
 			$xml->asXML('xml/skfotest.xml');
 			$xmldb = $xml->asXML();
 
 			echo "</table>";
-			/////////////////////////
 
 
 			echo "<H2 align='center'>Данные сохранены. Перед публикацией проверьте итоговый отчет:</H2>";
 
 
-			//$xml = new SimpleXMLElement($pass);
-			//$xml = new SimpleXMLElement('<xml/>');
-
-
-			//$xml->asXML('test2.xml');
 
 
 			$xml = simplexml_load_file('xml/skfotest.xml');
@@ -364,7 +348,6 @@ header('Content-type: text/html; charset=utf-8');
 
 			echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел фактической погоды за период</caption></H3><p>
 <H5><tr><td> {$xml->real->title}  </p></td></tr>";
-			//echo "<p><H5><tr><td>Значения фактической погоды <br>{$xml->real->data}</p></td></tr></table>";
 
 
 
@@ -373,7 +356,6 @@ header('Content-type: text/html; charset=utf-8');
 			$xml_t_skfo = simplexml_load_file('xml/table-skfo.xml');
 			$date_M = date('F');
 
-			//------------------------------------------
 
 			//--------------формирование таблицы по городам
 			echo "<table align='center' border='0' cellspacing='0' cellpdding='0' width='100%' style='border: 1px solid; border-color: rgb(37,43,78)'>
@@ -468,9 +450,6 @@ header('Content-type: text/html; charset=utf-8');
 </table>";
 
 
-			//--------------
-
-
 			if (!empty($_POST['montain_title'])) {
 				echo "<table align='center' bgcolor='ffcc55'><br><H3><tr><td>Высота снежного покрова в горных районах по СКФО</td></tr></H3><p>
 <H5><tr><td> {$xml->montain->title}  </p></td></tr>";
@@ -544,9 +523,6 @@ header('Content-type: text/html; charset=utf-8');
 		if (isset($_POST['public'])) {
 			$signature = $_POST['signature'];
 			$release = $_POST['release'];
-			// $xml = simplexml_load_file('xml/skfotest.xml');
-			//	 $xml->asXML('xml/public/skfo.xml');
-			//	$xmldb=$xml->asXML();
 			echo "<H1 align='center'>Данные отправлены на публикацию </H1>";
 
 			echo "<br><br><form action='addskfo.php' method=POST>
@@ -559,8 +535,6 @@ header('Content-type: text/html; charset=utf-8');
 			$release = $_POST['release'];
 			$release_ex = explode("-", $release);
 
-			//	if(!ctype_digit($release_ex[0]) or $release_ex==0){
-			//	if($release_ex==0){
 			if (!is_numeric($release_ex[0]) or $release_ex == 0) {
 				echo "<script type='text/javascript'> 
 		window.alert('Некорректно заполнено поле: Номер выпуска'); 
@@ -582,15 +556,12 @@ header('Content-type: text/html; charset=utf-8');
 
 			chmod($newfile, 00666);
 			chmod($newfile2, 00666);
-			//
 			if (!copy('xml/skfotest.xml', 'xml/skfo_done.xml')) {
 				echo "не удалось скопировать ufotest";
 			}
-			///
 			unlink('xml/skfo_done.xml');
 
 			$xmlE = simplexml_load_file($dir_public . 'skfo.xml');
-			//	 $xmlE->asXML('xml/public/skfo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -612,7 +583,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<td>$f[number]</td> <td>$f[text]</td> <td>$f[data]</td> <td>$f[user]</td>";
 				echo "\n";
 				echo "</tr>";
-				//include 'skfortf.php';
 			}
 			echo "</table>";
 
@@ -640,9 +610,6 @@ header('Content-type: text/html; charset=utf-8');
 
 		if (isset($_POST['publicrtf'])) {
 
-			// $xml = simplexml_load_file('xml/skfotest.xml');
-			//	 $xml->asXML('xml/public/skfo.xml');
-			//	$xmldb=$xml->asXML();
 			echo "<H1 align='center'>Данные отправлены на публикацию </H1>";
 
 
@@ -651,8 +618,6 @@ header('Content-type: text/html; charset=utf-8');
 			$release = $_POST['release'];
 			$release_ex = explode("-", $release);
 
-			//	if(!ctype_digit($release_ex[0]) or $release_ex==0){
-			//	if($release_ex==0){
 			if (!is_numeric($release_ex[0]) or $release_ex == 0) {
 				echo "<script type='text/javascript'> 
 		window.alert('Некорректно заполнено поле: Номер выпуска'); 
@@ -664,11 +629,9 @@ header('Content-type: text/html; charset=utf-8');
 			$date = date('Y-m-d');
 			$file = 'xml/skfotest.xml';
 			$newfile = $dir_public . 'skfo.xml';
-			//
 			if (!copy('xml/skfotest.xml', 'xml/skfo_done.xml')) {
 				echo "не удалось скопировать ufotest";
 			}
-			///
 
 			if (!copy($file, $newfile)) {
 				echo "не удалось скопировать $file...\n";
@@ -684,7 +647,6 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			$xmlE = simplexml_load_file($dir_public . 'skfo.xml');
-			//	 $xmlE->asXML('xml/public/skfo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -744,4 +706,4 @@ header('Content-type: text/html; charset=utf-8');
 
 		?>
 
-	</div>
+    </div>

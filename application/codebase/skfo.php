@@ -63,7 +63,7 @@ header('Content-type: text/html; charset=utf-8');
 		include 'parts.php';
 		echo "<form onsubmit='return checkForm(this)' action='skfo.php' method='POST'>
 	<tr><td colspan='2'><input  type='submit' class='btn-style2' name='loadfiles'  value='Загрузить данные из файлов'></td></tr></form></table>";
-		// end table files
+
 
 
 		if (file_exists('xml/skfotest.xml')) {
@@ -73,9 +73,6 @@ header('Content-type: text/html; charset=utf-8');
 			$xml_envwaste = simplexml_load_file('xml/skfotest.xml');
 			$xml_rivers = simplexml_load_file('xml/skfotest.xml');
 			$xml_sea = simplexml_load_file('xml/skfotest.xml');
-			//SE20180707	$xml_synop = simplexml_load_file('xml/skfotest.xml');
-
-			////////////////////////////////////////
 			$xml_mapLegend = simplexml_load_file('xml/MapLegend.xml');
 			$mapLegend = $xml_mapLegend->legend;
 			if ($mapLegend == "summer") {
@@ -89,8 +86,6 @@ header('Content-type: text/html; charset=utf-8');
 				$mapLegend_winter = "";
 			}
 
-			//echo $mapLegend;
-			/////////////////////////////////////////////
 
 
 			$d = (string) $xml;
@@ -98,11 +93,7 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			if (!empty($_POST['loadfiles'])) {
-				/*SE20180707	if (date('Y-m-d')==date('Y-m-d', filemtime('xml/xml_parts/skfo_regions.xml'))){
-	$xml_regions =simplexml_load_file('xml/xml_parts/skfo_regions.xml');
-	echo "<H1 align=center>Загружена информация из файла skfo_regions</H1>";
-	}
-*/
+
 				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_agro.xml'))) {
 					$xml_agro = simplexml_load_file('xml/xml_parts/skfo_agro.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_agro</H1>";
@@ -125,7 +116,6 @@ header('Content-type: text/html; charset=utf-8');
 				}
 
 				if (date('Y-m-d') == date('Y-m-d', filemtime('xml/xml_parts/skfo_synoptic.xml'))) {
-					//SE20180707	$xml_synop =simplexml_load_file('xml/xml_parts/skfo_synoptic.xml');
 					$xml_regions = simplexml_load_file('xml/xml_parts/skfo_synoptic.xml');
 					echo "<H1 align=center>Загружена информация из файла skfo_synoptic</H1>";
 					$files = $files . " skfo_synoptic.xml ";
@@ -168,7 +158,6 @@ header('Content-type: text/html; charset=utf-8');
 			$date1 = date("Y-m-d", $time1);
 			$date3 = date("Y-m-d", $time3);
 
-			//echo "<br>".$date_1;
 
 			$date_array_now = explode("-", $date_now);
 			$time_array_1 = explode("-", $date_1);
@@ -223,19 +212,16 @@ header('Content-type: text/html; charset=utf-8');
  </tr>
   </form>
 </table>";
-			///
 			echo "<form onsubmit='return checkForm(this)' action='addskfo.php' method=POST>";
 			echo "<table align='center' text-align=center bgcolor='afffaa'><br><H2><caption >Погода по СКФО</caption></H2><p align=center >
 <H3><tr align=center ><td>Номер выпуска <input type=text name='release' value='{$xml->number}' id='release' autofocus /></H3> </p><p id='err_release' class='error'></p>
 </td></tr>";
 			echo "<p><H3><tr><td>Дата составления выпуска  <input type=text name='date' value='$segodnya'/> </H3></caption></p></td></tr>";
 			echo "<p><H3><tr><td>Заголовок карты <input type=text name='map'  size='40' value='Карта погоды за прошедшие сутки с 06 ч " . $date_v4era . " " . $monthes[$m_1] . " до 06 ч " . $date_array_now[0] . " " . $monthes[$m_now] . "'/> </H3></caption></p></td></tr></table>";
-			//echo "<p><H3><tr><td>Заголовок карты <input type=text name='map'  size='40' value='Карта прогноза погоды на ".$zavtra."'/> </H3></caption></p></td></tr></table>";
 
 			echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел предупреждения об опасных явлениях и неблагоприятных условиях </caption></H3><p>
 <H5><tr><td>Заголовок раздела<input type=text name='warning_title' size='80'
 		value='{$xml->warning->title}' /></p></td></tr>";
-			//SE20180707 echo "<p><H5><tr><td>Раздел синоптика<textarea name='warning_text0' cols='110' rows='5'>".$xml_synop->warning->text[0]."</textarea></p></p></td></tr>";
 			echo "<p><H5><tr><td>Раздел синоптика<textarea name='warning_text0' cols='110' rows='5'>" . $xml_regions->warning->text[0] . "</textarea></p></p></td></tr>";
 			echo "<p><H5><tr><td>Раздел агрометеоролога<textarea name='warning_text1' cols='110' rows='5'>" . $xml_agro->warning->text[1] . "</textarea></p></p></td></tr>";
 			echo "<p><H5><tr><td>Раздел гидролога<textarea name='warning_text2' cols='110' rows='5'>" . $xml_rivers->warning->text[2] . "</textarea></p></p></td></tr>
@@ -263,7 +249,6 @@ function hideFields(hide){
 			echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел фактической погоды за период</caption></H3><p>
 <H5><tr><td>Заголовок раздела <input type=text name='fact_pogoda' size='80'
 		value='Фактическая  погода  прошедших суток с 06 ч  " . $date_v4era . " " . $monthes[$m_1] . " до 06 ч " . $date_array_now[0] . " " . $monthes[$m_now] . "' /></p></td></tr>";
-			//echo "<p><H5><tr><td>Значения фактической погоды <br><textarea name='fact_data' cols='90' rows='20'>".$xml->real->data."</textarea></p></td></tr></table>";
 
 
 			//--------------чтение xml для нормы осадков
@@ -271,8 +256,6 @@ function hideFields(hide){
 			$xml_n_skfo = simplexml_load_file('xml/norma-skfo.xml');
 			$xml_t_skfo = simplexml_load_file('xml/table-skfo.xml');
 			$date_M = date('F');
-
-			//------------------------------------------
 
 			//--------------формирование таблицы по городам
 			echo "<table align='center' border='0' cellspacing='0' cellpdding='0' width='100%' style='border: 1px solid; border-color: rgb(37,43,78)'>
@@ -421,10 +404,6 @@ function hideFields(hide){
 </table>";
 
 
-			//--------------
-
-
-
 			echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел обзора погоды</caption></H3><p>
 <H5><tr><td>Заголовок раздела <input type=text name='obzor_title' size='80'
 		value='ОБЗОР НЕБЛАГОПРИЯТНЫХ И ОПАСНЫХ МЕТЕОРОЛОГИЧЕСКИХ ЯВЛЕНИЙ ПРОШЕДШИХ СУТОК С 06 ч  " . $date_v4era . " " . $monthes[$m_1] . "  до  06 ч " . $date_array_now[0] . " " . $monthes[$m_now] . "' /></p></td></tr>";
@@ -511,7 +490,6 @@ value='ПРОГНОЗ ПОГОДЫ И СОСТОЯНИЯ КАСПИЙСКОГО 
 				window.scrollTo(0, 0);
 				window.alert("Некорректно заполнено поле: Номер выпуска");
 				release.focus();
-				//	 document.getElementById("input").focus();
 
 				return false;
 			};

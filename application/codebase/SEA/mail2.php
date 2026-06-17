@@ -1,20 +1,5 @@
 <?php
-/*
-require_once "SendMailSmtpClass.php"; // подключаем класс ('kostyan_76@rambler.ru', 'KosTyan_76', 'ssl://smtp.yandex.ru', 'k.tolstor', 465);
-$mailSMTP = new SendMailSmtpClass('kostyan_76@rambler.ru', 'KosTyan_76', 'smtp.rambler.ru', 'k.tolstor', 465); // создаем экземпляр класса
-// $mailSMTP = new SendMailSmtpClass('логин', 'пароль', 'хост', 'имя отправителя');
-// заголовок письма
-$headers= "MIME-Version: 1.0\r\n";
-$headers .= "Content-type: text/html; charset=utf-8\r\n"; // кодировка письма
-$headers .= "From: Evgeniy <kostyan_76@rambler.ru>\r\n"; // от кого письмо
-$result = $mailSMTP->send('k.tolstor@yandex.ru', 'Тема письма', 'Текст письма', $headers); // отправляем письмо
-// $result = $mailSMTP->send('Кому письмо', 'Тема письма', 'Текст письма', 'Заголовки письма');
-if($result === true){
-echo "Письмо успешно отправлено";
-}else{
-echo "Письмо не отправлено. Ошибка: " . $result;
-}
-*/
+
 ?>
 <?php
 

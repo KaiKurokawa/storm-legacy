@@ -42,9 +42,6 @@ header('Content-type: text/html; charset=utf-8');
 
 	$simbol = array('\r\n', '\r', '\n', '<br>', '<br />', '<BR />');
 
-
-	/////////////////////////////////////////////////////////////////////
-
 	$search_report = mysql_query("SELECT * FROM report_mos_log WHERE id_report='$id_report' AND `table`='warning_active'");
 	$myrow = mysql_fetch_array($search_report);
 	if (!empty($myrow['id']) and empty($_POST['run'])) {
@@ -63,11 +60,6 @@ text-align: left; padding-left: 5%; padding-right: 5%;' action='' method=POST>";
 <br><br>
 </form>";
 	}
-	/////////////////////////////////////////////////////////////////////
-
-
-
-
 
 
 	if (empty($_POST['run'])) {
@@ -98,13 +90,9 @@ text-align: center;'>";
 
 			$grupa[$i] .= "<tr><td><label><input type='checkbox' name=" . $js_cont . " value=" . $result0['id'] . ">" . str_replace($simbol, '', substr_replace($result0['name'], '', 200)) . " </td><td width='30%'><i> " . $result0['comment'] . "</i></label>";
 		} while ($result0 = mysql_fetch_array($query0));
-		//$grupa[$i] .= "</td></tr></select>";
 		echo $grupa[$i];
 		echo "</table>";
-		//////// <-- M O S
-
-		//////////////////////////////////////////////////////////////////////////////////////
-		//////////////////////////////////////////////////////////////////////////////////////
+		// <-- M O S
 		if (empty($_POST['load_report_log'])) {
 
 
@@ -131,7 +119,6 @@ text-align: center;'>";
 			$title = $f_log['title'];
 			$signature_post_mos = $f_log['signature_post_mos'];
 
-			/////////////////////////////////////////////////////////////////////////////////////////////
 			$selected_editor_post1 = "";
 			$selected_editor_post2 = "";
 			$selected_editor_post3 = "";
@@ -154,14 +141,12 @@ text-align: center;'>";
 			if ($f_log['editor_post'] == " ") {
 				$selected_editor_post5 = "selected='selected'";
 			}
-			/////////////////////////////////////////////////////////////////////////////////////////////////
 			if ($f_log['type_contacts'] == "ШТОРМ") {
 				$selected_type_contacts1 = "selected='selected'";
 			}
 			if ($f_log['type_contacts'] == "АВИА") {
 				$selected_type_contacts2 = "selected='selected'";
 			}
-			//////////////////////////////////////////////////////////////////////////////////////////////////
 			if ($f_log['type'] == "WWRS40 RURD") {
 				$selected_type1 = "selected='selected'";
 			}
@@ -171,8 +156,6 @@ text-align: center;'>";
 			if ($f_log['type'] == "NWRS44 RURD") {
 				$selected_type3 = "selected='selected'";
 			}
-
-			//////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 
@@ -184,9 +167,6 @@ text-align: center;'>";
 			$text_end = $f_log['text_end'];
 			$telephone = $f_log['telephone'];
 		}
-		/////////////////////////////////////////////////////////////////////////////////////////
-		///////////////////////////////////////////////////////////////////////////////////////////
-		//echo $signature_name;
 
 		echo "<br><br><br><br> <div style='clear: left'></div>";
 
@@ -256,7 +236,6 @@ text-align: center;'>";
 
 
 
-		////////////////////////////
 		echo "<H3>Контактный телефон:";
 		$select = mysql_query("SELECT * FROM `phoneNumber`");
 		echo "<br><select name='telephone'>";
@@ -279,8 +258,6 @@ text-align: center;'>";
 		<input type="button" class="btn-style4" value="Редактировать список номеров"
 			onclick="window.open('edit_phone_number.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
 		<?php
-		////////////////////////////
-		////////////////////////////
 		echo "<br><br><br><label><input type='radio' name='radio' value='gidro_off' onclick='hideFields(true)' checked> Не заполнять раздел гидролога</p></label>
 <label><input type='radio' name='radio' value='gidro_on' onclick='hideFields(false)'> Заполнить раздел гидролога</p></label>";
 		echo "<div id='hidden_fields'>
@@ -288,7 +265,6 @@ text-align: center;'>";
         <p>ФИО: <input type=text name='editor_name_gidro' size='30' value='Волкова Людмила Константиновна'></p> ";
 
 
-		////////////
 		echo "<H3>Контактный телефон:";
 		$select = mysql_query("SELECT * FROM `phoneNumber`");
 		echo "<br><select name='telephone_gidro'>";
@@ -304,7 +280,6 @@ text-align: center;'>";
 			}
 			echo $f['number'];
 			echo "<option $selected_telephone>" . $f['number'] . "</option>";
-			//echo $f['number'];
 
 		}
 		echo "</select> ";
@@ -312,7 +287,6 @@ text-align: center;'>";
 		<input type="button" class="btn-style4" value="Редактировать список номеров"
 			onclick="window.open('edit_phone_number.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
 	<?php
-		///////////
 		echo "
 </div>
 <script type='text/javascript'>
@@ -324,7 +298,6 @@ function hideFields(hide){
 
 
 
-		////////////////////////////
 
 
 		echo "<input type='hidden' name='area' value=$area />";
@@ -391,7 +364,6 @@ function hideFields(hide){
 			$date = mb_convert_encoding($date_now . "г.", 'CP1251');
 
 
-			////////////////////////////
 			setlocale(LC_ALL, 'ru_RU.cp1251');
 			$rtf_mos = new RTF_Template('RTF_Template/Doc1.rtf');
 
@@ -459,7 +431,7 @@ function hideFields(hide){
 			mysql_query($result_log);
 
 
-			////////////// Запись в report_log
+			// Запись в report_log
 			$search_report = mysql_query("SELECT * FROM report_mos_log WHERE id_report='$id_report' AND `table`='warning_active'");
 			$myrow = mysql_fetch_array($search_report);
 			if (empty($myrow['id'])) {
@@ -471,7 +443,6 @@ function hideFields(hide){
 				$result = ("UPDATE `report_mos_log` SET `date`='$data_log', `table`='warning_active', `id_report`='$id_report', `type_contacts`='$type_contacts', `type`='$type', `number`='$number', `title`='$title', `text`='$text', `text_end`='$text_end', `signature_post_mos`='$signature_post_mos', `signature_name`='$signature_name', `editor_post`='$editor_post', `editor_name`='$editor_name', `user`='$login_user' WHERE id_report='$id_report' AND `table`='warning_active'");
 				mysql_query($result);
 			}
-			//////////////
 
 
 

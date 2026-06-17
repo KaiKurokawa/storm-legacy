@@ -46,8 +46,6 @@ $data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-
 include 'dbconn.php';
 $date_now = date('Y-m-d');
 if (!empty($_POST['edit']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
-	//$xml = simplexml_load_file('xml/warning.xml');
 	$id = $_POST['id_edit'];
 	$q = mysql_query("SELECT * FROM  `warning_active` WHERE `id`= '$id' ORDER BY date_end desc");
 	if (mysql_num_rows($q) > 0) {
@@ -169,8 +167,6 @@ if (!empty($_POST['updatepost'])) {
 	$result = ("UPDATE `warning_active` SET `date_start`='$date_start', `date_end`='$date_end', `text`='$warning', `area`='$area', `public`='0' WHERE `id` ='$id'");
 	mysql_query($result);
 
-	//$res_text=$result."_";
-	//$res_text = mysql_real_escape_string($res_text);
 	$ip = $_SERVER['REMOTE_ADDR'];
 	$login_user = $_SESSION['login'];
 	$res_text = "Под учетной записью " . $login_user . " <br> Изменена запись и снята с публикации запись ID= " . $id . " <br> Новый текст ОЯ: " . $warning . "
@@ -183,7 +179,6 @@ if (!empty($_POST['updatepost'])) {
 }
 
 if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 
 	$id = $_POST['id_edit'];
 
@@ -214,7 +209,6 @@ if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 }
 
 if (!empty($_POST['drop']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 
 	$id = $_POST['id_edit'];
 	$q = mysql_query("SELECT * FROM  `warning_active` WHERE `id`= '$id'");

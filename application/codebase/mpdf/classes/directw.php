@@ -118,7 +118,7 @@ class directw
 						$this->mpdf->magic_reverse_dir($tmp, true, $directionality);	// *RTL*
 
 						if ($align == 'J') {
-							//////////////////////////////////////////
+							//
 							// JUSTIFY J using Unicode fonts (Word spacing doesn't work)
 							// WORD SPACING
 							// Change NON_BREAKING SPACE to spaces so they are 'spaced' properly
@@ -137,7 +137,7 @@ class directw
 							}
 							list($charspacing, $ws) = $this->mpdf->GetJspacing($nb_carac, $nb_spaces, ((($w - 2) - $len_ligne) * _MPDFK), $inclCursive);
 							$this->mpdf->SetSpacing($charspacing, $ws);
-							//////////////////////////////////////////
+							//
 						}
 						$this->mpdf->Cell($w, $h, $tmp, 0, 2, $align, $fill, $link);
 						$i = $sep + 1;
@@ -208,7 +208,7 @@ class directw
 					} else {
 						$tmp = substr($s, $j, $sep - $j);
 						if ($align == 'J') {
-							//////////////////////////////////////////
+							//
 							// JUSTIFY J using Unicode fonts (Word spacing doesn't work)
 							// WORD SPACING
 							// Change NON_BREAKING SPACE to spaces so they are 'spaced' properly
@@ -218,7 +218,7 @@ class directw
 							$nb_spaces = substr_count($tmp, ' ');
 							list($charspacing, $ws) = $this->mpdf->GetJspacing($nb_carac, $nb_spaces, ((($w - 2) - $len_ligne) * _MPDFK), $false);
 							$this->mpdf->SetSpacing($charspacing, $ws);
-							//////////////////////////////////////////
+							//
 						}
 						$this->mpdf->Cell($w, $h, $tmp, 0, 2, $align, $fill, $link);
 						$i = $sep + 1;

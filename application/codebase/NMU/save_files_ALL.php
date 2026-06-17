@@ -5,12 +5,10 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
-//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
 
 
 if (isset($_POST['filename'])) {
 	$file_name = $_POST['filename'];
-	//$file_name=$myrow['file'];
 	header("Content-Length: " . filesize($file_name));
 	header("Content-Disposition: attachment; filename=" . $file_name);
 	header("Content-Type: application/x-force-download; name=\"" . $file_name . "\"");
@@ -18,7 +16,6 @@ if (isset($_POST['filename'])) {
 }
 if (isset($_POST['filenameMos'])) {
 	$file_nameMos = $_POST['filenameMos'];
-	//$file_name=$myrow['file'];
 	header("Content-Length: " . filesize($file_nameMos));
 	header("Content-Disposition: attachment; filename=" . $file_nameMos);
 	header("Content-Type: application/x-force-download; name=\"" . $file_nameMos . "\"");
@@ -86,8 +83,6 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='savefile_funct
 	echo $grupa;
 	echo "</table>";
 
-
-	///////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	if (!isset($_POST['info'])) {
 		echo "<br><br><br><br><H2 align=center>Раздел MOS содержит $count_filesMOS файла(ов)</H2>";
 
@@ -135,17 +130,9 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='savefile_funct
 		echo $grupaMos;
 		echo "</table>";
 	}
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-
-
-
 
 	echo "<br><br><a align=center class='btn-style4' href='/warning.php'>Опасные явления</a> &#8195;&#8195;&#8195;&#8195;&#8195;&#8195; <a align=center class='btn-style4' href='/informations.php'>Донесения</a>";
 }
-
-
 
 ?>
 

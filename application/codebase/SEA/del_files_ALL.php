@@ -69,5 +69,3 @@ if (isset($_POST['delite_files'])) {
 }
 
 ?>
-
-

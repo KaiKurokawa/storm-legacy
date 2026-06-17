@@ -1,7 +1,6 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-	//if(!isset($_SESSION['login']) or ($_SESSION['access']=="regions") or ($_SESSION['access']=="sea") or ($_SESSION['access']=="envwaste")){
 	header("Location: index.php");
 }
 header('Content-type: text/html; charset=utf-8');
@@ -34,7 +33,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<a href='/ufo_parts.php'>Раздел ЮФО</a>";
 				if (($_SESSION['access'] !== "regions")) {
 					echo "<a href='/skfo_parts.php'>Раздел СКФО</a>";
-					//    echo "<a href='/NMU/nmu2.php'>НМУ Новый</a>";
 				}
 				echo "<a href='/warning.php'>Опасные явления</a>";
 				echo "<a href='/informations.php'>Донесения</a>";
@@ -77,19 +75,12 @@ header('Content-type: text/html; charset=utf-8');
 		include '../dbconn.php';
 		include '../route.php';
 
-		//$count_files=count(glob($dir."MOS/*.rtf"))+count(glob($dir."MOS/*.pdf"));
-		//echo "<br><br><form align=right margin-right=50px action='del_files_MOS.php' method='POST'>
-		//<input margin-right=50px type='submit' class='btn-style2' name='del_files' value='Удалить файлы в каталоге /MOS - $count_files' 
-		//				  onclick=window.open('del_files.php','Создать оповещение','width=900,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')/>
-		//				  <input type='hidden' name='area' value=".$f[area]." /></form><br><br>";
-
-		///////////////////////// Просмотр истории подтвержденных НМУ
+		// Просмотр истории подтвержденных НМУ
 
 		echo "<table align=right style= '		
 width: 500px;
 font-size: 10px;'>";
 		echo "<form action='' method=POST>";
-		//echo "<caption><H3>Поиск: </H3></caption>";
 
 		echo "<tr><td>
  <input type='date' class='btn-style4' name='date_start' value=" . date('d.F.Y H:i:s') . ">
@@ -104,21 +95,16 @@ font-size: 10px;'>";
 		if (isset($_POST['nmu_yes'])) {
 			$date_start = $_POST['date_start'];
 			$date_end = $_POST['date_end'];
-			//	setcookie("area_search",$area_search);
-			//$area_search=$_COOKIE["area_search"];
 
 			$q = mysql_query("SELECT * FROM  `nmu` WHERE `confirm` like 'nmu_yes' and `date` between '$date_start' and '$date_end'");
 		}
 		if (isset($_POST['nmu_yes']) & empty($_POST['date_start']) & empty($_POST['date_end'])) {
-			//	$q = mysql_query("SELECT * FROM  `nmu` WHERE `confirm` like 'nmu_yes' and `date` between '$date_start' and '$date_end'");
 			$q = mysql_query("SELECT * FROM  `nmu` WHERE `status`='active' ORDER BY id desc");
 		}
 		if (!isset($_POST['nmu_yes'])) {
 
 			$q = mysql_query("SELECT * FROM  `nmu` WHERE `status`='active' ORDER BY id desc");
 		}
-		/////////////////////////
-
 		$rows = mysql_num_rows($q);
 		$fields = mysql_num_fields($q);
 		echo "\n";
@@ -129,9 +115,6 @@ font-size: 10px;'>";
 
 			$f = mysql_fetch_array($q);
 
-
-
-			//echo	"<tr background='./images/online2.png'>";
 			echo	"<tr border=0>";
 
 			$symbol = array('/', '|', '\\');
@@ -176,17 +159,7 @@ font-size: 10px;'>";
 ";
 		}
 		echo "</table>";
-		/////////////////////////
 
-
-		//	echo $warning;
-
-
-		//$xml = new SimpleXMLElement($pass);
-		//$xml = new SimpleXMLElement('<xml/>');
-
-
-		//$xml->asXML('test2.xml');
 
 		?>
 

@@ -1,14 +1,8 @@
 <?php
-//header('Cache-Control: no cache'); //no cache
-//session_cache_limiter('private_no_expire'); // works
 session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: index.php");
 }
-//if(!empty($_POST['area_search'])){
-//	setcookie("area_search","");
-//	setcookie("area_search",$_POST['area_search'],time()+3000);
-//}
 header('Content-type: text/html; charset=utf-8');
 
 ?>
@@ -72,7 +66,6 @@ header('Content-type: text/html; charset=utf-8');
 		include '../dbconn.php';
 		$simbol = array('\r\n', '\r', '\n');
 
-		/////////////////////
 		if (empty($_POST['delit'])) {
 
 
@@ -88,7 +81,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo	"<tr>";
 				$f = mysql_fetch_array($q);
 				$name_area = "";
-				/////////////////////////////////////////
 				$area = explode(",", $f['id_nmu_area']);
 				$count = count($area);
 				for ($i = 0; $i < $count; $i++) {
@@ -97,7 +89,6 @@ header('Content-type: text/html; charset=utf-8');
 					$name_area = $name_area . "<br>" . $z['name'];
 				}
 
-				////////////////////////////////////////
 
 
 
@@ -116,8 +107,6 @@ header('Content-type: text/html; charset=utf-8');
 			}
 			echo "</table>";
 		}
-		//////////////////////////////
-
 
 		if (!empty($_POST['delit'])) {
 			$id_edit = $_POST['id_edit'];

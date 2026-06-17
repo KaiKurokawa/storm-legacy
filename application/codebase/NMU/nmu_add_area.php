@@ -79,8 +79,6 @@ if (!empty($_POST['edit_contact'])) {
 	echo "<meta http-equiv='refresh' content='1;URL=nmu_area_list.php'><p align='center'><H2>Запись обновлена в БД<p>&nbsp;</H2></p>";
 }
 
-//////////// DROP
-
 if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 	$id_edit = $_POST['id_edit'];
 	$result = "SELECT * FROM `nmu_area_new` WHERE `id_nmu_area`='$id_edit'";

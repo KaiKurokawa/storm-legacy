@@ -1,7 +1,6 @@
 <?php
 session_start();
 if (!isset($_SESSION['login'])) {
-	//if(!isset($_SESSION['login']) or ($_SESSION['access']=="regions") or ($_SESSION['access']=="sea") or ($_SESSION['access']=="envwaste")){
 	header("Location: index.php");
 }
 header('Content-type: text/html; charset=utf-8');
@@ -76,18 +75,11 @@ header('Content-type: text/html; charset=utf-8');
 		include 'dbconn.php';
 		include 'route.php';
 
-		//$count_files=count(glob($dir."MOS/*.rtf"))+count(glob($dir."MOS/*.pdf"));
-		//echo "<br><br><form align=right margin-right=50px action='del_files_MOS.php' method='POST'>
-		//<input margin-right=50px type='submit' class='btn-style2' name='del_files' value='Удалить файлы в каталоге /MOS - $count_files' 
-		//				  onclick=window.open('del_files.php','Создать оповещение','width=900,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')/>
-		//				  <input type='hidden' name='area' value=".$f[area]." /></form><br><br>";
-
 
 		include 'dbconn.php';
 		include 'route.php';
 
 		if (($_SESSION[login] == 'synoptic') or ($_SESSION['login'] == 'operator') or ($_SESSION['login'] == 'region') or ($_SESSION[login] == 'admin')) {
-			//if(($_SESSION[login]=='synoptic') or ($_SESSION['login']=='operator') or ($_SESSION[login]=='admin')){
 			$q = mysql_query("SELECT * FROM  `warning_active` ORDER BY id desc");
 		} else {
 			$q = mysql_query("SELECT * FROM  `warning_active` WHERE `user`='$_SESSION[login]' ORDER BY id desc");
@@ -109,11 +101,9 @@ header('Content-type: text/html; charset=utf-8');
 				$bgcolor = "bgcolor=#d6d6c2";
 			}
 
-			//echo	"<tr background='./images/online2.png'>";
 			echo	"<tr border=0 $bgcolor>";
 			$folder = $dir . $f['user'] . "/" . $f['area'] . "/";
 			$folderMOS = $dir . $f['user'] . "/MOS/";
-			//$count_files=count(glob($dir.$f[area]."/*"));
 			$count_files = count(glob($folder . "/*"));
 			$count_files_mos = count(glob($folderMOS . "*.rtf")) + count(glob($folder . "MOS/*.pdf"));
 
@@ -203,17 +193,6 @@ header('Content-type: text/html; charset=utf-8');
 ";
 		}
 		echo "</table>";
-		/////////////////////////
-
-
-		//	echo $warning;
-
-
-		//$xml = new SimpleXMLElement($pass);
-		//$xml = new SimpleXMLElement('<xml/>');
-
-
-		//$xml->asXML('test2.xml');
 
 		?>
 

@@ -1,14 +1,9 @@
 <?php
-//header('Cache-Control: no cache'); //no cache
-//session_cache_limiter('private_no_expire'); // works
 session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: index.php");
 }
-//if(!empty($_POST['area_search'])){
-//	setcookie("area_search","");
-//	setcookie("area_search",$_POST['area_search'],time()+3000);
-//}
+
 header('Content-type: text/html; charset=utf-8');
 
 ?>
@@ -82,7 +77,6 @@ header('Content-type: text/html; charset=utf-8');
 		include '../SEA/sea_dbconn.php';
 		$simbol = array('\r\n', '\r', '\n');
 
-		/////////////////////
 		if (empty($_POST['delit']) and !isset($_POST['pre_delit']) or !empty($_POST['cancel'])) {
 
 
@@ -110,7 +104,6 @@ header('Content-type: text/html; charset=utf-8');
 			}
 			echo "</table>";
 		}
-		//////////////////////////////
 
 
 		if (!empty($_POST['pre_delit'])) {

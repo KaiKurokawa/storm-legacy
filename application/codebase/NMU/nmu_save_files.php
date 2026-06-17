@@ -5,12 +5,8 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
-//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-
-
 if (isset($_POST['filename'])) {
 	$file_name = $_POST['filename'];
-	//$file_name=$myrow['file'];
 	header("Content-Length: " . filesize($file_name));
 	header("Content-Disposition: attachment; filename=" . $file_name);
 	header("Content-Type: application/x-force-download; name=\"" . $file_name . "\"");
@@ -18,7 +14,6 @@ if (isset($_POST['filename'])) {
 }
 if (isset($_POST['filenameMos'])) {
 	$file_nameMos = $_POST['filenameMos'];
-	//$file_name=$myrow['file'];
 	header("Content-Length: " . filesize($file_nameMos));
 	header("Content-Disposition: attachment; filename=" . $file_nameMos);
 	header("Content-Type: application/x-force-download; name=\"" . $file_nameMos . "\"");

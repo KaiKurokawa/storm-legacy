@@ -345,7 +345,7 @@ class TTFontFile
 
 
 
-	/////////////////////////////////////////////////////////////////////////////////////////
+	//
 	function getCTG($file, $TTCfontID = 0, $debug = false, $unAGlyphs = false)
 	{	// mPDF 5.4.05
 		$this->unAGlyphs = $unAGlyphs;	// mPDF 5.4.05
@@ -407,7 +407,7 @@ class TTFontFile
 		return ($charToGlyph);
 	}
 
-	/////////////////////////////////////////////////////////////////////////////////////////
+	//
 	function getTTCFonts($file)
 	{
 		$this->filename = $file;
@@ -433,18 +433,18 @@ class TTFontFile
 
 
 
-	/////////////////////////////////////////////////////////////////////////////////////////
+	//
 
-	/////////////////////////////////////////////////////////////////////////////////////////
+	//
 
 	function extractInfo($debug = false, $BMPonly = false, $kerninfo = false)
 	{
 		$this->panose = array();
 		$this->sFamilyClass = 0;
 		$this->sFamilySubClass = 0;
-		///////////////////////////////////
+		//
 		// name - Naming table
-		///////////////////////////////////
+		//
 		$name_offset = $this->seek_table("name");
 		$format = $this->read_ushort();
 		if ($format != 0 && $format != 1)
@@ -533,9 +533,9 @@ class TTFontFile
 			$this->fullName = $names[6];
 		}
 
-		///////////////////////////////////
+		//
 		// head - Font header table
-		///////////////////////////////////
+		//
 		$this->seek_table("head");
 		if ($debug) {
 			$ver_maj = $this->read_ushort();
@@ -566,9 +566,9 @@ class TTFontFile
 		if ($glyphDataFormat != 0)
 			die('Unknown glyph data format ' . $glyphDataFormat);
 
-		///////////////////////////////////
+		//
 		// hhea metrics table
-		///////////////////////////////////
+		//
 		// ttf2t1 seems to use this value rather than the one in OS/2 - so put in for compatibility
 		if (isset($this->tables["hhea"])) {
 			$this->seek_table("hhea");
@@ -579,9 +579,9 @@ class TTFontFile
 			$this->descent = ($hheaDescender * $scale);
 		}
 
-		///////////////////////////////////
+		//
 		// OS/2 - OS/2 and Windows metrics table
-		///////////////////////////////////
+		//
 		if (isset($this->tables["OS/2"])) {
 			$this->seek_table("OS/2");
 			$version = $this->read_ushort();
@@ -624,9 +624,9 @@ class TTFontFile
 		}
 		$this->stemV = 50 + intval(pow(($usWeightClass / 65.0), 2));
 
-		///////////////////////////////////
+		//
 		// post - PostScript table
-		///////////////////////////////////
+		//
 		$this->seek_table("post");
 		if ($debug) {
 			$ver_maj = $this->read_ushort();
@@ -650,9 +650,9 @@ class TTFontFile
 		if ($isFixedPitch)
 			$this->flags = $this->flags | 1;
 
-		///////////////////////////////////
+		//
 		// hhea - Horizontal header table
-		///////////////////////////////////
+		//
 		$this->seek_table("hhea");
 		if ($debug) {
 			$ver_maj = $this->read_ushort();
@@ -670,9 +670,9 @@ class TTFontFile
 		if ($numberOfHMetrics == 0)
 			die('Number of horizontal metrics is 0');
 
-		///////////////////////////////////
+		//
 		// maxp - Maximum profile table
-		///////////////////////////////////
+		//
 		$this->seek_table("maxp");
 		if ($debug) {
 			$ver_maj = $this->read_ushort();
@@ -685,9 +685,9 @@ class TTFontFile
 		$numGlyphs = $this->read_ushort();
 
 
-		///////////////////////////////////
+		//
 		// cmap - Character to glyph index mapping table
-		///////////////////////////////////
+		//
 		$cmap_offset = $this->seek_table("cmap");
 		$this->skip(2);
 		$cmapTableCount = $this->read_ushort();
@@ -761,14 +761,14 @@ class TTFontFile
 		$this->sipset = $sipset;
 		$this->smpset = $smpset;
 
-		///////////////////////////////////
+		//
 		// hmtx - Horizontal metrics table
-		///////////////////////////////////
+		//
 		$this->getHMTX($numberOfHMetrics, $numGlyphs, $glyphToChar, $scale);
 
-		///////////////////////////////////
+		//
 		// kern - Kerning pair table
-		///////////////////////////////////
+		//
 		if ($kerninfo) {
 			// Recognises old form of Kerning table - as required by Windows - Format 0 only
 			$kern_offset = $this->seek_table("kern");
@@ -798,7 +798,7 @@ class TTFontFile
 	}
 
 
-	/////////////////////////////////////////////////////////////////////////////////////////
+	//
 
 
 	function makeSubset($file, &$subset, $TTCfontID = 0, $debug = false, $unAGlyphs = false)
@@ -831,33 +831,33 @@ class TTFontFile
 		}
 		$this->readTableDirectory($debug);
 
-		///////////////////////////////////
+		//
 		// head - Font header table
-		///////////////////////////////////
+		//
 		$this->seek_table("head");
 		$this->skip(50);
 		$indexToLocFormat = $this->read_ushort();
 		$glyphDataFormat = $this->read_ushort();
 
-		///////////////////////////////////
+		//
 		// hhea - Horizontal header table
-		///////////////////////////////////
+		//
 		$this->seek_table("hhea");
 		$this->skip(32);
 		$metricDataFormat = $this->read_ushort();
 		$orignHmetrics = $numberOfHMetrics = $this->read_ushort();
 
-		///////////////////////////////////
+		//
 		// maxp - Maximum profile table
-		///////////////////////////////////
+		//
 		$this->seek_table("maxp");
 		$this->skip(4);
 		$numGlyphs = $this->read_ushort();
 
 
-		///////////////////////////////////
+		//
 		// cmap - Character to glyph index mapping table
-		///////////////////////////////////
+		//
 		$cmap_offset = $this->seek_table("cmap");
 		$this->skip(2);
 		$cmapTableCount = $this->read_ushort();
@@ -888,15 +888,15 @@ class TTFontFile
 		$this->charToGlyph = $charToGlyph;
 
 
-		///////////////////////////////////
+		//
 		// hmtx - Horizontal metrics table
-		///////////////////////////////////
+		//
 		$scale = 1;	// not used
 		$this->getHMTX($numberOfHMetrics, $numGlyphs, $glyphToChar, $scale);
 
-		///////////////////////////////////
+		//
 		// loca - Index to location
-		///////////////////////////////////
+		//
 		$this->getLOCA($indexToLocFormat, $numGlyphs);
 
 		$subsetglyphs = array(0 => 0, 1 => 1, 2 => 2);
@@ -935,14 +935,14 @@ class TTFontFile
 
 		$numGlyphs = $numberOfHMetrics = count($subsetglyphs);
 
-		///////////////////////////////////
+		//
 		// name - table copied from the original
-		///////////////////////////////////
+		//
 		$this->add('name', $this->get_table('name'));
 
-		///////////////////////////////////
+		//
 		//tables copied from the original
-		///////////////////////////////////
+		//
 		$tags = array('cvt ', 'fpgm', 'prep', 'gasp');
 		foreach ($tags as $tag) {
 			if (isset($this->tables[$tag])) {
@@ -950,18 +950,18 @@ class TTFontFile
 			}
 		}
 
-		///////////////////////////////////
+		//
 		// post - PostScript
-		///////////////////////////////////
+		//
 		if (isset($this->tables['post'])) {
 			$opost = $this->get_table('post');
 			$post = "\x00\x03\x00\x00" . substr($opost, 4, 12) . "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00";
 			$this->add('post', $post);
 		}
 
-		///////////////////////////////////
+		//
 		// Sort CID2GID map into segments of contiguous codes
-		///////////////////////////////////
+		//
 		ksort($codeToGlyph);
 		unset($codeToGlyph[0]);
 		//unset($codeToGlyph[65535]);
@@ -985,9 +985,9 @@ class TTFontFile
 
 
 
-		///////////////////////////////////
+		//
 		// CMap table
-		///////////////////////////////////
+		//
 		// cmap - Character to glyph mapping
 		$segCount = count($range) + 1;	// + 1 Last segment has missing character 0xFFFF
 		$searchRange = 1;
@@ -1062,9 +1062,9 @@ class TTFontFile
 		$this->add('cmap', $cmapstr);
 
 
-		///////////////////////////////////
+		//
 		// glyf - Glyph data
-		///////////////////////////////////
+		//
 		list($glyfOffset, $glyfLength) = $this->get_table_pos('glyf');
 		if ($glyfLength < $this->maxStrLenRead) {
 			$glyphData = $this->get_table('glyf');
@@ -1191,15 +1191,15 @@ class TTFontFile
 		$offsets[] = $pos;
 		$this->add('glyf', $glyf);
 
-		///////////////////////////////////
+		//
 		// hmtx - Horizontal Metrics
-		///////////////////////////////////
+		//
 		$this->add('hmtx', $hmtxstr);
 
 
-		///////////////////////////////////
+		//
 		// loca - Index to location
-		///////////////////////////////////
+		//
 		$locastr = '';
 		if ((($pos + 1) >> 1) > 0xFFFF) {
 			$indexToLocFormat = 1;        // long format
@@ -1214,9 +1214,9 @@ class TTFontFile
 		}
 		$this->add('loca', $locastr);
 
-		///////////////////////////////////
+		//
 		// head - Font header
-		///////////////////////////////////
+		//
 		$head = $this->get_table('head');
 		$head = $this->_set_ushort($head, 50, $indexToLocFormat);
 		if (_RECALC_PROFILE) {
@@ -1229,9 +1229,9 @@ class TTFontFile
 		$this->add('head', $head);
 
 
-		///////////////////////////////////
+		//
 		// hhea - Horizontal Header
-		///////////////////////////////////
+		//
 		$hhea = $this->get_table('hhea');
 		$hhea = $this->_set_ushort($hhea, 34, $numberOfHMetrics);
 		if (_RECALC_PROFILE) {
@@ -1242,9 +1242,9 @@ class TTFontFile
 		}
 		$this->add('hhea', $hhea);
 
-		///////////////////////////////////
+		//
 		// maxp - Maximum Profile
-		///////////////////////////////////
+		//
 		$maxp = $this->get_table('maxp');
 		$maxp = $this->_set_ushort($maxp, 4, $numGlyphs);
 		if (_RECALC_PROFILE) {
@@ -1258,9 +1258,9 @@ class TTFontFile
 		$this->add('maxp', $maxp);
 
 
-		///////////////////////////////////
+		//
 		// OS/2 - OS/2
-		///////////////////////////////////
+		//
 		if (isset($this->tables['OS/2'])) {
 			$os2_offset = $this->seek_table("OS/2");
 			if (_RECALC_PROFILE) {
@@ -1336,33 +1336,33 @@ class TTFontFile
 
 
 
-		///////////////////////////////////
+		//
 		// head - Font header table
-		///////////////////////////////////
+		//
 		$this->seek_table("head");
 		$this->skip(50);
 		$indexToLocFormat = $this->read_ushort();
 		$glyphDataFormat = $this->read_ushort();
 
-		///////////////////////////////////
+		//
 		// hhea - Horizontal header table
-		///////////////////////////////////
+		//
 		$this->seek_table("hhea");
 		$this->skip(32);
 		$metricDataFormat = $this->read_ushort();
 		$orignHmetrics = $numberOfHMetrics = $this->read_ushort();
 
-		///////////////////////////////////
+		//
 		// maxp - Maximum profile table
-		///////////////////////////////////
+		//
 		$this->seek_table("maxp");
 		$this->skip(4);
 		$numGlyphs = $this->read_ushort();
 
 
-		///////////////////////////////////
+		//
 		// cmap - Character to glyph index mapping table
-		///////////////////////////////////
+		//
 
 		$cmap_offset = $this->seek_table("cmap");
 		$this->skip(2);
@@ -1416,18 +1416,18 @@ class TTFontFile
 			die('Font does not have cmap for Unicode (format 12)');
 
 
-		///////////////////////////////////
+		//
 		// hmtx - Horizontal metrics table
-		///////////////////////////////////
+		//
 		$scale = 1; // not used here
 		$this->getHMTX($numberOfHMetrics, $numGlyphs, $glyphToChar, $scale);
 
-		///////////////////////////////////
+		//
 		// loca - Index to location
-		///////////////////////////////////
+		//
 		$this->getLOCA($indexToLocFormat, $numGlyphs);
 
-		///////////////////////////////////////////////////////////////////
+		//
 
 		$glyphMap = array(0 => 0);
 		$glyphSet = array(0 => 0);
@@ -1492,9 +1492,9 @@ class TTFontFile
 		$numGlyphs = $n = count($glyphMap);
 		$numberOfHMetrics = $n;
 
-		///////////////////////////////////
+		//
 		// name
-		///////////////////////////////////
+		//
 		// Needs to have a name entry in 3,0 (e.g. symbol) - original font will be 3,1 (i.e. Unicode)
 		$name = $this->get_table('name');
 		$name_offset = $this->seek_table("name");
@@ -1512,9 +1512,9 @@ class TTFontFile
 		}
 		$this->add('name', $name);
 
-		///////////////////////////////////
+		//
 		// OS/2
-		///////////////////////////////////
+		//
 		if (isset($this->tables['OS/2'])) {
 			$os2 = $this->get_table('OS/2');
 			$os2 = $this->_set_ushort($os2, 42, 0x00);	// ulCharRange (Unicode ranges)
@@ -1540,9 +1540,9 @@ class TTFontFile
 		}
 
 
-		///////////////////////////////////
+		//
 		//tables copied from the original
-		///////////////////////////////////
+		//
 		$tags = array('cvt ', 'fpgm', 'prep', 'gasp');
 		foreach ($tags as $tag) { 	// 1.02
 			if (isset($this->tables[$tag])) {
@@ -1550,36 +1550,36 @@ class TTFontFile
 			}
 		}
 
-		///////////////////////////////////
+		//
 		// post - PostScript
-		///////////////////////////////////
+		//
 		if (isset($this->tables['post'])) {
 			$opost = $this->get_table('post');
 			$post = "\x00\x03\x00\x00" . substr($opost, 4, 12) . "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00";
 		}
 		$this->add('post', $post);
 
-		///////////////////////////////////
+		//
 		// hhea - Horizontal Header
-		///////////////////////////////////
+		//
 		$hhea = $this->get_table('hhea');
 		$hhea = $this->_set_ushort($hhea, 34, $numberOfHMetrics);
 		$this->add('hhea', $hhea);
 
-		///////////////////////////////////
+		//
 		// maxp - Maximum Profile
-		///////////////////////////////////
+		//
 		$maxp = $this->get_table('maxp');
 		$maxp = $this->_set_ushort($maxp, 4, $numGlyphs);
 		$this->add('maxp', $maxp);
 
 
-		///////////////////////////////////
+		//
 		// CMap table Formats [1,0,]6 and [3,0,]4
-		///////////////////////////////////
-		///////////////////////////////////
+		//
+		//
 		// Sort CID2GID map into segments of contiguous codes
-		///////////////////////////////////
+		//
 		$rangeid = 0;
 		$range = array();
 		$prevcid = -2;
@@ -1656,9 +1656,9 @@ class TTFontFile
 			$cmapstr4 .= pack("n", $cm);
 		}
 
-		///////////////////////////////////
+		//
 		// cmap - Character to glyph mapping
-		///////////////////////////////////
+		//
 		$entryCount = count($subset);
 		$length = 10 + $entryCount * 2;
 
@@ -1693,9 +1693,9 @@ class TTFontFile
 		$cmapstr .= $cmapstr4;
 		$this->add('cmap', $cmapstr);
 
-		///////////////////////////////////
+		//
 		// hmtx - Horizontal Metrics
-		///////////////////////////////////
+		//
 		$hmtxstr = '';
 		for ($n = 0; $n < $numGlyphs; $n++) {
 			$originalGlyphIdx = $glyphMap[$n];
@@ -1704,9 +1704,9 @@ class TTFontFile
 		}
 		$this->add('hmtx', $hmtxstr);
 
-		///////////////////////////////////
+		//
 		// glyf - Glyph data
-		///////////////////////////////////
+		//
 		list($glyfOffset, $glyfLength) = $this->get_table_pos('glyf');
 		if ($glyfLength < $this->maxStrLenRead) {
 			$glyphData = $this->get_table('glyf');
@@ -1762,9 +1762,9 @@ class TTFontFile
 		$offsets[] = $pos;
 		$this->add('glyf', $glyf);
 
-		///////////////////////////////////
+		//
 		// loca - Index to location
-		///////////////////////////////////
+		//
 		$locastr = '';
 		if ((($pos + 1) >> 1) > 0xFFFF) {
 			$indexToLocFormat = 1;        // long format
@@ -1779,9 +1779,9 @@ class TTFontFile
 		}
 		$this->add('loca', $locastr);
 
-		///////////////////////////////////
+		//
 		// head - Font header
-		///////////////////////////////////
+		//
 		$head = $this->get_table('head');
 		$head = $this->_set_ushort($head, 50, $indexToLocFormat);
 		$this->add('head', $head);
@@ -1795,7 +1795,7 @@ class TTFontFile
 		return $stm;
 	}
 
-	//////////////////////////////////////////////////////////////////////////////////
+	//
 	// Recursively get composite glyph data
 	function getGlyphData($originalGlyphIdx, &$maxdepth, &$depth, &$points, &$contours)
 	{
@@ -1813,7 +1813,7 @@ class TTFontFile
 	}
 
 
-	//////////////////////////////////////////////////////////////////////////////////
+	//
 	// Recursively get composite glyphs
 	function getGlyphs($originalGlyphIdx, &$start, &$glyphSet, &$subsetglyphs)
 	{
@@ -1851,7 +1851,7 @@ class TTFontFile
 		}
 	}
 
-	//////////////////////////////////////////////////////////////////////////////////
+	//
 
 	function getHMTX($numberOfHMetrics, $numGlyphs, &$glyphToChar, $scale)
 	{

@@ -66,10 +66,10 @@ define("_DSIZE", strlen($test));
 class mPDF
 {
 
-///////////////////////////////
+//
 // EXTERNAL (PUBLIC) VARIABLES
 // Define these in config.php
-///////////////////////////////
+//
 var $CJKforceend;	// mPDF 5.6.40
 // mPDF 5.6.34
 var $h2bookmarks;
@@ -255,9 +255,9 @@ var $useSubstitutionsMB;	// alias = $useSubstitutions
 
 
 
-//////////////////////
+//
 // CLASS OBJECTS
-//////////////////////
+//
 var $cssmgr;
 var $grad;
 var $bmp;
@@ -266,9 +266,9 @@ var $tocontents;
 var $form;
 var $directw;
 
-//////////////////////
+//
 // INTERNAL VARIABLES
-//////////////////////
+//
 var $uniqstr;	// mPDF 5.7.2
 var $writingToC;	// mPDF 5.6.38
 // mPDF 5.6.01
@@ -4456,7 +4456,7 @@ function MultiCell($w,$h,$txt,$border=0,$align='',$fill=0,$link='',$directionali
 			else {
 				$tmp = rtrim(mb_substr($s,$j,$sep-$j,$this->mb_enc));
 				if($align=='J') {
-					//////////////////////////////////////////
+					//
 					// JUSTIFY J using Unicode fonts (Word spacing doesn't work)
 					// WORD SPACING UNICODE
 					// Change NON_BREAKING SPACE to spaces so they are 'spaced' properly
@@ -4472,7 +4472,7 @@ function MultiCell($w,$h,$txt,$border=0,$align='',$fill=0,$link='',$directionali
 					}
 					list($charspacing,$ws) = $this->GetJspacing($nb_carac,$nb_spaces,((($wmax) - $len_ligne) * _MPDFK),$inclCursive);
 					$this->SetSpacing($charspacing,$ws);
-					//////////////////////////////////////////
+					//
 				}
 
 				// DIRECTIONALITY
@@ -4535,7 +4535,7 @@ function MultiCell($w,$h,$txt,$border=0,$align='',$fill=0,$link='',$directionali
 			else {
 				if($align=='J') {
 					$tmp = rtrim(substr($s,$j,$sep-$j));
-					//////////////////////////////////////////
+					//
 					// JUSTIFY J using Unicode fonts (Word spacing doesn't work)
 					// WORD SPACING NON_UNICDOE/CJK
 					// Change NON_BREAKING SPACE to spaces so they are 'spaced' properly
@@ -4545,7 +4545,7 @@ function MultiCell($w,$h,$txt,$border=0,$align='',$fill=0,$link='',$directionali
 					$nb_spaces = substr_count( $tmp ,' ' ) ;
 					list($charspacing,$ws) = $this->GetJspacing($nb_carac,$nb_spaces,((($wmax) - $len_ligne) * _MPDFK),false);
 					$this->SetSpacing($charspacing,$ws);
-					//////////////////////////////////////////
+					//
 				}
 				$this->Cell($w,$h,substr($s,$j,$sep-$j),$b,2,$align,$fill,$link);
 				$i=$sep+1;
@@ -6110,7 +6110,7 @@ function WriteFlowingBlock( $s)
 
 		// cut off and save any partial words at the end of the string
 		$words = explode( ' ', $currContent );
-		///////////////////
+		//
 		// HYPHENATION
 		$currWord = $words[count($words)-1] ;
 		$success = false;
@@ -6943,9 +6943,9 @@ function _advanceFloatMargins() {
 
 
 
-////////////////////////////////////////////////////////////////////////////////
+//
 // ADDED forcewrap - to call from inline OBJECT functions to breakwords if necessary in cell
-////////////////////////////////////////////////////////////////////////////////
+//
 function WordWrap(&$text, $maxwidth, $forcewrap = 0) {
     $biggestword=0;
     $toonarrow=false;
@@ -11247,13 +11247,13 @@ function AddUHCFont()
 
 /*-- END CJK-FONTS --*/
 
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
-//////////////////////////////////////////////////////////////////////////////
+//
+//
+//
+//
+//
+//
+//
 function SetAutoFont($af = AUTOFONT_ALL) {
 	if ($this->onlyCoreFonts) { return false; }
 	if (!$af && $af !== 0) { $af = AUTOFONT_ALL; }
@@ -12850,9 +12850,9 @@ function Footer() {
 
 }
 
-///////////////////
+//
 // HYPHENATION
-///////////////////
+//
 // mPDF 5.6.21
 // Hard hyphens
 function hardHyphenate($word, $maxWidth) {
@@ -12904,10 +12904,10 @@ function hardHyphenate($word, $maxWidth) {
 
 
 /*-- HYPHENATION --*/
-///////////////////
-///////////////////
+//
+//
 // HYPHENATION
-///////////////////
+//
 // Soft hyphs
 function softHyphenate($word, $maxWidth) {
 	// Don't hyphenate web addresses
@@ -12959,7 +12959,7 @@ function softHyphenate($word, $maxWidth) {
 	return array($success,$pre,$post,$prelength);
 }
 
-///////////////////
+//
 // Word hyphenation
 function hyphenateWord($word, $maxWidth) {
 	// Do everything inside this function in utf-8
@@ -13093,9 +13093,9 @@ function hyphenateWord($word, $maxWidth) {
 
 
 /*-- HTML-CSS --*/
-///////////////////
-/// HTML parser ///
-///////////////////
+//
+// HTML parser //
+//
 function WriteHTML($html,$sub=0,$init=true,$close=true) {
 				// $sub ADDED - 0 = default; 1=headerCSS only; 2=HTML body (parts) only; 3 - HTML parses only
 				// 4 - writes HTML headers
@@ -23818,7 +23818,7 @@ function read_short(&$fh) {
 function _backupCacheFiles() {
 	foreach($this->table AS $lvl=>$t) {
 		foreach($this->table[$lvl] AS $c=>$t2) {
-///////////////////////////if (!file_exists($t2['cache'])) { echo $lvl; echo $c; print_r($this->table); exit; }
+//if (!file_exists($t2['cache'])) { echo $lvl; echo $c; print_r($this->table); exit; }
 			copy( $t2['cache'], $t2['cache'].'.bak');
 		}
 	}
@@ -23937,9 +23937,9 @@ function _unpackCellBorder($bindata) {
 }
 
 
-////////////////////////TABLE CODE (from PDFTable)/////////////////////////////////////
-////////////////////////TABLE CODE (from PDFTable)/////////////////////////////////////
-////////////////////////TABLE CODE (from PDFTable)/////////////////////////////////////
+//TABLE CODE (from PDFTable)//
+//TABLE CODE (from PDFTable)//
+//TABLE CODE (from PDFTable)//
 //table		Array of (w, h, bc, nr, wc, hr, cells)
 //w			Width of table
 //h			Height of table
@@ -27439,7 +27439,7 @@ function _tableWrite(&$table, $split=false, $startrow=0, $startcol=0, $splitpg=0
 }//END OF FUNCTION _tableWrite()
 
 
-/////////////////////////END OF TABLE CODE//////////////////////////////////
+//END OF TABLE CODE//
 /*-- END TABLES --*/
 
 function _putextgstates() {

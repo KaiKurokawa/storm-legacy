@@ -1,14 +1,9 @@
 <?php
-//header('Cache-Control: no cache'); //no cache
-//session_cache_limiter('private_no_expire'); // works
 session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: index.php");
 }
-//if(!empty($_POST['area_search'])){
-//	setcookie("area_search","");
-//	setcookie("area_search",$_POST['area_search'],time()+3000);
-//}
+
 header('Content-type: text/html; charset=utf-8');
 
 ?>
@@ -73,7 +68,6 @@ header('Content-type: text/html; charset=utf-8');
 		include '../dbconn.php';
 		$simbol = array('\r\n', '\r', '\n');
 
-		/////////////////////
 		if (empty($_POST['delit'])) {
 
 
@@ -81,11 +75,6 @@ header('Content-type: text/html; charset=utf-8');
 			$q = mysql_query("SELECT `nmu_source`.`id_nmu_source`,`nmu_source`.`name` AS 'name_source', `nmu_contacts_new`.`name` AS 'name_contacts', `nmu_area_new`.`name` AS 'name_area', `nmu_contacts_new`.`phone` AS 'phone', `nmu_contacts_new`.`email` AS 'email', `nmu_source`.`comment` AS 'comment'
 FROM `nmu_source` left join `nmu_contacts_new` on `nmu_source`.`id_nmu_contacts` = `nmu_contacts_new`.`id_nmu_contacts` left join `nmu_area_new` on 
 `nmu_source`.`id_nmu_area` = `nmu_area_new`.`id_nmu_area` ");
-
-			//$q = mysql_query("SELECT `nmu_source`.`id_nmu_source`,`nmu_source`.`name` AS 'name_source', `nmu_contacts_new`.`name` AS 'name_contacts', `nmu_area_new`.`name` AS 'name_area', `nmu_contacts_new`.`phone` AS 'phone', `nmu_contacts_new`.`email` AS 'email', `nmu_source`.`comment` AS 'comment'
-			//FROM `nmu_source` , `nmu_contacts_new` , `nmu_area_new`
-			//WHERE `nmu_source`.`id_nmu_contacts` = `nmu_contacts_new`.`id_nmu_contacts`
-			//AND `nmu_source`.`id_nmu_area` = `nmu_area_new`.`id_nmu_area`");
 
 			$rows = mysql_num_rows($q);
 			$fields = mysql_num_fields($q);
@@ -96,20 +85,6 @@ FROM `nmu_source` left join `nmu_contacts_new` on `nmu_source`.`id_nmu_contacts`
 			for ($c = 0; $c < mysql_num_rows($q); $c++) {
 				echo	"<tr>";
 				$f = mysql_fetch_array($q);
-				/*
-$name_area="";
-/////////////////////////////////////////
-$area=explode(",", $f['id_nmu_area']);
-$count=count($area);
-for($i=0; $i<$count; $i++){
-	$w = mysql_query("SELECT * FROM  `nmu_area` WHERE id_nmu_area=$area[$i]");
-	$z = mysql_fetch_array($w);
-	$name_area=$name_area."<br>".$z['name'];
-}
-
-////////////////////////////////////////
-*/
-
 
 				echo "<td>$f[name_source]</td><td>" . str_replace($simbol, '<br>', $f[name_contacts]) . "</td> <td>$f[name_area]</td><td>$f[phone]</td><td>$f[email]</td><td>$f[comment]</td>
 <td><form action='' method='POST'>
@@ -125,7 +100,6 @@ for($i=0; $i<$count; $i++){
 			}
 			echo "</table>";
 		}
-		//////////////////////////////
 
 
 		if (!empty($_POST['delit'])) {

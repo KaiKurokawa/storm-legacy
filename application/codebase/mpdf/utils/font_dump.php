@@ -17,9 +17,9 @@ $font = 'dejavusanscondensed';	// Use internal mPDF font-name
 $showmissing = true;	// Show all missing unicode blocks / characters
 
 
-//////////////////////////////////
-//////////////////////////////////
-//////////////////////////////////
+//
+//
+//
 
 set_time_limit(600);
 ini_set("memory_limit", "256M");

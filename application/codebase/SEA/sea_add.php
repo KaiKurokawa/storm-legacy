@@ -1,6 +1,5 @@
 <?php
 header('Cache-Control: no cache'); //no cache
-//session_cache_limiter('private_no_expire'); // works
 session_start();
 if (!isset($_SESSION['login'])) {
 	header("Location: index.php");
@@ -32,7 +31,6 @@ header('Content-type: text/html; charset=utf-8');
 	date_default_timezone_set("UTC");
 	include '../SEA/sea_dbconn.php';
 	include '../route.php';
-	//include '../report_rtf.php';
 	include '../mpdf/mpdf.php';
 
 
@@ -69,8 +67,6 @@ header('Content-type: text/html; charset=utf-8');
 		}
 		$type_number_warning_new = "OB" . $type_number_warning_count_new;
 
-		///////////////////////////////////////////////
-
 		//Вычисление нового номера Навтекса для прогноза
 		$query_info = mysql_query("SELECT SQL_NO_CACHE * FROM `sea` WHERE `type_number` like 'OE%' ORDER BY `id` DESC LIMIT 1");
 
@@ -82,25 +78,9 @@ header('Content-type: text/html; charset=utf-8');
 		}
 		$type_number_info_new = "OE" . $type_number_info_count_new;
 
-		/////////////////////////////////////////////////
-
 		echo "<form onsubmit='return checkForm(this)' action='' method=POST>";
 
-
-
 		echo "<table align=center style= 'width: 900px;'><caption>Формирование оповещения Навтекс</caption>";
-
-		//$text=nl2br($f['text'], false);
-		//$text=str_replace($symb, '', $text);
-		//$text=htmlspecialchars($text);
-		//$text=strip_tags($text);
-		//$title=str_replace("br", '', $title);
-		//$text=nl2br($text); 
-
-
-		////////////////////////////
-
-
 
 		echo "<tr><td colspan='2'><label>
 <input type='radio' name='radio' id='radio_info' value='info' onclick='hideFields_info(false);hideFields_warning(true);'> <b>Прогноз</b></label>
@@ -173,9 +153,6 @@ header('Content-type: text/html; charset=utf-8');
 <br><H5>Название прогностической организации <input type=text name='org_name' id='org_name' size=52 value='ISSUED BY ROSHYDROMET ROSTOV-ON-DON MET OFFICE' ></H5>
 <p id='err_org_name' style=color:red;></p>";
 
-		//<br><H3>Наличие предупреждения <input type=text name='org_number_info' size=20 value='WARNING NR ' id='org_number_info'></H3>
-		//<p id='err_org_number_info' style=color:red;></p>
-
 		echo "
 <br><H5>Наличие предупреждения </H3><textarea name='infowarning' id='infowarning' cols='60' rows='2'></textarea>
 <p id='err_infowarning' style=color:red;></p>
@@ -197,17 +174,11 @@ header('Content-type: text/html; charset=utf-8');
 	</div></td></tr>";
 
 
-		////////////
-		////////////////////////
-
-
 		echo "<tr><td colspan='2'><a class='btn-style4' href='../SEA/sea.php' > Отмена </a></td><td colspan='2'><input type='Submit' class='btn-style2' name='run_check' value='Далее'>
 </td></tr>
 </form></table>";
 	}
 
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	function cleanSpace($str)
 	{
 		$iq = 0;
@@ -262,9 +233,6 @@ header('Content-type: text/html; charset=utf-8');
 			$commentRus = nl2br($_POST['commentRus_info']);
 			$org_name = $_POST['org_name'];
 			$org_name = cleanSpace($org_name);
-
-			//	$org_number=$_POST['org_number_info'];
-			//	$org_number=cleanSpace ($org_number);
 
 			$text_part1 = nl2br($_POST['text_part1']);
 			$text_part1 = cleanSpace($text_part1);
@@ -341,7 +309,6 @@ NNNN";
 </td></tr>
 </form></table>";
 	}
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 	if (!empty($_POST['run_report'])) {
 		$time1 = strtotime("+1 day");
@@ -383,7 +350,6 @@ NNNN";
 		$commentRus = mb_convert_encoding($commentRus, 'CP1251');
 		$number_pdf = mb_convert_encoding($org_number, 'CP1251');
 		$title = mb_convert_encoding($title, 'CP1251');
-		//echo $number_pdf;
 
 		$login = $_SESSION['login'];
 
@@ -398,51 +364,14 @@ NNNN";
 
 
 			$simbol_2 = array('<br />');
-			// $simbol_2 = array('\r\n', '<br>', '<br />', '<br />', '<br />', '<br />', '<BR />');   
-
-
-			//$text_pdf0= htmlentities($text_pdf);
-			//echo $text_pdf0;
 
 			$editor_post_pdf = mb_convert_encoding($editor_post_pdf, 'CP1251');
 			$editor_name_pdf = mb_convert_encoding($editor_name_pdf, 'CP1251');
 
-			//  $text=str_replace($simbol, "\line\t", $text);
-			////////////////////////////
 			setlocale(LC_ALL, 'ru_RU.cp1251');
 
 			$simbol0 = array('<br />', '<br>', '\LINE', '\line', '\r\n', '\r', '\n');
 
-			/*
-$text_full=str_replace('<br /><br />', '<br>', $text_full);
-	
-
- bin2hex($text_full)."  ";
- substr_count($text_full, "\xc2\xa0");
- $text_full=preg_replace('!\s++!u', ' ', $text_full);
-	
-$text_full = str_replace('&amp;', '&', $text_full);
-$text_full = str_replace('&nbsp;', ' ', $text_full);
-
-$text_full = preg_replace('/\s+/', ' ', $text_full);
-$text_full=trim($text_full);
-
-$text_full = str_replace("	", " ", $text_full);
-while( strpos($text_full,"  ")!==false){
-	$text_full = str_replace("  ", " ", $text_full);
-}
-	//$text_wrn_area=cleanSpace ($text_wrn_area);
-	
- $text_full=preg_replace('/^ +| +$|( ) +/m', '$1', $text_full);
- strlen($text_full)."<br>";
-	*/
-
-
-
-
-
-
-			///////////////////////////////////////////////////// DB insert
 			$login_user = $_SESSION['login'];
 			if (empty($org_number_warning_cancel)) {
 				$result_insert = "INSERT INTO  `sea` (`type_number`, `date_message`, `internal_number`, `org_name`, `text_user`, `text1`, `text2`, `text3`, `text_full`, `closed`, `date_send`, `previous_message`)
@@ -454,7 +383,6 @@ while( strpos($text_full,"  ")!==false){
 			mysql_query($result_insert);
 			$id_last = mysql_insert_id($link_sea);
 
-			///////////////////////////////////////////////////////
 
 			$mpdf = new mPDF('', 'A4', '', '', 20, 10, 20);
 
@@ -470,9 +398,6 @@ while( strpos($text_full,"  ")!==false){
 			$name = str_replace($str_array, "\r\n", $name);
 
 			$pos = strpos($name, "\r\n");
-			//		echo $pos;
-			//		$name=file_name_funct($name);
-
 			$name = substr($name, $pos);
 			$name = trim($name);
 
@@ -493,26 +418,13 @@ while( strpos($text_full,"  ")!==false){
 				mkdir($dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number);
 			}
 
-			/* 09.04.22 temporary
-include '../SEA/sea_report_PDF.php';
-$output="Output";
-	
-$mpdf->$output($dir.'sea/NAVTEX/'.date('Y').'/'.date('m').'/'.date('d').'/'.$type_number.'/'.$type_number.'_'.$id_last.'_'.date('Y-m-d').'.pdf', 'F');
-*/
 			echo '<H3> Сформирован документ Навтекс</H3><br>
 ' . $dir . 'sea/NAVTEX/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $type_number . '/' . $type_number . '_' . $id_last . '_' . date('Y-m-d') . '.pdf <br><br>';
-			//}
-
-
-
-			//$login_user=$_SESSION['login'];	 
-			//	$result_insert="INSERT INTO  `nmu` (date,  text, confirm, user, number, send, send_time, status, status_time) VALUES ('$date_now_db','$text_end', '$radio', '$login_user', '$number_rtf', '0', 'Empty', 'active', '$date_now_db')";
-			//	mysql_query($result_insert);
 
 			echo (" <br><br><a class='btn-style2' href='../SEA/sea.php'>Раздел Навтекс</a>");
 		}
 
-		////////////// Запись в report_log
+		// Запись в report_log
 		$login_user = $_SESSION['login'];
 		$ip = $_SERVER['REMOTE_ADDR'];
 		$data_log = date('Y-m-d H:i:s');
@@ -596,13 +508,10 @@ $mpdf->$output($dir.'sea/NAVTEX/'.date('Y').'/'.date('m').'/'.date('d').'/'.$typ
 			let regexp = /[а-яА-ЯЁё]/;
 
 			var org_number_warning = document.getElementById('org_number_warning').value;
-			//	var text_wrn_area=document.getElementById('text_wrn_area').value;
 			var text_wrn_main = document.getElementById('text_wrn_main').value;
 
 			var org_name = document.getElementById('org_name').value;
-			//	var org_number_info=document.getElementById('org_number_info').value;
 			var text_part1 = document.getElementById('text_part1').value;
-			//	var text_part2=document.getElementById('text_part2').value;
 			var text_part3 = document.getElementById('text_part3').value;
 
 			var radio_info = document.getElementById('radio_info').checked;
@@ -644,12 +553,6 @@ $mpdf->$output($dir.'sea/NAVTEX/'.date('Y').'/'.date('m').'/'.date('d').'/'.$typ
 				document.getElementById('org_number_warning').focus();
 				return false;
 			};
-			/*	if(text_wrn_area.match(regexp)) {
-        document.getElementById('err_text_wrn_area').innerHTML='введен символ кириллицы';
-		window.alert("Обнаружен некорректный символ");
-		 document.getElementById('text_wrn_area').focus();
-        return false;
-    };*/
 			if (text_wrn_main.match(regexp)) {
 				document.getElementById('err_text_wrn_main').innerHTML = 'введен символ кириллицы';
 				window.alert("Обнаружен некорректный символ");
@@ -662,24 +565,12 @@ $mpdf->$output($dir.'sea/NAVTEX/'.date('Y').'/'.date('m').'/'.date('d').'/'.$typ
 				document.getElementById('org_name').focus();
 				return false;
 			};
-			/*	if(org_number_info.match(regexp)) {
-        document.getElementById('err_org_number_info').innerHTML='введен символ кириллицы';
-		window.alert("Обнаружен некорректный символ");
-		 document.getElementById('org_number_info').focus();
-        return false;
-    };*/
 			if (text_part1.match(regexp)) {
 				document.getElementById('err_text_part1').innerHTML = 'введен символ кириллицы';
 				window.alert("Обнаружен некорректный символ");
 				document.getElementById('text_part1').focus();
 				return false;
 			};
-			/*		if(text_part2.match(regexp)) {
-        document.getElementById('err_text_part2').innerHTML='введен символ кириллицы';
-		window.alert("Обнаружен некорректный символ");
-		 document.getElementById('text_part2').focus();
-        return false;
-    };*/
 			if (text_part3.match(regexp)) {
 				document.getElementById('err_text_part3').innerHTML = 'введен символ кириллицы';
 				window.alert("Обнаружен некорректный символ");

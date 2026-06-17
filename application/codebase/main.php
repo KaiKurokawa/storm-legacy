@@ -46,10 +46,6 @@ header('Content-type: text/html; charset=utf-8');
 
 		<?php
 		date_default_timezone_set("UTC");
-		//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-		//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-		//echo "<html><head><title>ssi</title><link rel=stylesheet href=style.css></head></html>";
-
 		//Файл ufodaily.xml содержит XML-документ с корневым элементом 
 		//и, по крайней мере, элемент /[root]/title.
 
@@ -84,14 +80,11 @@ header('Content-type: text/html; charset=utf-8');
 
 				echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел фактической погоды за период</caption></H3><p>
 <H5><tr><td> {$xml->real->title}  </p></td></tr>";
-				//echo "<p><H5><tr><td>Значения фактической погоды <br>{$xml->real->data}</p></td></tr></table>";
-
 				//--------------чтение xml
 
 				$xml_t_ufo = simplexml_load_file('xml/table-ufo.xml');
 				$date_M = date('F');
 
-				//------------------------------------------
 
 
 				$monthes = array(
@@ -232,10 +225,6 @@ header('Content-type: text/html; charset=utf-8');
 <td width='34%' style='border: 1px solid; border-color: rgb(37,43,78)'>{$xml_t_ufo->Сочи->s6}</td></tr></table>";
 
 
-				//--------------
-
-
-
 				echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел обзора погоды</caption></H3><p>
 <H5><tr><td> {$xml->report->title} </p></td></tr>";
 				echo "<p><H5><tr><td>Текстовый абзац раздела <br>{$xml->report->text[0]}</p></td></tr></table>";
@@ -295,7 +284,6 @@ header('Content-type: text/html; charset=utf-8');
 
 				echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел фактической погоды за период</caption></H3><p>
 <H5><tr><td> {$xml->real->title}  </p></td></tr>";
-				//echo "<p><H5><tr><td>Значения фактической погоды <br>{$xml->real->data}</p></td></tr></table>";
 
 
 
@@ -303,8 +291,6 @@ header('Content-type: text/html; charset=utf-8');
 
 				$xml_t_skfo = simplexml_load_file('xml/table-skfo.xml');
 				$date_M = date('F');
-
-				//------------------------------------------
 
 				//--------------формирование таблицы по городам
 				echo "<table align='center' border='0' cellspacing='0' cellpdding='0' width='100%' style='border: 1px solid; border-color: rgb(37,43,78)'>
@@ -398,12 +384,6 @@ header('Content-type: text/html; charset=utf-8');
 <td width='34%' style='border: 1px solid; border-color: rgb(37,43,78)'>{$xml_t_skfo->Махачкала->m6}</td></tr>
 </table>";
 
-
-				//--------------
-
-
-
-
 				echo "<table align='center' bgcolor='ffcc55'><br><H3><caption>Раздел обзора погоды</caption></H3><p>
 <H5><tr><td> {$xml->report->title} </p></td></tr>";
 				echo "<p><H5><tr><td>Текстовый абзац раздела <br>{$xml->report->text[0]}</p></td></tr></table>";
@@ -442,8 +422,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<H1 align='center' style='color:red'>Данные для публикации раздела СКФО отсутствуют</H1>";
 			}
 
-			////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
 			$login = $_SESSION['login'];
 			$result = mysql_query("SELECT * FROM users WHERE login='$login'"); //извлекаем из базы все данные о пользователе с введенным логином
 			$myrow = mysql_fetch_array($result);
@@ -478,12 +456,10 @@ header('Content-type: text/html; charset=utf-8');
 			$release_ex_ufotest = explode("-", $release_ufotest);
 			$release_ex_skfotest = explode("-", $release_skfotest);
 
-			//	if(!ctype_digit($release_ex_ufotest[0]) or $release_ex_ufotest==0){
 			if (!is_numeric($release_ex_ufotest[0]) or $release_ex_ufotest == 0) {
 				echo "<script type='text/javascript'> 
 	window.alert('Некорректно заполнено поле: Номер выпуска'); 
 	</script>";
-				//echo "header('Location: ufo.php')";
 				echo "<meta http-equiv='refresh' content='0; url=ufo.php'>";
 				exit;
 			}
@@ -497,7 +473,6 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			$xmlE = simplexml_load_file('xml/ufo_done.xml');
-			//	 $xmlE->asXML('xml/public/ufo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -527,8 +502,6 @@ header('Content-type: text/html; charset=utf-8');
 			echo "</table>";
 
 			unlink($file_ufo);
-			//	include 'ufortf.php';
-			//echo $_POST['signature'];
 
 
 
@@ -543,7 +516,6 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			$xmlE = simplexml_load_file('xml/skfo_done.xml');
-			//	 $xmlE->asXML('xml/public/skfo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -565,7 +537,6 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<td>$f[number]</td> <td>$f[text]</td> <td>$f[data]</td> <td>$f[user]</td>";
 				echo "\n";
 				echo "</tr>";
-				//include 'skfortf.php';
 			}
 			echo "</table>";
 			unlink($file_skfo);
@@ -586,7 +557,6 @@ header('Content-type: text/html; charset=utf-8');
 			$release_ufotest = $xml_ufotest->number;
 			$release_skfotest = $xml_skfotest->number;
 
-			//
 
 			$xml_ufotest = simplexml_load_file('xml/ufotest.xml');
 			$xml_signature = simplexml_load_file('xml/signature.xml');
@@ -609,10 +579,7 @@ header('Content-type: text/html; charset=utf-8');
 			if ($signature_nbr == 5) {
 				$signature_ufo = $xml_signature->sub[5];
 			}
-			//	echo $signature_ufo;
 
-			//
-			//
 
 			$xml_skfotest = simplexml_load_file('xml/skfotest.xml');
 			$xml_signature = simplexml_load_file('xml/signature.xml');
@@ -635,19 +602,15 @@ header('Content-type: text/html; charset=utf-8');
 			if ($signature_nbr == 5) {
 				$signature_skfo = $xml_signature->sub[5];
 			}
-			//	echo $signature_skfo;
 
-			//
 
 			$release_ex_ufotest = explode("-", $release_ufotest);
 			$release_ex_skfotest = explode("-", $release_skfotest);
 
-			//	if(!ctype_digit($release_ex_ufotest[0]) or $release_ex_ufotest==0){
 			if (!is_numeric($release_ex_ufotest[0]) or $release_ex_ufotest == 0) {
 				echo "<script type='text/javascript'> 
 	window.alert('Некорректно заполнено поле: Номер выпуска'); 
 	</script>";
-				//echo "header('Location: ufo.php')";
 				echo "<meta http-equiv='refresh' content='0; url=ufo.php'>";
 				exit;
 			}
@@ -661,7 +624,6 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			$xmlE = simplexml_load_file('xml/ufo_done.xml');
-			//	 $xmlE->asXML('xml/public/ufo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -691,8 +653,6 @@ header('Content-type: text/html; charset=utf-8');
 			echo "</table>";
 			include 'ufortf.php';
 			unlink($file_ufo);
-			//	
-			//echo $_POST['signature'];
 
 
 
@@ -707,7 +667,6 @@ header('Content-type: text/html; charset=utf-8');
 
 
 			$xmlE = simplexml_load_file('xml/skfo_done.xml');
-			//	 $xmlE->asXML('xml/public/skfo.xml');
 			$xmldb = $xmlE->asXML();
 
 			mysql_query("SET NAMES cp1251");
@@ -729,13 +688,11 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<td>$f[number]</td> <td>$f[text]</td> <td>$f[data]</td> <td>$f[user]</td>";
 				echo "\n";
 				echo "</tr>";
-				//include 'skfortf.php';
 			}
 			echo "</table>";
 			include 'skfortf.php';
 			unlink($file_skfo);
 		}
-		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 		?>

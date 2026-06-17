@@ -61,10 +61,6 @@ header("Content-Type: text/html; charset=utf-8");
 	<div id='content2'>
 
 		<?php
-		//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-		//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-		//echo "<html><head><title>ssi</title><link rel=stylesheet href=style.css></head></html>";
-
 		//Файл ufodaily.xml содержит XML-документ с корневым элементом 
 		//и, по крайней мере, элемент /[root]/title.
 
@@ -74,15 +70,7 @@ header("Content-Type: text/html; charset=utf-8");
 
 
 		$xml = simplexml_load_file('xml/ufo.xml');
-		//	$weather = new SimpleXMLElement($xml);
-		//echo $xml->map->title;
-		//echo $xml->number;
-		//echo $xml->weather->asXML();
-		//echo $xml->asXML();
-		//print_r($xml);
 		$d = (string) $xml;
-		//echo $xml->asXML();
-		//echo $d;
 
 		$monthes = array(
 			'01' => 'Января',

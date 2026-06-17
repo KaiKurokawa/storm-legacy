@@ -66,7 +66,6 @@ echo "</td></tr>
 <tr><td><H3><label><input type='radio' name='chk_dir' value='RSO'>РСО </H3></label>";
 $count_files = count(glob($dir . 'RSO' . "/*.pdf"));
 echo "Количество файлов в каталоге /public/RSO: <b>" . $count_files . "</b>";
-//echo "</td></tr>";
 
 echo "</td></tr></select>";
 

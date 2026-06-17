@@ -31,9 +31,7 @@ header('Content-type: text/html; charset=utf-8');
 				echo "<a href='/skfo_parts.php'>Раздел СКФО</a>";
 			}
 
-			//		if($_SESSION['access']=="agro" or $_SESSION['access']=="synop" or $_SESSION['access']=="rivers"){
 			echo "<a href='/warning.php'>Опасные явления</a>";
-			//		}
 			?>
 			<a href='/informations.php'>Донесения</a>
 			<a href="/logout.php">Выход</a>
@@ -77,8 +75,6 @@ header('Content-type: text/html; charset=utf-8');
 		$date_1 = date("Y-m-d", $time_1);
 		$date1 = date("Y-m-d", $time1);
 		$date3 = date("Y-m-d", $time3);
-
-		//echo "<br>".$date_1;
 
 		$date_array_now = explode("-", $date_now);
 		$time_array_1 = explode("-", $date_1);
@@ -190,12 +186,10 @@ text-align: center;'><br><H3>";
 		value='ОБЗОР НЕБЛАГОПРИЯТНЫХ И ОПАСНЫХ МОРСКИХ ЯВЛЕНИЙ ПРОШЕДШИХ СУТОК С 06 ч " . $date_v4era . " " . $monthes[$m_1] . " ДО 06 ч " . $date_array_now[0] . " " . $monthes[$m_now] . "' /></p></td></tr>";
 				echo "<p><H5><tr><td colspan='2'>Текстовый абзац раздела <br><textarea name='seareport_text' cols='100' rows='6'>" . $xml->seareport->text[0] . "</textarea></p></td></tr>";
 
-				//20.12.2021 Добавлен раздел ОЯ для океанолога
 				echo "<br><br><br><H1><tr><td colspan='2'>-------------Раздел штормовых предупреждений---------------<br></td></tr></H1>
 
 <p><H5><tr><td colspan='2'>Текстовый абзац раздела <br><textarea name='sea_warning' cols='100' rows='6'>" . $xml->warning->text[3] . "</textarea></p></td></tr>";
 
-				//////////////////////////////////////////////
 
 				echo "<br><br><br><H1><tr><td colspan='2'>-------------Раздел прогноза погоды и состояния морей---------------<br></td></tr></H1><p>
 <H5><tr><td colspan='2'>Заголовок раздела <br><input type=text name='seaforecast_title' size='100'
@@ -252,39 +246,14 @@ text-align: center;'><br><H3>";
 				mysql_query($result_log);
 			}
 
-			//П Р О Г Н О З
-			/*	if(isset($_POST['regions_text0'])){
-		$xml = simplexml_load_file('xml/xml_parts/skfo_regions.xml');
-		$regions_title=$_POST['regions_title'];
-		$regions_text0=$_POST['regions_text0'];
-		$regions_text1=$_POST['regions_text1'];
-		$regions_text2=$_POST['regions_text2'];
-		$xml->regions->title=$regions_title;
-		$xml->regions->text[0]=$regions_text0;
-		$xml->regions->text[1]=$regions_text1;
-		$xml->regions->text[2]=$regions_text2;
-		
-		echo "<table align='center' bgcolor='ffcc55'><br><H3>";
-		echo "<caption>Раздел обзора агрометеорологических условий</caption></H3><p>
-		<H5><tr><td>Заголовок раздела <br>{$xml->regions->title}</p></td></tr>";
-		echo "<p><H5><tr><td>{$xml->regions->text[0]}</td></tr><tr><td>{$xml->regions->text[1]}</td></tr><tr><td>{$xml->regions->text[2]}</td></tr></p></table>";
-		
-		$xml->asXML('xml/xml_parts/skfo_regions.xml');
-	$xmldb=$xml->asXML();
-
-	}
-*/
 			//С И Н О П Т И К
 			if (isset($_POST['synop_warning'])) {
-				//	if(isset($_POST['regions_text0'])){
 				$xml = simplexml_load_file('xml/xml_parts/skfo_synoptic.xml');
 				$synop_warning = $_POST['synop_warning'];
 
-				//		$regions_title=$_POST['regions_title'];
 				$synop_text0 = $_POST['regions_text0'];
 				$synop_text1 = $_POST['regions_text1'];
 				$synop_text2 = $_POST['regions_text2'];
-				//		$xml->regions->title=$regions_title;
 				$xml->regions->text[0] = $synop_text0;
 				$xml->regions->text[1] = $synop_text1;
 				$xml->regions->text[2] = $synop_text2;
@@ -294,7 +263,6 @@ text-align: center;'><br><H3>";
 				echo "<table align='center' bgcolor='ffcc55'><br><H3>";
 				echo "<caption>Раздел опасных явлений СКФО</caption></H3><p>";
 				echo "<p><H5><tr><td colspan='2'>{$xml->warning->text[0]}</td></tr></td></tr></p></table>";
-				//		echo "<p><H5><tr><td>{$xml->warning->text[0]}</td></tr><tr><td>{$xml->regions->text[0]}</td></tr><tr><td>{$xml->regions->text[1]}</td></tr><tr><td>{$xml->regions->text[2]}</td></tr></p></table>";
 
 				echo "<table align='center' bgcolor='ffcc55'><br><H3>";
 				echo "<caption>Раздел ПРОГНОЗ СКФО</caption></H3><p>";

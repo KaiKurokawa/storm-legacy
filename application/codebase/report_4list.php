@@ -120,7 +120,6 @@ header('Content-type: text/html; charset=utf-8');
 	include 'file_name_funct.php';
 	include 'report_rtf.php';
 	include 'mpdf/mpdf.php';
-	//include 'translit.php';
 
 
 
@@ -131,7 +130,6 @@ header('Content-type: text/html; charset=utf-8');
 
 	$c = count($area_post);
 	$log_reciver = "";
-	//$simbol = array('\r\n', '\r', '\n', '<br>', '<br />, <br />, <BR />');
 	$simbol = array('\r\n', '<br>', '<br />', '<br />', '<br />', '<br />', '<BR />');
 
 
@@ -195,7 +193,6 @@ text-align: center;'>";
 			$js_change_test6 = "Лавиноопасность" . $area_post[$i];
 			$js_change_test7 = "Пожароопасность" . $area_post[$i];
 			$js_change_test8 = "ЭВЗ" . $area_post[$i];
-			//<--------------------------------------------------------
 
 			echo "<tr><td colspan='2'><label><input type='checkbox' value ='1' onClick='" . $js_fnc . "(this)'/><b>ОТМЕТИТЬ всех </b></label></td></tr>";
 
@@ -210,7 +207,6 @@ text-align: center;'>";
 			do {
 				$comment = trim($result0['comment']);
 				$comment = strtolower($comment);
-				//	echo substr_count($comment,'|');
 				if (substr_count($comment, '|') !== 0) {
 					$id_chanche_arr = explode('|', $comment);
 					$id_chanche = $id_chanche_arr[1];
@@ -220,7 +216,6 @@ text-align: center;'>";
 					}
 
 
-					//echo $id_chanche;
 				} else {
 					$id_chanche = $comment;
 					if (substr_count($id_chanche, '*') !== 0) {
@@ -232,14 +227,10 @@ text-align: center;'>";
 
 
 				$grupa[$i] .= "<tr><td><label><input type='checkbox' name=" . $js_cont . " id=" . $id_chanche . $area_post[$i] . " value=" . $result0['id'] . ">" . str_replace($simbol, '', substr_replace($result0['name'], '', 200)) . " </td><td width='30%'><i> " . $comment . "</i></label>";
-				//$grupa[$i] .= "<tr><td><label><input type='checkbox' name=".$js_cont." value=".$result0['id'].">".str_replace($simbol, '', substr_replace($result0['name'],'',200))." </td><td width='30%'><i> ".$result0['comment']."</i></label>";
 
 
-
-				//		$grupa[$i] .= "<tr><td><label><input type='checkbox' name=".$js_cont." id=".$id_chanche.$area_post[$i]." value=".$result0['id'].">".str_replace($simbol, '', substr_replace($result0['name'],'',200))." </td><td width='30%'><i> ".$comment."</i></label>";
 
 			} while ($result0 = mysql_fetch_array($query0));
-			//$grupa[$i] .= "</td></tr></select>";
 			echo $grupa[$i];
 
 			echo "</table>";
@@ -291,7 +282,6 @@ text-align: center;'>";
 			}
 			$f_log = mysql_fetch_array($q_log);
 			$title = $f_log['title'];
-			/////////////////////////////////////////////////////////////////////////////////////////////
 			if ($f_log['signature_post'] == "Начальник Ростовского гидрометцентра") {
 				$selected1 = "selected='selected'";
 			}
@@ -310,7 +300,6 @@ text-align: center;'>";
 			if ($f_log['signature_post'] == "И.о. начальника учреждения") {
 				$selected6 = "selected='selected'";
 			}
-			/////////////////////////////////////////////////////////////////////////////////////////////
 			if ($f_log['editor_post'] == "Составил дежурный синоптик") {
 				$selected_editor_post1 = "selected='selected'";
 			}
@@ -326,7 +315,6 @@ text-align: center;'>";
 			if ($f_log['editor_post'] == " ") {
 				$selected_editor_post5 = "selected='selected'";
 			}
-			/////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 			$signature_name = $f_log['signature_name'];
@@ -366,25 +354,12 @@ text-align: center;'>";
 
 		echo "<p><H3>Заголовок оповещения(Спец.доклада):<br><textarea name='title' cols='80' rows='4'>$title</textarea></H3></p>";
 		$symb = array('<br>', '<br >', '<br />', '<br  />', '<BR />', '<BR  />');
-		//$text=nl2br($f['text'], false);
-		//$text=str_replace($symb, '', $text);
 
-
-		//echo $f['user'];
-
-
-		//$text=htmlspecialchars($text);
-		//$text=strip_tags($text);
-		//$title=str_replace("br", '', $title);
-		//$text=nl2br($text); 
 
 		$text = str_replace('line', "", $text);
 
 		echo "<p><H3>Текст оповещения:<br><textarea name='text' cols='80' rows='10' $disabled>" . $text . "</textarea></H3></p>";
-		//echo "<p><H3>Текст оповещения:<br><textarea name='text' wrap='hard' cols='80' rows='10' $disabled>".$text."</textarea></H3></p>";
-		//if ($disabled=="disabled") {
-		//echo "<input type='hidden' name='text' value=".$f['text']." />";
-		//}
+
 		echo "<p><H3>Должность ответственного: <br>";
 		echo "<select name='signature_post'>";
 		echo "<option $selected1>Начальник Ростовского гидрометцентра</option>";
@@ -404,7 +379,6 @@ text-align: center;'>";
 			if (isset($signature_name)) {
 				if ($signature_name == $f['name']) {
 					$selected_signature = "selected";
-					//$selected_signature="selected='selected'";
 				}
 			}
 			echo "<option $selected_signature>" . $f['name'] . "</option>";
@@ -429,10 +403,7 @@ text-align: center;'>";
 		} else {
 			echo "<H3>ФИО составителя:<br><textarea name='editor_name' cols='35' rows='1'></textarea></H3>";
 		}
-		//echo "<H3>ФИО составителя:<br><textarea name='editor_name' cols='35' rows='1'></textarea></H3>";
 		echo "<H3>Контактный телефон:"; //<textarea name='telephone' cols='35' rows='1'>253 69 77</textarea></H3><br>";
-
-		//////////////////////////////
 
 		$select = mysql_query("SELECT * FROM `phoneNumber`");
 		echo "<br><select name='telephone'>";
@@ -455,7 +426,6 @@ text-align: center;'>";
 		<input type="button" class="btn-style4" value="Редактировать список номеров"
 			onclick="window.open('edit_phone_number.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
 	<?php
-		/////////////////////////////
 
 
 		echo "<input type='hidden' name='id_report' value=" . $_POST['id_report'] . " />
@@ -577,7 +547,6 @@ text-align: center;'>";
 
 		$telephone = $_POST['telephone'];
 		$signature_name = $_POST['signature_name'];
-		//echo $signature_name;
 		$signature_post = $_POST['signature_post'];
 		$editor_post = $_POST['editor_post'];
 		$editor_name = $_POST['editor_name'];
@@ -618,7 +587,6 @@ text-align: center;'>";
 			$editor_name_pdf = mb_convert_encoding($editor_name_pdf, 'CP1251');
 
 
-			////////////////////////////
 			setlocale(LC_ALL, 'ru_RU.cp1251');
 			$rtf = new RTF_Template('RTF_Template/form1.rtf');
 
@@ -626,7 +594,6 @@ text-align: center;'>";
 
 
 			$login_user = $_SESSION['login'];
-			// 30062022 привелигерованные контакты и список рассылки
 			$contacts_person = '';
 			$contacts_list = '';
 			$contacts_aspd = '';
@@ -689,8 +656,6 @@ text-align: center;'>";
 				$mpdf = new mPDF('', 'A4', '', '', 20, 10, 20);
 
 
-				//echo '<br>'.$contacts_person_arr[$i].'<br>';
-
 
 				if ($contacts_person_arr[$i] != 'list') {
 					$rtf = new RTF_Template('RTF_Template/form1.rtf');
@@ -700,9 +665,6 @@ text-align: center;'>";
 					$log_reciver = $log_reciver . $result1['name'] . "; ";
 					$name = $result1['name'];
 					$id_contact = $contacts_person_arr[$i];
-					//if(stristr($result1['comment'], 'aspd|')==TRUE){
-					//	$rtf = new RTF_Template('RTF_Template/form1.rtf');
-					//}
 				}
 				if ($contacts_person_arr[$i] == 'list') {
 					$rtf = new RTF_Template('RTF_Template/form1_list.rtf');
@@ -732,9 +694,7 @@ text-align: center;'>";
 				$rtf->parse('number', mb_convert_encoding($number_rtf, 'CP1251'));
 				$rtf->parse('receiver', $receiver);
 
-				////////////////////////////////////////////////////////////////////
 				$text = str_replace($simbol, "\t\line\t", $text);
-				////////////////////////////////////////////////////////////////////
 
 				$rtf->parse('text', mb_convert_encoding($text, 'CP1251'));
 				$rtf->parse('title', mb_convert_encoding(str_replace($simbol, '\line', $title), 'CP1251'));
@@ -794,53 +754,10 @@ text-align: center;'>";
 				$symbol_number = array('/', ' ');
 				$number = str_replace($symbol_number, "-", $number);
 
-				/*
-
-
-		
-		if ($area_send=='RO'){
-		$rtf->out_f($dir.$area_send.'/'.$area_send.$aspd.$date_now_file.'_'.$number.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.$area_send.'/'.$area_send.$date_now_file.'_'.$number.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='UFO'){
-		$rtf->out_f($dir.'UFO/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'UFO/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='SKFO'){
-		$rtf->out_f($dir.'SKFO/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'SKFO/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='CHR'){
-		$filename=$rtf->out_f($dir.'CHR/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'CHR/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		$filename=$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf';
-		}
-		if ($area_send=='AZOV'){
-		$rtf->out_f($dir.'AZOV/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'AZOV/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='KBR'){
-		$rtf->out_f($dir.'KBR/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'KBR/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='RSO'){
-		$rtf->out_f($dir.'RSO/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'RSO/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='ING'){
-		$rtf->out_f($dir.'ING/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'ING/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		if ($area_send=='KALM'){
-		$rtf->out_f($dir.'KALM/'.$area_send.$aspd.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.rtf');
-		$mpdf->$output($dir.'KALM/'.$area_send.'_'.$number.'_'.$date_now_file.'_'.$contacts_person_arr[$i].'.pdf', 'F');
-		}
-		*/
 
 				$rtf->out_f($dir . $area_send . '/' . $area_send . $aspd . $date_now_file . '_' . $number . '_' . $contacts_person_arr[$i] . '.rtf');
 				$mpdf->$output($dir . $area_send . '/' . $area_send . '_' . $date_now_file . '_' . $number . '_' . $contacts_person_arr[$i] . '.pdf', 'F');
 				$filename = $area_send . $aspd . $date_now_file . '_' . $number . '_' . $contacts_person_arr[$i] . '.pdf';
-				//$filename=$area_send.$aspd.$date_now_file.'_'.$number.'_'.$contacts_person_arr[$i].'.rtf';
 
 				if ($area_send == 'info') {
 					$filename = $area_send . $aspd . $number . '_' . $date_now_file . '_' . $contacts_person_arr[$i] . '.pdf';
@@ -853,7 +770,6 @@ text-align: center;'>";
 					}
 				}
 
-				//echo "<br> filename ".$filename;
 				$report_log = "INSERT INTO  `report` (`id_signal`, `number_signal`, `date`, `id_contacts`, `file_name`, `user`) VALUES ('$id_report', '$number', '$date_now_file', '$id_contact', '$filename', '$login_user')";
 				mysql_query($report_log) or die("error: " . mysql_error());
 			}
@@ -875,7 +791,7 @@ text-align: center;'>";
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
 
-				////////////// Запись в report_log
+				// Запись в report_log
 				$search_report = mysql_query("SELECT * FROM report_log WHERE id_report='$id_report' AND `table`='informations'");
 				$myrow = mysql_fetch_array($search_report);
 				if (empty($myrow['id'])) {
@@ -889,7 +805,6 @@ text-align: center;'>";
 					mysql_query($result_log);
 				}
 
-				//////////////
 
 			} else {
 				$area_send = $area_send . '/';
@@ -908,7 +823,7 @@ text-align: center;'>";
 				$result_log = "INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
 				mysql_query($result_log);
 
-				////////////// Запись в report_log
+				// Запись в report_log
 				$search_report = mysql_query("SELECT * FROM report_log WHERE id_report='$id_report' AND `table`='warning_active'");
 				$myrow = mysql_fetch_array($search_report);
 				if (empty($myrow['id'])) {
@@ -919,7 +834,6 @@ text-align: center;'>";
 					$result = ("UPDATE `report_log` SET `date`='$data_log', `table`='warning_active', `id_report`='$id_report', `number`='$number_pdf', `title`='$title', `text`='$text', `signature_post`='$signature_post', `signature_name`='$signature_name', `editor_post`='$editor_post', `editor_name`='$editor_name', `telephone`='$telephone', `user`='$user' WHERE id_report='$id_report' AND `table`='warning_active'");
 					mysql_query($result);
 				}
-				//////////////
 
 			}
 		}

@@ -24,7 +24,6 @@ echo "<html><head><title>Удаление файлов</title><link rel=styleshe
 $dateFormat = 'Y-m-d H:i';
 include 'route.php';
 $area = $_POST['area'];
-//$area=$area."MOS/";
 
 if (isset($_POST['del_files'])) {
 	$count_files = count(glob($area . "*.{rtf,pdf}", GLOB_BRACE));
@@ -38,7 +37,6 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='' method=POST>
 	echo "<table align='center' style= 'width: 70%; align: left; color: white; font-size: 8pt; padding: 2px;'><br><H5>
 <caption>Список файлов $area</caption></H5><p>
 <tr><td style= 'background: SteelBlue; width: 60%; height: 10px;'>Имя файла</p></td><td style= 'background: SteelBlue; height: 10px;'>Дата создания/редактирования</td><td style= 'background: SteelBlue; height: 10px;'>Размер</td></tr>";
-	//echo $dir.$area;
 
 	echo "<tr><td colspan='3' style= 'background: #5D6D7E;'><label><input type='checkbox' checked='checked' onClick='selectall(this)'/><b>ОТМЕТИТЬ ВСЕ </b></label></td></tr>";
 
@@ -56,27 +54,12 @@ text-align: center; padding-left: 5%; padding-right: 5%;' action='' method=POST>
 						checked='checked' name='file[]' value='$file'>" . $file . "</td>
 						<td style= 'background: #5D6D7E; height: 10px;'><i> " . date($dateFormat, filemtime($fl)) . "</td>
 						<td style= 'background: #5D6D7E; height: 10px;'>" . $size_mb . " КБ</td></tr>";
-			//  $grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'><label><input type='checkbox' checked='checked' name='id[]' value=".$id.">".$file."</td><td style= 'background: #5D6D7E; height: 10px;'><i> ".date($dateFormat, filemtime($fl))."</td><td style= 'background: #5D6D7E; height: 10px;'>".$size_mb." КБ</td></tr>";
 
 		}
 	}
 
 
-	/*
-				foreach ($f as $file)
-                {
-						if(($file!=".") and ($file!="..")){
-						$id_array=explode("_", $file);
-						$id=end($id_array);
-						$id=explode(".",$id);
-						$id=$id[0];
-						$fl=$dir.$area.$file;
-						$size_mb=intval(filesize($fl)/1024);
-                        $grupa .= "<tr><td style= 'background: #5D6D7E; height: 10px;'>".$file."</td><td style= 'background: #5D6D7E; height: 10px;'><i> ".date('Y-m-d H:i', filemtime($fl))."</td><td style= 'background: #5D6D7E; height: 10px;'>".$size_mb." КБ</td></tr>";
 
-                }
-				}
-*/
 	$grupa .= "</td></tr></select>";
 	echo $grupa;
 	echo "</table>";

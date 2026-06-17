@@ -3,7 +3,6 @@ header('Cache-Control: no cache'); //no cache
 session_cache_limiter('private_no_expire'); // works
 session_start();
 if ((!isset($_SESSION['login'])) and (($_SESSION['access'] != "sea") or ($_SESSION['access'] != "oper"))) {
-	//if(!isset($_SESSION['login']) or ($_SESSION['access']=="regions") or ($_SESSION['access']=="sea") or ($_SESSION['access']=="envwaste")){
 	header("Location: index.php");
 }
 date_default_timezone_set('Europe/Moscow');
@@ -25,10 +24,6 @@ $date = date('Y-m-d H:i');
 include '../SEA/sea_dbconn.php';
 include '../route.php';
 
-//date_default_timezone_set("UTC");
-
-//$mail_list_ASPD="Копирование по сети";
-//$mail_list_ASPD="admin@rostugms.mecom.ru";
 $mail_list_ASPD = "k.tolstor@yandex.ru";
 
 
@@ -60,7 +55,6 @@ if (!empty($_POST['report'])) {
 <tr border-bottom: 1px solid white;><td bgcolor='#4C787E' width='20%'><b>Дата отправки</td><td border=0 bgcolor='#4C787E' colspan=2>$date_now</td></tr>
 
 <tr><td width='20%'><b>Итоговый текст</td><td border=0 colspan=2>$text_full</td></tr>";
-	////////////////////////////////////////////////////////////
 	$contacts_sql = mysql_query("SELECT * FROM  `sea_contacts`");
 
 	echo "<tr><td colspan=3 bgcolor='#B71C1C'><H2>Получатели</H2></td></tr>";
@@ -113,7 +107,6 @@ if (!empty($_POST['cancel'])) {
 <tr border-bottom: 1px solid white;><td bgcolor='#4C787E' width='20%'><b>Дата отправки</td><td border=0 bgcolor='#4C787E' colspan=2>$date_now</td></tr>
 
 <tr><td width='20%'><b>Итоговый текст</td><td border=0 colspan=2>$text_full</td></tr>";
-	////////////////////////////////////////////////////////////
 	$contacts_sql = mysql_query("SELECT * FROM  `sea_contacts`");
 
 	echo "<tr><td colspan=3 bgcolor='#B71C1C'><H2>Получатели</H2></td></tr>";
@@ -148,7 +141,6 @@ if (!empty($_POST['cancel'])) {
 
 
 if (!empty($_POST['mail_ack'])) {
-	//$mail_list[]="";
 	if (!empty($_POST['id_cancel'])) {
 		$id_report = $_POST['id_cancel'];
 	} else {
@@ -166,7 +158,6 @@ if (!empty($_POST['mail_ack'])) {
 </tr>";
 
 	$symbol = array('<br>', '<br />', '\r\n', '\r', '\n', '\n\r', '\LINE', '\line');
-	//echo $text_full;
 
 	$text_full = str_replace($symbol, '', $text_full);
 	$message = $text_full;
@@ -187,14 +178,7 @@ if (!empty($_POST['mail_ack'])) {
 	echo "<table align='center' style= 'width: 40%; align: center; background: #f5f5f5'><tr><td><a align=center class='btn-style4' href='../SEA/sea.php' style= 'float: center;'>Опасные явления</a></td><td>
 <form style= 'float: center;'><input type='button' class='btn-style4' value='Печать страницы' onClick='window.print()' style= 'float: center;'></form></td></tr></table>";
 
-	/*
-				$login_user=$_SESSION['login'];
-				$ip = $_SERVER['REMOTE_ADDR'];
-				$res_text="Под учетной записью ".$login_user." Отправлена рассылка Navtex ID:$id_report <br>. Текст: ".$text_full."
-				<br> По следующим почтовым адресам: ".$mail_log;
-				$result_log="INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('2222','$res_text', '$login_user', '$ip', '$data_log')";
-				mysql_query($result_log);
-*/
+
 }
 ?>
 

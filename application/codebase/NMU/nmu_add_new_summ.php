@@ -48,11 +48,10 @@ header('Content-type: text/html; charset=utf-8');
 	$date1 = date("d.m.Y", $time1);
 	$date_now_sql = date('Y-m-d');
 
-	//////// выбор номера НМУ
+	// выбор номера НМУ
 
 	if (empty($_POST['checkNumber']) and empty($_POST['run'])) {
 
-		//<H1>STEP 1</H1>
 		echo "	<br><br><p><H2 align=center>Выбор оповещения НМУ за сегодня</H2></p> <br>";
 
 
@@ -87,17 +86,13 @@ text-align: center;'><caption><tr><H3><td style= 'background: grey;'>Номер 
 <input type='submit' class='btn-style2' name='checkNumber' value='Далее'>
 		</form>";
 	}
-	////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 
 
-
-
-	//////////////////////////////////////////////////////////////////////////////////////////////////
 	if (!empty($_POST['numberNMU'])) {
 		$numberNMU = $_POST['numberNMU'];
 		echo "<form onsubmit='return checkForm(this)' action='' method=POST>";
-		/////////////////////////////////////////////////////////// Список контактов для формирования НМУ
+		// Список контактов для формирования НМУ
 
 		$query0 = mysql_query("SELECT * FROM `contacts` WHERE `comment` like 'nmu'");
 		$result0 = mysql_fetch_array($query0);
@@ -135,15 +130,10 @@ text-align: center;'>";
 		$query_table = mysql_query("SELECT * FROM `nmu2` WHERE `date` LIKE '$date_now_sql%' and `deleted`='0' and `number`='$numberNMU'");
 
 
-		//if(mysql_num_rows($query_table)>0){
-
 		echo "<br><table align=center style= '		
 width: 700px;
 font-size: 11px;'>
 <caption>Формирование отчетного НМУ</caption>";
-
-
-		//echo mysql_num_rows($query_table);
 
 		for ($y = 0; $y < mysql_num_rows($query_table); $y++) {
 
@@ -177,11 +167,6 @@ font-size: 11px;'>
 						$f_source_name = mysql_fetch_array($query_source);
 						$source_name = $f_source_name['name'];
 						$source_id = $f_source_name['id_nmu_source'];
-						//	echo $source_name."<br>";
-						//$table_string2= $cont_arr_cell[3]."||".$cont_arr_cell[2]."||".$source_id.";;".$table_string2;
-
-
-
 						$table_string_area = $area_name . "||" . $contact_name . "||" . $source_name . ";;" . $table_string_area;
 					}
 				}
@@ -190,8 +175,6 @@ font-size: 11px;'>
 			if ($f_result['status'] == "Уровень Источников") {
 
 				$cont_arr_srs = explode(";;", $f_result['contacts_id']);
-				//array_pop($cont_arr_srs);
-
 				for ($s = 0; $s < count($cont_arr_srs); $s++) {
 					$cont_arr_cell = explode("||", $cont_arr_srs[$s]);
 					$source_name = $cont_arr_cell[1];
@@ -205,11 +188,7 @@ font-size: 11px;'>
 				}
 			}
 
-
-			//}
-
 		}
-		//}
 
 
 		$table_string = explode(";;", $table_string_area);
@@ -222,7 +201,6 @@ font-size: 11px;'>
 				unset($table_string[$s]);
 				sort($table_string);
 			}
-			//echo $table_string[$s]."<br>";
 		}
 
 
@@ -230,9 +208,6 @@ font-size: 11px;'>
 
 		$table_string_source = explode(";;", $table_string_src);
 		$table_string_source = array_unique($table_string_source);
-		//sort($table_string_source);
-
-
 		for ($s = 0; $s < count($table_string_source); $s++) {
 			if ($table_string_source[$s] == "||||") {
 				unset($table_string_source[$s]);
@@ -242,27 +217,10 @@ font-size: 11px;'>
 				unset($table_string_source[$s]);
 				sort($table_string_source);
 			}
-			//echo $table_string_source[$s]."<br>";
 		}
 
 		$table_arr_string = $table_string_area . $table_string_src;
 
-		/*
-if(empty($table_string_area) and !empty($table_string_src)){
-$table_arr_string = $table_string_src;
-echo "2222222222";
-}
-if(!empty($table_string_area) and empty($table_string_src)){
-$table_arr_string = $table_string_area;
-echo "33333333";
-}
-*/
-		///////////////////////////////////////////////////////////
-		//echo "</table>";
-
-		////////////
-
-		//echo count(explode(";;",$table_arr_string));
 		echo "<tr><td colspan='4'>	<H3>Заголовок оповещения<br><textarea name='title' cols='90' rows='3'>Информация о неблагоприятных метеорологических условиях 
 (НМУ) для источников выбросов вредных (загрязняющих) веществ Ростовской области
 </textarea></H3></td></tr>";
@@ -300,7 +258,6 @@ echo "33333333";
 			if (isset($signature_name)) {
 				if ($signature_name == $f['name']) {
 					$selected_signature = "selected";
-					//$selected_signature="selected='selected'";
 				}
 			}
 			echo "<option $selected_signature>" . $f['name'] . "</option>";
@@ -322,7 +279,6 @@ echo "33333333";
 		echo "</select></td>";
 		echo "<H3><td><textarea name='editor_name' cols='35' rows='1' placeholder='ФИО'></textarea></H3></td></tr>";
 		echo "<tr><td colspan='2'><H3>Контактный телефон </td>";
-		//////////////////////////////
 		$select = mysql_query("SELECT * FROM `phoneNumber`");
 		echo "<td><select name='telephone'>";
 
@@ -345,7 +301,6 @@ echo "33333333";
 			onclick="window.open('../edit_phone_number.php','Редактировать список','width=400,height=600,location=no,status=0,titlebar=no,toolbar=0,left=0')">
 	<?php
 		echo "</td></tr>";
-		/////////////////////////////
 
 		echo "<input type='hidden' name='table_arr_string' value='$table_arr_string' />";
 		echo "<input type='hidden' name='number' value=" . $table_number . " />";
@@ -353,10 +308,6 @@ echo "33333333";
 </td></tr>
 </form></table>";
 	}
-
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 	if (!empty($_POST['run'])) {
 
@@ -389,10 +340,7 @@ echo "33333333";
 		} else {
 			$N = count($contacts);
 
-
 			$number_pdf = mb_convert_encoding($number, 'CP1251');
-
-
 
 			$login = $_SESSION['login'];
 
@@ -404,64 +352,36 @@ echo "33333333";
 				$editor_post = $editor_post . "\t \t";
 			}
 
-
 			$date_now_file = date('dmY');
 			$date = mb_convert_encoding($date_now, 'CP1251');
-
-
 
 			$signature_post_pdf = mb_convert_encoding($signature_post, 'CP1251');
 			$signature_name_pdf = mb_convert_encoding($signature_name, 'CP1251');
 
 			$simbol_2 = array('<br />');
-			// $simbol_2 = array('\r\n', '<br>', '<br />', '<br />', '<br />', '<br />', '<BR />');   
-
-
-			//$text_pdf0= htmlentities($text_pdf);
-			//echo $text_pdf0;
 
 			$editor_post_pdf = mb_convert_encoding($editor_post_pdf, 'CP1251');
 			$editor_name_pdf = mb_convert_encoding($editor_name_pdf, 'CP1251');
 
-			//  $text=str_replace($simbol, "\line\t", $text);
-			////////////////////////////
 			setlocale(LC_ALL, 'ru_RU.cp1251');
 
 			setlocale(LC_ALL, 'ru_RU.cp1251');
-
-
-
 
 			echo "<H3> Сформировано документы НМУ по $N получателям: </H3><br><br>";
 
-			///////////////////////////////////////////////////// DB insert
 			$login_user = $_SESSION['login'];
 			$result_insert = "INSERT INTO  `nmu` (date,  text, confirm, user, number, send, send_time, status, status_time) VALUES ('$date_now_db','$text', '$radio', '$login_user', '$number_rtf', '0', 'Empty', 'active', '$date_now_db')";
 			mysql_query($result_insert);
 			$id_last = mysql_insert_id($link_nmu);
-			//	echo "ID: ".$id_last;
-			///////////////////////////////////////////////////////
-
-
 
 			for ($i = 0; $i < $N; $i++) {
 
 				$query1 = mysql_query("SELECT * FROM  `contacts` where `id`=$contacts[$i]");
 				$result1 = mysql_fetch_array($query1);
-				//$query1 = mysql_query("SELECT * FROM  `nmu_contacts`");
-				//$result1 = mysql_fetch_array($query1);
-
-
-				//				$id_nmu_area=$result1['id_nmu_area'];
-
-				//				$id_nmu_area_array=explode(',', $id_nmu_area);
-
-				//		for($l=0; $l < count($id_nmu_area_array); $l++){
 
 				$mpdf = new mPDF('', 'A4', '', '', 20, 10, 20);
 				$result3 = mysql_query("SELECT * FROM nmu_area_new WHERE id_nmu_area='$id_nmu_area_array[$l]'");
 				$nmu_area = mysql_fetch_array($result3);
-
 
 				$title_pdf = mb_convert_encoding($title, 'CP1251');
 
@@ -471,8 +391,6 @@ echo "33333333";
 				$simbol0 = array('<br />', '<br>', '\LINE', '\line');
 				$receiver = $result1['name'];
 
-
-
 				str_replace($simbol0, ' ', $receiver);
 				$receiver = str_replace($simbol0, '\line', $receiver);
 				$receiver = mb_convert_encoding($receiver, 'CP1251');
@@ -480,15 +398,9 @@ echo "33333333";
 				$receiver_pdf = mb_convert_encoding($receiver, 'CP1251');
 				$receiver_pdf = str_replace($simbol0, '<br>', $receiver);
 
-
-
 				$log_reciver = $log_reciver . $result1['name'] . "; ";
 
-				////////////////////////////////////////////////////////////////////
 				$text_end = str_replace($simbol, "\t\line\t", $text_end);
-				////////////////////////////////////////////////////////////////////
-
-
 
 				$str_array = array('\r\n', '\n\r', '\r', '\n', '<br>');
 				$name = $nmu_area['name'];
@@ -497,15 +409,12 @@ echo "33333333";
 				$name = mb_convert_encoding($name, 'CP1251');
 				$name = str_replace($str_array, "\r\n", $name);
 				$pos = strpos($name, "\r\n");
-				//		echo $pos;
-				//		$name=file_name_funct($name);
 
 				$name = substr($name, $pos);
 				$name = trim($name);
 
 				$symbol = array('/', '|', '\\');
 				$number = str_replace($symbol, "-", $number);
-
 
 				if (!file_exists($dir . 'NMU/' . date('Y'))) {
 					mkdir($dir . 'NMU/' . date('Y'));
@@ -522,25 +431,19 @@ echo "33333333";
 
 				$id_nmu_contacts = $result1['id'];
 
-				//include '../NMU/nmu_report_PDF.php';
 				include '../NMU/nmu_report_PDF_new_total.php';
 				$output = "Output";
 
 				$mpdf->$output($dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/nmu_daily_' . $id_nmu_contacts . "_" . $number . "_" . date('Y-m-d') . "_" . $name_for_echo . '.pdf', 'F');
 
 				echo ' сформирован файл: ' . $dir . 'NMU/' . date('Y') . '/' . date('m') . '/' . date('d') . '/' . $number . '/nmu_daily_' . $id_nmu_contacts . "_" . $id_nmu_area_array[$l] . "_" . date('Y-m-d') . "_" . $name_for_echo . '.pdf <br><br>';
-				//}
-				//}
 
 			}
-			//$login_user=$_SESSION['login'];	 
-			//	$result_insert="INSERT INTO  `nmu` (date,  text, confirm, user, number, send, send_time, status, status_time) VALUES ('$date_now_db','$text_end', '$radio', '$login_user', '$number_rtf', '0', 'Empty', 'active', '$date_now_db')";
-			//	mysql_query($result_insert);
 
 			echo (" <br><br><a class='btn-style2' href='../NMU/nmu2.php'>Раздел НМУ</a>");
 
 
-			////////////// Запись в report_log
+			// Запись в report_log
 			$login_user = $_SESSION['login'];
 			$ip = $_SERVER['REMOTE_ADDR'];
 			$data_log = date('Y-m-d H:i:s');
@@ -585,10 +488,7 @@ echo "33333333";
 				document.getElementById('err_release').innerHTML = 'Не заполнено полне "Исходящий номер"';
 
 				window.scrollTo(0, 0);
-				//window.alert("Некорректно заполнено поле: Номер выпуска");
 				number.focus();
-				//	 document.getElementById("input").focus();
-
 				return false;
 			};
 			return true;

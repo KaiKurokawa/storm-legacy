@@ -126,7 +126,7 @@ if (!empty($_POST['edit']) and !empty($_POST['id_edit'])) {
 <input type='hidden' name='number_old' value=" . $f[number] . " />
 <input type='hidden' name='user' value=$f[user] />
 <input type='submit' class='btn-style2' name='updatepost' value='Сохранить'></form>";
-		//echo $q[text];
+
 	}
 }
 if (!empty($_POST['updatepost'])) {
@@ -136,7 +136,6 @@ if (!empty($_POST['updatepost'])) {
 	$date = $_POST['date'];
 	$user = $_POST['user'];
 	$text_old = $_POST['text_old'];
-	//	echo $text_old;
 	$text = $_POST['text'];
 	$number = $_POST['number'];
 	$number_old = $_POST['number_old'];
@@ -148,8 +147,6 @@ if (!empty($_POST['updatepost'])) {
 	$result = ("UPDATE `informations` SET `date`='$date', `text`='$text', `type`='$type', `number`='$number' WHERE `id` ='$id'");
 	mysql_query($result);
 
-	//$res_text=$result."_";
-	//$res_text = mysql_real_escape_string($res_text);
 	$res_text = "Изменена запись Донесения ID= " . $id . ". <br>Старый номер донесения: " . $number_old . ". <br>Новый номер донесения: " . $number . ".  <br>Старый текст донесения: " . $text_old . ". <br>Новый текст Донесения: " . $text;
 	$ip = $_SERVER['REMOTE_ADDR'];
 	$result_log = "INSERT INTO  `log` ( id_warning, text, user, ip, data) VALUES ('$id',  '$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
@@ -160,8 +157,6 @@ if (!empty($_POST['updatepost'])) {
 	$number_old = str_replace($symbol, "-", $number_old);
 	$number = mb_strtoupper($number);
 	$number_old = mb_strtoupper($number_old);
-	//echo $dir.'MOS/'.$number_old;
-	//echo "<br>".$dir.'MOS/'.$number;
 	if (file_exists($dir . $user . '/DONESENIE/' . $number_old)) {
 		if ($number != $number_old) {
 			rename($dir . $user . '/DONESENIE/' . $number_old, $dir . $user . '/DONESENIE/' . $number);
@@ -177,8 +172,6 @@ if (!empty($_POST['updatepost'])) {
 }
 
 if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
-
 	$id = $_POST['id_edit'];
 	$user = $_POST['user'];
 
@@ -208,7 +201,6 @@ if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 }
 
 if (!empty($_POST['drop']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 	$user = $_POST['user'];
 	$id = $_POST['id_edit'];
 	$q = mysql_query("SELECT * FROM  `informations` WHERE `id`= '$id'");

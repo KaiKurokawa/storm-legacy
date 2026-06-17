@@ -17,7 +17,6 @@ include '../route.php';
 $date_now = date('Y-m-d');
 
 if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 
 	$id = $_POST['id_edit'];
 
@@ -49,7 +48,6 @@ if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 }
 
 if (!empty($_POST['drop']) and !empty($_POST['id_edit'])) {
-	//$xml = simplexml_load_file('warning.xml');
 
 	$id = $_POST['id_edit'];
 	$q = mysql_query("SELECT * FROM  `nmu` WHERE `id`= '$id'");

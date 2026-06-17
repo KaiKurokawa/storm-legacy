@@ -26,7 +26,6 @@ echo "<html><head><title>Отправка email</title><link rel=stylesheet href
 $date = date('Y-m-d H:i');
 include '../route.php';
 include '../dbconn.php';
-//date_default_timezone_set("UTC");
 
 
 $dateFormat = "Y-m-d H:i";
