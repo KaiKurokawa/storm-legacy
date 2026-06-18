@@ -13,14 +13,14 @@ header('Content-type: text/html; charset=utf-8');
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
 
-	<link rel="stylesheet" href="../NMU/nmu_style.css" type="text/css">
+	<link rel="stylesheet" href="../assets/styles/nmu_style.css" type="text/css">
 </head>
 
 <body style="font-family:Tahoma;">
 
 	<div id="navigation" align="center" style=" background-color:#206080;">
 
-		<img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0" align="center">
+		<img alt="" src="./assets/images/logo_ugms.png" height="70px" width="70px" border="0" align="center">
 		<br>
 		<H3>
 			<p align="center" style="color:#FFF" ;>Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>
@@ -95,7 +95,7 @@ header('Content-type: text/html; charset=utf-8');
 			$f = mysql_fetch_array($q);
 
 			if ($f['public'] == '1') {
-				$bgcolor = "background='./images/online2.png'";
+				$bgcolor = "background='./assets/images/online2.png'";
 			}
 			if ($f['public'] == '0') {
 				$bgcolor = "bgcolor=#d6d6c2";
@@ -125,10 +125,10 @@ header('Content-type: text/html; charset=utf-8');
 				  </td>";
 			echo "\n";
 			if ($f['public'] == '1') {
-				echo "<td><img alt='' src='./images/online.png' height='40px' width='40px' align='center'><br>Опубликовано</td></tr>";
+				echo "<td><img alt='' src='./assets/images/online.png' height='40px' width='40px' align='center'><br>Опубликовано</td></tr>";
 			}
 			if ($f['public'] == '0') {
-				echo "<td><img alt='' src='./images/offline.png' height='40px' width='40px' align='center'><br>Не опубликовано</td></tr>";
+				echo "<td><img alt='' src='./assets/images/offline.png' height='40px' width='40px' align='center'><br>Не опубликовано</td></tr>";
 			}
 
 

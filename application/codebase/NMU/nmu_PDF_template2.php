@@ -1,7 +1,7 @@
 <?php
 $html = '
 <table width="100%" height="600">
-<tbody><tr><td align="center" colspan="3"><img src="../mpdf/logo.jpg" width="54" height="54"><br>
+<tbody><tr><td align="center" colspan="3"><img src="../libraries/mpdf/logo.jpg" width="54" height="54"><br>
 <p style= "font-size: 10px;">����������� </p>
 <p style= "font-size: 12px;">����������� ��������������� ��������� ����������<br>
 <b>�������-���������� ���������� �� ����������������� � ����������� ���������� ������</b></p>

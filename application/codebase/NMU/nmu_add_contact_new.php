@@ -5,8 +5,8 @@ if (!isset($_SESSION['login'])) {
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=nmu_style.css');
-echo "<html><head><title>Добавление нового контакта для оповещений</title><link rel=stylesheet href=nmu_style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/nmu_style.css');
+echo "<html><head><title>Добавление нового контакта для оповещений</title><link rel=stylesheet href=../assets/styles/nmu_style.css></head></html>";
 include '../dbconn.php';
 
 if (empty($_POST['add_contact']) and empty($_POST['edit']) and empty($_POST['edit_contact'])) {

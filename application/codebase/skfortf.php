@@ -6,7 +6,7 @@ if ($x == 1) {
 	$xml = simplexml_load_file($dir_public . 'skfo.xml');
 }
 $xml_table = simplexml_load_file('xml/table-skfo.xml');
-require_once './lib/PHPRtfLite.php';
+require_once './libraries/rtf_lite/PHPRtfLite.php';
 
 // registers PHPRtfLite autoloader (spl)
 PHPRtfLite::registerAutoloader();
@@ -28,7 +28,7 @@ $Font8 = new PHPRtfLite_Font(8);
 $sect = $rtf->addSection();
 
 
-$sect->addImage('./img/logo.png', $parGreyCenter, 1.6);
+$sect->addImage('./assets/images/logo.png', $parGreyCenter, 1.6);
 
 // write text
 $sect->writeText('<br> Росгидромет <br>', $Font12);
@@ -87,89 +87,89 @@ $table->writeToCell(2, 1, $xml->map->title, $Font11, $FormaC);
 $table->mergeCellRange(3, 1, 3, 5);
 $table->writeToCell(3, 1, '      Условные обозначения:', $Font11, $Form0);
 
-$table->addImageToCell(4, 1, './img/light_precipitation.png');
+$table->addImageToCell(4, 1, './resources/images/weather_symbols/light_precipitation.png');
 $cell  =  $table->getCell(4, 2);
 $table->writeToCell(4, 2, ' - небольшие осадки', $Font9, $Form0);
-$table->addImageToCell(5, 1, './img/moderate_precipitation.png');
+$table->addImageToCell(5, 1, './resources/images/weather_symbols/moderate_precipitation.png');
 $cell  =  $table->getCell(5, 2);
 $table->writeToCell(5, 2, ' - умеренные осадки', $Font9, $Form0);
-$table->addImageToCell(6, 1, './img/heavy_precipitation.png');
+$table->addImageToCell(6, 1, './resources/images/weather_symbols/heavy_precipitation.png');
 $cell  =  $table->getCell(6, 2);
 $table->writeToCell(6, 2, ' - сильные осадки',  $Font9, $Form0);
-$table->addImageToCell(7, 1, './img/heavyOY_precipitation.png');
+$table->addImageToCell(7, 1, './resources/images/weather_symbols/heavyOY_precipitation.png');
 $cell  =  $table->getCell(7, 2);
 $table->writeToCell(7, 2, ' - осадки категории ОЯ',  $Font9, $Form0);
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(8, 1, './img/wind.png');
+	$table->addImageToCell(8, 1, './resources/images/weather_symbols/wind.png');
 	$cell  =  $table->getCell(8, 2);
 	$table->writeToCell(8, 2, ' - скорость ветра 25 м/с и более',  $Font9, $Form0);
 }
 
-$table->addImageToCell(4, 3, './img/temp_day.png');
+$table->addImageToCell(4, 3, './resources/images/weather_symbols/temp_day.png');
 $cell  =  $table->getCell(4, 4);
 $table->writeToCell(4, 4, ' - температура воздуха днём', $Font9, $Form0);
 
-$table->addImageToCell(5, 3, './img/temp_night.png');
+$table->addImageToCell(5, 3, './resources/images/weather_symbols/temp_night.png');
 $cell  =  $table->getCell(5, 4);
 $table->writeToCell(5, 4, ' - температура воздуха ночью', $Font9, $Form0);
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(6, 3, './img/rainsnow.png');
+	$table->addImageToCell(6, 3, './resources/images/weather_symbols/rainsnow.png');
 	$cell  =  $table->getCell(6, 4);
 	$table->writeToCell(6, 4, ' - дождь (снег)',  $Font9, $Form0);
 } else {
-	$table->addImageToCell(6, 3, './img/rain_powerrain.png');
+	$table->addImageToCell(6, 3, './resources/images/weather_symbols/rain_powerrain.png');
 	$cell  =  $table->getCell(6, 4);
 	$table->writeToCell(6, 4, ' - дождь (сильный дождь)',  $Font9, $Form0);
 }
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(7, 3, './img/hrain.png');
+	$table->addImageToCell(7, 3, './resources/images/weather_symbols/hrain.png');
 	$cell  =  $table->getCell(7, 4);
 	$table->writeToCell(7, 4, ' - сильный дождь (сильный снег)',  $Font9, $Form0);
 }
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(8, 3, './img/rainwatersnow.png');
+	$table->addImageToCell(8, 3, './resources/images/weather_symbols/rainwatersnow.png');
 	$cell  =  $table->getCell(8, 4);
 	$table->writeToCell(8, 4, ' - дождь с мокрым снегом',  $Font9, $Form0);
 } else {
-	$table->addImageToCell(7, 3, './img/grade.png');
+	$table->addImageToCell(7, 3, './resources/images/weather_symbols/grade.png');
 	$cell  =  $table->getCell(7, 4);
 	$table->writeToCell(7, 4, ' - град',  $Font9, $Form0);
 }
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(4, 5, './img/gololed.png');
+	$table->addImageToCell(4, 5, './resources/images/weather_symbols/gololed.png');
 	$cell  =  $table->getCell(4, 6);
 	$table->writeToCell(4, 6, ' - гололёд', $Font9, $Form0);
 } else {
-	$table->addImageToCell(4, 5, './img/wind.png');
+	$table->addImageToCell(4, 5, './resources/images/weather_symbols/wind.png');
 	$cell  =  $table->getCell(4, 6);
 	$table->writeToCell(4, 6, ' - скорость ветра 25 м/с и более', $Font9, $Form0);
 }
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(5, 5, './img/metel.png');
+	$table->addImageToCell(5, 5, './resources/images/weather_symbols/metel.png');
 	$cell  =  $table->getCell(5, 6);
 	$table->writeToCell(5, 6, ' - метель',  $Font9, $Form0);
 } else {
-	$table->addImageToCell(5, 5, './img/duststorm.png');
+	$table->addImageToCell(5, 5, './resources/images/weather_symbols/duststorm.png');
 	$cell  =  $table->getCell(5, 6);
 	$table->writeToCell(5, 6, ' - пыльная буря',  $Font9, $Form0);
 }
 
-$table->addImageToCell(6, 5, './img/smogue.png');
+$table->addImageToCell(6, 5, './resources/images/weather_symbols/smogue.png');
 $cell  =  $table->getCell(6, 6);
 $table->writeToCell(6, 6, ' - туман', $Font9, $Form0);
 
-$table->addImageToCell(7, 5, './img/light.png');
+$table->addImageToCell(7, 5, './resources/images/weather_symbols/light.png');
 $cell  =  $table->getCell(7, 6);
 $table->writeToCell(7, 6, ' - гроза', $Font9, $Form0);
 
 if ($mapLegend == "winter") {
-	$table->addImageToCell(8, 5, './img/hrainwatersnow.png');
+	$table->addImageToCell(8, 5, './resources/images/weather_symbols/hrainwatersnow.png');
 	$cell  =  $table->getCell(8, 6);
 	$table->writeToCell(8, 6, ' - сильный дождь с мокрым снегом', $Font9, $Form0);
 }

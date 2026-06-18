@@ -14,7 +14,7 @@ header('Content-type: text/html; charset=utf-8');
 	<title>Формирование оповещения</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="style.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/style.css" type="text/css">
 </head>
 
 <body style="font-family:Tahoma;">
@@ -39,7 +39,7 @@ header('Content-type: text/html; charset=utf-8');
 	include 'route.php';
 	include 'file_name_funct.php';
 	include 'report_rtf.php';
-	include 'mpdf/mpdf.php';
+	include 'libraries/mpdf/mpdf.php';
 	$id_report = $_POST['id_report'];
 
 
@@ -341,7 +341,7 @@ function hideFields(hide){
 		} else {
 			$N = count($contacts);
 
-			$rtf_mos = new RTF_Template('RTF_Template/Doc1.rtf');
+			$rtf_mos = new RTF_Template('./resources/templates/rtf/doc1.rtf');
 			$text = mb_strtoupper($text, "UTF-8");
 			$text = str_replace($simbol, '\line', $text);
 			$title = mb_strtoupper($title, "UTF-8");

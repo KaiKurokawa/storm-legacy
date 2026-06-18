@@ -14,11 +14,11 @@ header('Content-type: text/html; charset=utf-8');
 	<title>Формирование оповещения</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="style.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/style.css" type="text/css">
 
 
 
-	<script src="jquery.min.js" type="text/javascript"></script>
+	<script src="./assets/scripts/jquery.min.js" type="text/javascript"></script>
 
 
 
@@ -119,7 +119,7 @@ header('Content-type: text/html; charset=utf-8');
 	include 'route.php';
 	include 'file_name_funct.php';
 	include 'report_rtf.php';
-	include 'mpdf/mpdf.php';
+	include 'libraries/mpdf/mpdf.php';
 
 
 
@@ -588,7 +588,7 @@ text-align: center;'>";
 
 
 			setlocale(LC_ALL, 'ru_RU.cp1251');
-			$rtf = new RTF_Template('RTF_Template/form1.rtf');
+			$rtf = new RTF_Template('./resources/templates/rtf/form1.rtf');
 
 
 
@@ -658,7 +658,7 @@ text-align: center;'>";
 
 
 				if ($contacts_person_arr[$i] != 'list') {
-					$rtf = new RTF_Template('RTF_Template/form1.rtf');
+					$rtf = new RTF_Template('./resources/templates/rtf/form1.rtf');
 					$query1 = mysql_query("SELECT * FROM  `contacts` where `id`=$contacts_person_arr[$i]");
 					$result1 = mysql_fetch_array($query1);
 					$receiver = $result1['name'];
@@ -667,7 +667,7 @@ text-align: center;'>";
 					$id_contact = $contacts_person_arr[$i];
 				}
 				if ($contacts_person_arr[$i] == 'list') {
-					$rtf = new RTF_Template('RTF_Template/form1_list.rtf');
+					$rtf = new RTF_Template('./resources/templates/rtf/form1_list.rtf');
 					$receiver = 'По списку рассылки';
 					$log_reciver = 'По списку рассылки';
 					$name = 'По списку рассылки';

@@ -5,8 +5,8 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style2.css');
-echo "<html><head><title>Удаление НМУ</title><link rel=stylesheet href=../NMU/nmu_style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/style2.css');
+echo "<html><head><title>Удаление НМУ</title><link rel=stylesheet href=../assets/styles/nmu_style.css></head></html>";
 ?>
 
 

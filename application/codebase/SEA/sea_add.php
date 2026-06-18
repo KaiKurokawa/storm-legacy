@@ -13,11 +13,11 @@ header('Content-type: text/html; charset=utf-8');
 	<title>Формирование оповещения</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="nmu_style.css" type="text/css">
+	<link rel="stylesheet" href="../assets/styles/nmu_style.css" type="text/css">
 
 
 
-	<script src="jquery.min.js" type="text/javascript"></script>
+	<script src="../assets/scripts/jquery.min.js" type="text/javascript"></script>
 
 
 
@@ -31,7 +31,7 @@ header('Content-type: text/html; charset=utf-8');
 	date_default_timezone_set("UTC");
 	include '../SEA/sea_dbconn.php';
 	include '../route.php';
-	include '../mpdf/mpdf.php';
+	include '../libraries/mpdf/mpdf.php';
 
 
 	$simbol = array('\r\n', '<br>', '<br />', '<br />', '<br />', '<br />', '<BR />');

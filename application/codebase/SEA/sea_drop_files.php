@@ -22,7 +22,7 @@ if (isset($_POST['filenameMos'])) {
 	header("Content-Type: application/x-force-download; name=\"" . $file_nameMos . "\"");
 	readfile($file_nameMos);
 }
-echo "<html><head><title>Удаление файлов</title><link rel=stylesheet href=../style.css></head></html>";
+echo "<html><head><title>Удаление файлов</title><link rel=stylesheet href=../assets/styles/style.css></head></html>";
 ?>
 
 

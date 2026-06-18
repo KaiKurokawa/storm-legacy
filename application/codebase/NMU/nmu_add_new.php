@@ -9,8 +9,8 @@ if (!isset($_SESSION['login'])) {
 
 date_default_timezone_set('Etc/GMT-3');
 
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../NMU/nmu_style.css');
-echo "<html><head><title>Добавление НМУ</title><link rel=stylesheet href=../NMU/nmu_style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/nmu_style.css');
+echo "<html><head><title>Добавление НМУ</title><link rel=stylesheet href=../assets/styles/nmu_style.css></head></html>";
 ?>
 
 
@@ -18,7 +18,7 @@ echo "<html><head><title>Добавление НМУ</title><link rel=stylesheet
 <?php
 include '../NMU/nmu_dbconn.php';
 include '../report_rtf.php';
-include '../mpdf/mpdf.php';
+include '../libraries/mpdf/mpdf.php';
 include '../route.php';
 
 $simbol = array('\r\n', '<br>', '<br />', '<br />', '<br />', '<br />', '<BR />');

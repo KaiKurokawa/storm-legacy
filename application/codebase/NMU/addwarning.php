@@ -7,8 +7,8 @@ if (!isset($_SESSION['login'])) {
 
 date_default_timezone_set('Etc/GMT-3');
 
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style2.css');
-echo "<html><head><title>Добавление ОЯ</title><link rel=stylesheet href=style2.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/style2.css');
+echo "<html><head><title>Добавление ОЯ</title><link rel=stylesheet href=../assets/styles/style2.css></head></html>";
 ?>
 
 

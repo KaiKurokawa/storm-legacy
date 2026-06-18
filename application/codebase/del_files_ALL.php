@@ -9,7 +9,7 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 date_default_timezone_set("UTC");
 header('Content-type: text/html; charset=utf-8');
 
-echo "<html><head><title>Удаление файлов</title><link rel=stylesheet href=style.css></head></html>";
+echo "<html><head><title>Удаление файлов</title><link rel=stylesheet href=./assets/styles/style.css></head></html>";
 ?>
 
 <script language="JavaScript" type="text/JavaScript">

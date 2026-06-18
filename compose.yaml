@@ -32,7 +32,8 @@ services:
       - --collation-server=utf8mb4_unicode_ci
 
     volumes:
-      - ./database/data/runtime:/var/lib/mysql
+      - database_runtime:/var/lib/mysql
+
       - ./database/initialization/artifacts:/docker-entrypoint-initdb.d
 
     networks:
@@ -168,7 +169,7 @@ services:
 
       # Внутренние пути передаваемые в PHP-окружение, обязателен закрывающий слеш (/)
       RUNTIME_PATH: /var/www/html/xml/
-      ARTIFACTS_PATH: /var/www/html/data/artifacts/
+      ARTIFACTS_PATH: /var/www/html/artifacts/
 
       # Этот путь исторически используется только для отображения в интерфесе
       TIPS_ARTIFACTS_PATH: \\10.168.10.57\meteo-documents\
@@ -182,7 +183,7 @@ services:
       - ./application/data/runtime:/var/www/html/xml
 
       # Архив документов созданных в приложении Шторм
-      - ${PATH_ARTIFACTS}:/var/www/html/data/artifacts
+      - ${PATH_ARTIFACTS}:/var/www/html/artifacts
 
     ports:
       - "3310:80"
@@ -356,3 +357,17 @@ networks:
 
   internal:
     driver: bridge
+
+
+# -------------------------------------------------------------------------
+# Хранилища данных (Volumes)
+# -------------------------------------------------------------------------
+# Именованные тома используются для сохранения состояния между перезапусками
+# контейнеров и обновлениями образов.
+
+volumes:
+
+  # Постоянное хранилище данных MariaDB.
+  # Содержит системные файлы БД, таблицы и индексы.
+  # Должен сохраняться при пересборке и обновлении контейнеров.
+  database_runtime:

@@ -7,8 +7,8 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set('Europe/Moscow');
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-echo "<html><head><title>Отправка email</title><link rel=stylesheet href=style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=./assets/styles/style.css');
+echo "<html><head><title>Отправка email</title><link rel=stylesheet href=./assets/styles/style.css></head></html>";
 ?>
 
 <script language="JavaScript" type="text/JavaScript">
@@ -442,7 +442,7 @@ if (!empty($_POST['mail_send'])) {
 	$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 	$html = $html . '</tbody></table>';
 	$output = "Output";
-	include 'mpdf/mpdf.php';
+	include 'libraries/mpdf/mpdf.php';
 	$mpdf = new mPDF('', 'A4', '', '', 20, 10, 20);
 	include  'report_PDF_mail_report.php';
 

@@ -14,7 +14,7 @@ header('Content-type: text/html; charset=utf-8');
 	<title>Формирование оповещения</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="style.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/style.css" type="text/css">
 </head>
 
 <body style="font-family:Tahoma;">
@@ -365,7 +365,7 @@ function hideFields(hide){
 
 
 			setlocale(LC_ALL, 'ru_RU.cp1251');
-			$rtf_mos = new RTF_Template('RTF_Template/Doc1.rtf');
+			$rtf_mos = new RTF_Template('./resources/templates/rtf/doc1.rtf');
 
 			$q = mysql_query("SELECT * FROM  `warning_active` WHERE `id`=$id_report");
 			$f = mysql_fetch_array($q);

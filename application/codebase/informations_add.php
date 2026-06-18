@@ -7,8 +7,8 @@ if (!isset($_SESSION['login'])) {
 
 date_default_timezone_set("UTC");
 
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style2.css');
-echo "<html><head><title>Донесение</title><link rel=stylesheet href=style2.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=./assets/styles/style2.css');
+echo "<html><head><title>Донесение</title><link rel=stylesheet href=./assets/styles/style2.css></head></html>";
 ?>
 
 

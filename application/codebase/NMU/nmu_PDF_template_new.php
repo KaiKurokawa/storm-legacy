@@ -2,7 +2,7 @@
 
 $html = '
 <table width="100%" height="600">
-<tbody><tr><td align="center" width="40,8%"><img src="../mpdf/logo.jpg" width="54" height="54"><br><br>
+<tbody><tr><td align="center" width="40,8%"><img src="../libraries/mpdf/logo.jpg" width="54" height="54"><br><br>
 <p style= "font-size: 10px;">����������� </p>
 <p style= "font-size: 12px;">����������� ��������������� <br>
 ��������� ����������<br>

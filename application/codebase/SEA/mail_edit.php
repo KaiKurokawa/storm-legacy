@@ -6,8 +6,8 @@ if ((!isset($_SESSION['login'])) and (($_SESSION['access'] != "sea") or ($_SESSI
 	header("Location: index.php");
 }
 date_default_timezone_set('Europe/Moscow');
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../SEA/nmu_style.css');
-echo "<html><head><title>Отправка email</title><link rel=stylesheet href=../SEA/nmu_style.css type=text/css>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/nmu_style.css');
+echo "<html><head><title>Отправка email</title><link rel=stylesheet href=../assets/styles/nmu_style.css type=text/css>";
 ?>
 
 <script language="JavaScript" type="text/JavaScript">

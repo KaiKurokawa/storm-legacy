@@ -45,7 +45,7 @@ header('Content-type: text/html; charset=utf-8');
 
   <div class="block1" align="center" style="background-color:#206080;">
 
-    <img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0" align="center">
+    <img alt="" src="./assets/images/logo_ugms.png" height="70px" width="70px" border="0" align="center">
     <br>
     <H3>
       <p style="color:#FFF" ;>Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>

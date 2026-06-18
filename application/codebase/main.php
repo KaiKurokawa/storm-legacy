@@ -12,7 +12,7 @@ header('Content-type: text/html; charset=utf-8');
 	<title>СК УГМС Отчет ЮФО</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="style.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/style.css" type="text/css">
 </head>
 
 <body style="font-family:Tahoma;">
@@ -20,7 +20,7 @@ header('Content-type: text/html; charset=utf-8');
 
 	<div id="navigation" align="center" style=" background-color:#206080;">
 
-		<img alt="" src="./ugms/ugms.png" height="70px" width="70px" border="0" align="center">
+		<img alt="" src="./assets/images/logo_ugms.png" height="70px" width="70px" border="0" align="center">
 		<br>
 		<H3>
 			<p align="center" style="color:#FFF" ;>Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</p>

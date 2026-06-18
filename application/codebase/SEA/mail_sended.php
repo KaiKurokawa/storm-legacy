@@ -6,8 +6,8 @@ if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	header("Location: /index.php");
 	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-echo "<html><head><title>Отправка email</title><link rel=stylesheet href=style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/style.css');
+echo "<html><head><title>Отправка email</title><link rel=stylesheet href=../assets/styles/style.css></head></html>";
 ?>
 
 

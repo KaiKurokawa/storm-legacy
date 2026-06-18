@@ -14,12 +14,9 @@ header("Content-Type: text/html; charset=utf-8");
 	<meta charset="windows-1251>
 <link rel=" stylesheet" href="style1.css">
 
-	<link rel="stylesheet" href="./ugms/bootstrap.min.css" type="text/css">
-	<link rel="stylesheet" href="./ugms/style.css" type="text/css">
-	<link rel="stylesheet" href="./ugms/page.css">
-
-
-
+	<link rel="stylesheet" href="./assets/styles/ugms_bootstrap.min.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/ugms_style.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/ugms_page.css">
 
 </head>
 
@@ -28,10 +25,10 @@ header("Content-Type: text/html; charset=utf-8");
 
 	<div id="header" style="min-width: 550px; background-color:#206080;">
 		<div id="deplogo">
-			<img alt="" src="./ugms/ugms.png" height="84px" width="86px" border="0">
+			<img alt="" src="./assets/images/logo_ugms.png" height="84px" width="86px" border="0">
 		</div>
 		<div id="deptitle">Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</div>
-		<div id="map"><img alt="" src="./ugms/little_bl.gif" border="0"></div>
+		<div id="map"><img alt="" src="./assets/images/little_bl.gif" border="0"></div>
 		<div id="headerclean"></div>
 	</div>
 	<div id="menu" style="min-width: 550px; ">

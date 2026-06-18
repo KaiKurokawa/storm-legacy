@@ -14,11 +14,11 @@ header('Content-type: text/html; charset=utf-8');
 	<title>Формирование оповещения</title>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 	<meta charset="utf-8">
-	<link rel="stylesheet" href="nmu_style.css" type="text/css">
+	<link rel="stylesheet" href="../assets/styles/nmu_style.css" type="text/css">
 
 
 
-	<script src="jquery.min.js" type="text/javascript"></script>
+	<script src="../assets/scripts/jquery.min.js" type="text/javascript"></script>
 
 
 
@@ -33,7 +33,7 @@ header('Content-type: text/html; charset=utf-8');
 	include '../NMU/nmu_dbconn.php';
 	include '../route.php';
 	include '../report_rtf.php';
-	include '../mpdf/mpdf.php';
+	include '../libraries/mpdf/mpdf.php';
 
 
 	$simbol = array('\r\n', '<br>', '<br />', '<br />', '<br />', '<br />', '<BR />');
@@ -294,7 +294,7 @@ text-align: center;'>";
 					$id_nmu_area_array = explode(',', $id_nmu_area);
 
 					for ($l = 0; $l < count($id_nmu_area_array); $l++) {
-						$rtf = new RTF_Template('../RTF_Template/form_nmu.rtf');
+						$rtf = new RTF_Template('../resources/templates/rtf/form_nmu.rtf');
 						$mpdf = new mPDF('', 'A4', '', '', 20, 10, 20);
 						$result3 = mysql_query("SELECT * FROM nmu_area WHERE id_nmu_area='$id_nmu_area_array[$l]'");
 						$nmu_area = mysql_fetch_array($result3);
