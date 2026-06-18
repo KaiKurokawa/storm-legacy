@@ -5,8 +5,8 @@ if(!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 		exit ( "Error, wrong way to file. <a href=\"/\">Go to main</a>." );
 }
 date_default_timezone_set("UTC");
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-echo "<html><head><title>ssi</title><link rel=stylesheet href=style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=./assets/styles/style.css');
+echo "<html><head><title>ssi</title><link rel=stylesheet href=./assets/styles/style.css></head></html>";
 ?>
 
 
@@ -37,7 +37,7 @@ if(!empty($_POST['public_site'])){
 
 
 }
-$data_log=date('Y-m-d-H-i-s');
+$data_log = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d\TH:i:sP');
 if(!empty($_POST['public_yes'])){
 		$id=$_POST['id_report'];
 		echo $textWarning=$_POST['textWarning'];
@@ -46,7 +46,7 @@ if(!empty($_POST['public_yes'])){
 
 $login_user=$_SESSION['login'];
 $ip = $_SERVER['REMOTE_ADDR'];
-$data_log=date('Y-m-d-H-i-s');
+
 $res_text="Под учетной записью ".$login_user." отправлено на публикацию ОЯ с номером  ID: ".$id." Текст оповещения: ".$textWarning;
 $res_text=mysql_escape_string($res_text);
 $result_log="INSERT INTO  `log` (id_warning,  text, user, ip, data) VALUES ('$id','$res_text', '$login_user', '$ip', '$data_log')";

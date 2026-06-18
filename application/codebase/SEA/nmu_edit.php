@@ -1,90 +1,85 @@
 <?php
 session_start();
-if(!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
+if (!isset($_SESSION['login']) or !isset($_SESSION['id'])) {
 	header("Location: /index.php");
-		exit ( "Error, wrong way to file. <a href=\"/\">Go to main</a>." );
+	exit("Error, wrong way to file. <a href=\"/\">Go to main</a>.");
 }
 date_default_timezone_set("UTC");
-header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style2.css');
-echo "<html><head><title>Удаление НМУ</title><link rel=stylesheet href=../NMU/nmu_style.css></head></html>";
+header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=../assets/styles/style2.css');
+echo "<html><head><title>Удаление НМУ</title><link rel=stylesheet href=../assets/styles/nmu_style.css></head></html>";
 ?>
 
 
 <?php
-$data_log=date('Y-m-d H:i:s');
+$data_log = date('Y-m-d H:i:s');
 include '../dbconn.php';
 include '../route.php';
-$date_now=date('j-m-y');
+$date_now = date('Y-m-d');
 
-if(!empty($_POST['delit']) and !empty($_POST['id_edit'])){
-//$xml = simplexml_load_file('warning.xml');
+if (!empty($_POST['delit']) and !empty($_POST['id_edit'])) {
 
-$id=$_POST['id_edit'];
-
-
-$q = mysql_query("SELECT * FROM  `nmu` WHERE `id`= '$id'");
-if (mysql_num_rows($q)>0) {
-	$rows = mysql_num_rows($q);
-	$fields = mysql_num_fields($q);
+	$id = $_POST['id_edit'];
 
 
-echo "<H3 align='center'>Подтвердите удаление записи </H3><table width='80%' align=center>";
-echo "<tr><th>Дата добавления</th><th>Дата действия НМУ	</th><th width='35%'>Содержание НМУ	</th><th>Статус НМУ	</th><th>Автор</th></tr>";
+	$q = mysql_query("SELECT * FROM  `nmu` WHERE `id`= '$id'");
+	if (mysql_num_rows($q) > 0) {
+		$rows = mysql_num_rows($q);
+		$fields = mysql_num_fields($q);
 
-for ($c=0; $c<mysql_num_rows($q); $c++)
-{
-echo	"<tr>";
-$f = mysql_fetch_array($q);
-echo "<td>$f[date]</td> <td>$f[date_start]</td> <td>$f[text]</td> <td>$f[confirm]</td><td>$f[user]</td></tr><tr>
+
+		echo "<H3 align='center'>Подтвердите удаление записи </H3><table width='80%' align=center>";
+		echo "<tr><th>Дата добавления</th><th>Дата действия НМУ	</th><th width='35%'>Содержание НМУ	</th><th>Статус НМУ	</th><th>Автор</th></tr>";
+
+		for ($c = 0; $c < mysql_num_rows($q); $c++) {
+			echo	"<tr>";
+			$f = mysql_fetch_array($q);
+			echo "<td>$f[date]</td> <td>$f[date_start]</td> <td>$f[text]</td> <td>$f[confirm]</td><td>$f[user]</td></tr><tr>
 <td><form action='../NMU/nmu_edit.php' method='POST'></td>
 
-<td colspan='2'><input type='submit' class='btn-style3' name='drop' value='Удалить' /><input type='hidden' name='id_edit' value=".$f[id]." />
+<td colspan='2'><input type='submit' class='btn-style3' name='drop' value='Удалить' /><input type='hidden' name='id_edit' value=" . $f[id] . " />
 				  </form></td>
 				  <td colspan='2'><form action='../NMU/nmu.php' method='POST'>  <input type='submit' class='btn-style2' name='delit' value='Отмена'/>
 				  </form></td> <br>";
-echo "\n";
-echo "</tr>";
-
-}
-echo "</table>";
-}  
-}
-
-if(!empty($_POST['drop']) and !empty($_POST['id_edit'])){
-//$xml = simplexml_load_file('warning.xml');
-
-$id=$_POST['id_edit'];
-$q = mysql_query("SELECT * FROM  `nmu` WHERE `id`= '$id'");
-//$z = mysql_query("INSERT INTO warning_arhcive SELECT * FROM warning_active WHERE id = '$id'");
-//mysql_query($z);
-$f = mysql_fetch_array($q);
-
-$symbol=array('/','|', '\\');
-$number=str_replace($symbol, "-", $f[number]);
-
-$date_array=explode('.', $f['date']);
-$date_Y=explode(' ', $date_array[2]);
-
-//$del = mysql_query("DELETE FROM `nmu` WHERE `id`= '$id'");
-$del=("UPDATE `nmu` SET `status`='deleted', `status_time`='$data_log' WHERE `id`= '$id'");
-$res = mysql_query($del);
-
-		$res_text="Под учетной записью ".$login_user."<br> Удалена запись НМУ id=".$id."  Текст НМУ: ".$f[text]."<br>
-		Дата формирования НМУ: ".$f['date'];
-		
-		$ip = $_SERVER['REMOTE_ADDR'];
-		$login_user=$_SESSION['login'];
-		$result_log="INSERT INTO  `log` ( id_warning, text, user, ip, data) VALUES ('$id',  '$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
-		mysql_query($result_log);
-	
-	
-				if(file_exists($dir.'NMU/'.$date_Y[0].'/'.$date_array[1].'/'.$date_array[0].'/'.$number)) {
-					foreach(glob($dir.'NMU/'.$date_Y[0].'/'.$date_array[1].'/'.$date_array[0].'/'.$number.'/*') as $file){ unlink($file); }
-			rmdir($dir.'NMU/'.$date_Y[0].'/'.$date_array[1].'/'.$date_array[0].'/'.$number);
+			echo "\n";
+			echo "</tr>";
 		}
-		
-		
-echo "<meta http-equiv='refresh' content='1;URL=../NMU/nmu.php'>Запись удалена<p>&nbsp;</p>";
+		echo "</table>";
+	}
+}
+
+if (!empty($_POST['drop']) and !empty($_POST['id_edit'])) {
+
+	$id = $_POST['id_edit'];
+	$q = mysql_query("SELECT * FROM  `nmu` WHERE `id`= '$id'");
+	$f = mysql_fetch_array($q);
+
+	$symbol = array('/', '|', '\\');
+	$number = str_replace($symbol, "-", $f[number]);
+
+	$date_array = explode('.', $f['date']);
+	$date_Y = explode(' ', $date_array[2]);
+
+	$del = ("UPDATE `nmu` SET `status`='deleted', `status_time`='$data_log' WHERE `id`= '$id'");
+	$res = mysql_query($del);
+
+	$res_text = "Под учетной записью " . $login_user . "<br> Удалена запись НМУ id=" . $id . "  Текст НМУ: " . $f[text] . "<br>
+		Дата формирования НМУ: " . $f['date'];
+
+	$ip = $_SERVER['REMOTE_ADDR'];
+	$login_user = $_SESSION['login'];
+	$result_log = "INSERT INTO  `log` ( id_warning, text, user, ip, data) VALUES ('$id',  '$res_text', '{$_SESSION['login']}', '$ip', '$data_log')";
+	mysql_query($result_log);
+
+
+	if (file_exists($dir . 'NMU/' . $date_Y[0] . '/' . $date_array[1] . '/' . $date_array[0] . '/' . $number)) {
+		foreach (glob($dir . 'NMU/' . $date_Y[0] . '/' . $date_array[1] . '/' . $date_array[0] . '/' . $number . '/*') as $file) {
+			unlink($file);
+		}
+		rmdir($dir . 'NMU/' . $date_Y[0] . '/' . $date_array[1] . '/' . $date_array[0] . '/' . $number);
+	}
+
+
+	echo "<meta http-equiv='refresh' content='1;URL=../NMU/nmu.php'>Запись удалена<p>&nbsp;</p>";
 }
 
 ?>

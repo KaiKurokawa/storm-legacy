@@ -1,6 +1,6 @@
 <?php
 session_start();
-if(!isset($_SESSION['login'])){
+if (!isset($_SESSION['login'])) {
 	header("Location: index.php; Content-Type: text/html; charset=utf-8");
 }
 header("Content-Type: text/html; charset=utf-8");
@@ -9,97 +9,94 @@ header("Content-Type: text/html; charset=utf-8");
 <html>
 
 <head>
-<title>ЮФО заполнение данных</title>
-<meta http-equiv="Content-Type" content="text/html; charset=windows-1251" />
-  <meta charset="windows-1251>
-<link rel="stylesheet" href="style1.css">
+	<title>ЮФО заполнение данных</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=windows-1251" />
+	<meta charset="windows-1251>
+<link rel=" stylesheet" href="style1.css">
 
-<link rel="stylesheet" href="./ugms/bootstrap.min.css" type="text/css">
-<link rel="stylesheet" href="./ugms/style.css" type="text/css">
-<link rel="stylesheet" href="./ugms/page.css">
-
-
-
+	<link rel="stylesheet" href="./assets/styles/ugms_bootstrap.min.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/ugms_style.css" type="text/css">
+	<link rel="stylesheet" href="./assets/styles/ugms_page.css">
 
 </head>
 
 <body style="font-family:Tahoma;">
 
 
-<div id="header" style="min-width: 550px; background-color:#206080;">
-<div id="deplogo">
-<img alt="" src="./ugms/ugms.png" height="84px" width="86px" border="0">
-</div>
-<div id="deptitle">Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</div>
-<div id="map"><img alt="" src="./ugms/little_bl.gif" border="0"></div><div id="headerclean"></div></div>
-<div id="menu" style="min-width: 550px; ">
-<div class="nav">
-<br>
+	<div id="header" style="min-width: 550px; background-color:#206080;">
+		<div id="deplogo">
+			<img alt="" src="./assets/images/logo_ugms.png" height="84px" width="86px" border="0">
+		</div>
+		<div id="deptitle">Федеральное государственное бюджетное учреждение <br>«Северо-Кавказское управление по гидрометеорологии и мониторингу окружающей среды»</div>
+		<div id="map"><img alt="" src="./assets/images/little_bl.gif" border="0"></div>
+		<div id="headerclean"></div>
+	</div>
+	<div id="menu" style="min-width: 550px; ">
+		<div class="nav">
+			<br>
 
-<H4>
-		<a href="/main.php">Текущий опубликованный отчет по ЮФО и СКФО</a>
-		<a href="/ufo.php">Новый выпуск по ЮФО</a>
-		<a href="/skfo.php">Новый выпуск по СКФО</a>
-		<a href="/warning.php">Опасные явления</a>
+			<H4>
+				<a href="/main.php">Текущий опубликованный отчет по ЮФО и СКФО</a>
+				<a href="/ufo.php">Новый выпуск по ЮФО</a>
+				<a href="/skfo.php">Новый выпуск по СКФО</a>
+				<a href="/warning.php">Опасные явления</a>
 
-		</H4>
-		
-		
-</div>
-
-</div>
-<?php
-echo "<H5>  <p align=right text-color:#ffffff> Выполнен вход под уч.записью: " .$_SESSION['login']."</p</H5>";
-?>	
+			</H4>
 
 
+		</div>
+
+	</div>
+	<?php
+	echo "<H5>  <p align=right text-color:#ffffff> Выполнен вход под уч.записью: " . $_SESSION['login'] . "</p</H5>";
+	?>
 
 
 
-<div id='content2'>
-
-<?php
-//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-//header('Content-type: text/html; charset=utf-8; link rel=stylesheet href=style.css');
-//echo "<html><head><title>ssi</title><link rel=stylesheet href=style.css></head></html>";
-
-//Файл ufodaily.xml содержит XML-документ с корневым элементом 
-//и, по крайней мере, элемент /[root]/title.
-
-setlocale(LC_ALL, 'ru_RU.windows-1251');
-echo "<br><br>";
-include 'dbconn.php';
 
 
-    $xml = simplexml_load_file('xml/ufo.xml');
-//	$weather = new SimpleXMLElement($xml);
-//echo $xml->map->title;
-//echo $xml->number;
-//echo $xml->weather->asXML();
-//echo $xml->asXML();
-//print_r($xml);
-$d=(string) $xml;
-//echo $xml->asXML();
-//echo $d;
+	<div id='content2'>
 
-	$monthes = array(
-    '01' => 'Января', '02' => 'Февраля', '03' => 'Марта', '04' => 'Апреля',
-    '05' => 'Мая', '06' => 'Июня', '07' => 'Июля', '08' => 'Августа',
-    '09' => 'Сентября', '10' => 'Октября', '11' => 'Ноября', '12' => 'Декабря');
-	
+		<?php
+		//Файл ufodaily.xml содержит XML-документ с корневым элементом 
+		//и, по крайней мере, элемент /[root]/title.
+
+		setlocale(LC_ALL, 'ru_RU.windows-1251');
+		echo "<br><br>";
+		include 'dbconn.php';
 
 
-$date_now=date('j-m-Y');
-$date_array_now = explode("-", $date_now);
-$m_now=$date_array_now[1];
-$date_v4era=$date_array_now[0]-1;
-$date_zavtra=$date_array_now[0]+1;
-$date_posle=$date_array_now[0]+3;
-$segodnya=$date_array_now[0]." ". $monthes[$m_now]." ".$date_array_now[2]." г.";
-$zavtra=$date_zavtra." ". $monthes[$m_now]." ".$date_array_now[2]." г.";
+		$xml = simplexml_load_file('xml/ufo.xml');
+		$d = (string) $xml;
+
+		$monthes = array(
+			'01' => 'Января',
+			'02' => 'Февраля',
+			'03' => 'Марта',
+			'04' => 'Апреля',
+			'05' => 'Мая',
+			'06' => 'Июня',
+			'07' => 'Июля',
+			'08' => 'Августа',
+			'09' => 'Сентября',
+			'10' => 'Октября',
+			'11' => 'Ноября',
+			'12' => 'Декабря'
+		);
 
 
-echo "<form action='str.php' method='POST'> 
+
+		$date_now = date('Y-m-d');
+		$date_array_now = explode("-", $date_now);
+		$m_now = $date_array_now[1];
+		$date_v4era = $date_array_now[0] - 1;
+		$date_zavtra = $date_array_now[0] + 1;
+		$date_posle = $date_array_now[0] + 3;
+		$segodnya = $date_array_now[0] . " " . $monthes[$m_now] . " " . $date_array_now[2] . " г.";
+		$zavtra = $date_zavtra . " " . $monthes[$m_now] . " " . $date_array_now[2] . " г.";
+
+
+		echo "<form action='str.php' method='POST'> 
 <table border='0' cellspacing='0' cellpdding='0' width='100%' style='border: 1px solid; border-color: rgb(37,43,78)'>
 <tr style='background-color: rgb(242,253,255);'>
 <td width='16%' style='border: 1px solid; border-color: rgb(37,43,78)' rowspan='2'>
@@ -259,28 +256,25 @@ echo "<form action='str.php' method='POST'>
 </form>";
 
 
-if(!empty($_POST['str'])){
-setlocale(LC_ALL, 'utf-8');
-	
-$str=$_POST['v0']."\t".$_POST['v1']."\t".$_POST['v2']."\t".$_POST['v3']."\t".$_POST['v4']."\t".$_POST['v5']."\t\t".$_POST['v6']."\n".
-	$_POST['r0']."\t".$_POST['r1']."\t".$_POST['r2']."\t".$_POST['r3']."\t".$_POST['r4']."\t".$_POST['r5']."\t\t".$_POST['r6']."\n".
-	$_POST['e0']."\t".$_POST['e1']."\t".$_POST['e2']."\t".$_POST['e3']."\t".$_POST['e4']."\t".$_POST['e5']."\t\t".$_POST['e6']."\n".
-	$_POST['a0']."\t".$_POST['a1']."\t".$_POST['a2']."\t".$_POST['a3']."\t".$_POST['a4']."\t".$_POST['a5']."\t\t".$_POST['a6']."\n".
-	$_POST['k0']."\t".$_POST['k1']."\t".$_POST['k2']."\t".$_POST['k3']."\t".$_POST['k4']."\t".$_POST['k5']."\t\t".$_POST['k6']."\n".
-	$_POST['m0']."\t".$_POST['m1']."\t".$_POST['m2']."\t".$_POST['m3']."\t".$_POST['m4']."\t".$_POST['m5']."\t\t".$_POST['m6']."\n".
-	$_POST['c0']."\t".$_POST['c1']."\t".$_POST['c2']."\t".$_POST['c3']."\t".$_POST['c4']."\t".$_POST['c5']."\t\t".$_POST['c6']."\n".
-	$_POST['n0']."\t".$_POST['n1']."\t".$_POST['n2']."\t".$_POST['n3']."\t".$_POST['n4']."\t".$_POST['n5']."\t\t".$_POST['n6']."\n".
-	$_POST['s0']."\t".$_POST['s1']."\t".$_POST['s2']."\t".$_POST['s3']."\t".$_POST['s4']."\t".$_POST['s5']."\t\t".$_POST['s6'];
-	
-echo $str;
+		if (!empty($_POST['str'])) {
+			setlocale(LC_ALL, 'utf-8');
 
-echo "<textarea name='envwaste_text0' cols='90' rows='7'>".$str."</textarea>";
-}
+			$str = $_POST['v0'] . "\t" . $_POST['v1'] . "\t" . $_POST['v2'] . "\t" . $_POST['v3'] . "\t" . $_POST['v4'] . "\t" . $_POST['v5'] . "\t\t" . $_POST['v6'] . "\n" .
+				$_POST['r0'] . "\t" . $_POST['r1'] . "\t" . $_POST['r2'] . "\t" . $_POST['r3'] . "\t" . $_POST['r4'] . "\t" . $_POST['r5'] . "\t\t" . $_POST['r6'] . "\n" .
+				$_POST['e0'] . "\t" . $_POST['e1'] . "\t" . $_POST['e2'] . "\t" . $_POST['e3'] . "\t" . $_POST['e4'] . "\t" . $_POST['e5'] . "\t\t" . $_POST['e6'] . "\n" .
+				$_POST['a0'] . "\t" . $_POST['a1'] . "\t" . $_POST['a2'] . "\t" . $_POST['a3'] . "\t" . $_POST['a4'] . "\t" . $_POST['a5'] . "\t\t" . $_POST['a6'] . "\n" .
+				$_POST['k0'] . "\t" . $_POST['k1'] . "\t" . $_POST['k2'] . "\t" . $_POST['k3'] . "\t" . $_POST['k4'] . "\t" . $_POST['k5'] . "\t\t" . $_POST['k6'] . "\n" .
+				$_POST['m0'] . "\t" . $_POST['m1'] . "\t" . $_POST['m2'] . "\t" . $_POST['m3'] . "\t" . $_POST['m4'] . "\t" . $_POST['m5'] . "\t\t" . $_POST['m6'] . "\n" .
+				$_POST['c0'] . "\t" . $_POST['c1'] . "\t" . $_POST['c2'] . "\t" . $_POST['c3'] . "\t" . $_POST['c4'] . "\t" . $_POST['c5'] . "\t\t" . $_POST['c6'] . "\n" .
+				$_POST['n0'] . "\t" . $_POST['n1'] . "\t" . $_POST['n2'] . "\t" . $_POST['n3'] . "\t" . $_POST['n4'] . "\t" . $_POST['n5'] . "\t\t" . $_POST['n6'] . "\n" .
+				$_POST['s0'] . "\t" . $_POST['s1'] . "\t" . $_POST['s2'] . "\t" . $_POST['s3'] . "\t" . $_POST['s4'] . "\t" . $_POST['s5'] . "\t\t" . $_POST['s6'];
 
+			echo $str;
 
-?>
-
-</div>
+			echo "<textarea name='envwaste_text0' cols='90' rows='7'>" . $str . "</textarea>";
+		}
 
 
+		?>
 
+	</div>

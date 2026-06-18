@@ -1,11 +1,13 @@
 <?php
+
 /**
  * Class RTF template
  *
-*/
-class RTF_Template{
-/*****************************************************************************/
-/* variables */
+ */
+class RTF_Template
+{
+    /*****************************************************************************/
+    /* variables */
     private $content;
 /* functions */
     /**
@@ -14,7 +16,8 @@ class RTF_Template{
      * @param mixed $filename
      * @return
      */
-    public function __construct($filename){
+    public function __construct($filename)
+    {
         $this->content = file_get_contents($filename);
     }//construct
     /*************************************************************************/
@@ -27,8 +30,9 @@ class RTF_Template{
      * @param string $end_tag
      * @return
      */
-    public function parse($block_name, $value, $start_tag = '\{', $end_tag = '\}'){
-       $this->content = str_ireplace($start_tag.$block_name.$end_tag, $value, $this->content);
+    public function parse($block_name, $value, $start_tag = '\{', $end_tag = '\}')
+    {
+        $this->content = str_ireplace($start_tag . $block_name . $end_tag, $value, $this->content);
     }//
     /*************************************************************************/
     /**
@@ -37,7 +41,8 @@ class RTF_Template{
      * @param mixed $filename
      * @return
      */
-    public function out_f($filename){
+    public function out_f($filename)
+    {
         file_put_contents($filename, $this->content);
     }//
     /*************************************************************************/
@@ -47,7 +52,8 @@ class RTF_Template{
      * @param mixed $filename
      * @return
      */
-    public function out_h($filename){
+    public function out_h($filename)
+    {
         ob_clean();
         header("Content-type: plaintext/rtf");
         header("Content-Disposition: attachment; filename=$filename");
@@ -60,9 +66,8 @@ class RTF_Template{
      * @param mixed $filename
      * @return
      */
-    public function out(){
+    public function out()
+    {
         return $this->content;
-    }//
-}//class
-
-?>
+    } //
+} //class
