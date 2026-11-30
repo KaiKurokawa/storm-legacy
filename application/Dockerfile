@@ -73,7 +73,7 @@ RUN docker-php-ext-configure gd \
 #
 # - charset / mbstring: устанавливают единый стандарт кодировки текста (UTF-8)
 # - short_open_tag:     разрешает использовать краткую форму записи кода (<? вместо <?php)
-# - display_errors:     включает отображение ошибок для упрощения поиска неполадок
+# - log_errors:         направляет ошибки PHP в журнал Apache
 # - memory_limit:       выделяет достаточный объем оперативной памяти (256 МБ)
 # - session.save_path:  определяет место хранения временных данных пользователей
 
@@ -81,10 +81,10 @@ RUN echo 'default_charset = "UTF-8"' > /usr/local/etc/php/conf.d/charset.ini \
     && echo 'mbstring.internal_encoding = UTF-8' >> /usr/local/etc/php/conf.d/charset.ini \
     && echo 'mbstring.func_overload = 0' >> /usr/local/etc/php/conf.d/charset.ini \
     && echo 'short_open_tag = On' > /usr/local/etc/php/conf.d/legacy.ini \
-    && echo 'display_errors = On' >> /usr/local/etc/php/conf.d/legacy.ini \
-    && echo 'display_startup_errors = On' >> /usr/local/etc/php/conf.d/legacy.ini \
+    && echo 'display_errors = Off' >> /usr/local/etc/php/conf.d/legacy.ini \
+    && echo 'display_startup_errors = Off' >> /usr/local/etc/php/conf.d/legacy.ini \
     && echo 'error_reporting = E_ERROR | E_WARNING | E_PARSE' >> /usr/local/etc/php/conf.d/legacy.ini \
-    && echo 'log_errors = Off' >> /usr/local/etc/php/conf.d/legacy.ini \
+    && echo 'log_errors = On' >> /usr/local/etc/php/conf.d/legacy.ini \
     && echo 'memory_limit = 256M' >> /usr/local/etc/php/conf.d/legacy.ini \
     && echo 'max_execution_time = 60' >> /usr/local/etc/php/conf.d/legacy.ini \
     && echo 'max_input_time = 60' >> /usr/local/etc/php/conf.d/legacy.ini \
@@ -108,3 +108,10 @@ RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 # Рабочая область, где будут находиться файлы веб-приложения.
 
 WORKDIR /var/www/html
+
+# Права внешнего каталога задаются после подключения томов, при запуске.
+COPY scripts/entrypoint.sh /usr/local/bin/storm-entrypoint
+RUN sed -i 's/\r$//' /usr/local/bin/storm-entrypoint \
+    && chmod 0755 /usr/local/bin/storm-entrypoint
+ENTRYPOINT ["storm-entrypoint"]
+CMD ["apache2-foreground"]

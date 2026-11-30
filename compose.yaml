@@ -8,9 +8,83 @@
 
 services:
 
-  # -----------------------------------------------------------------------
-  # Database: база данных
-  # -----------------------------------------------------------------------
+  # =======================================================================
+  # Приложение (PHP 5.6)
+  # =======================================================================
+
+  application:
+    image: storm-legacy/application/php:5.6-apache
+
+    build:
+      context: ./application
+      dockerfile: Dockerfile
+
+      args:
+        TIME_ZONE: ${COMMON__TIME_ZONE}
+
+    depends_on:
+
+      database:
+        condition: service_healthy
+
+    env_file:
+      - .env
+
+    environment:
+      TZ: ${COMMON__TIME_ZONE}
+
+    volumes:
+      - ./application/codebase:/var/www/html
+      - application-runtime:/var/www/html/data/runtime
+      # Резервная копия старого runtime читается только при первом переносе.
+      - ./application/data/backups/runtime-before-volume:/initial-runtime:ro
+
+      # Архив документов созданных в приложении Шторм
+      - type: bind
+        source: ${COMMON__STORAGE__ARTIFACTS__HOST_PATH:?Укажите постоянный каталог архива на хосте}
+        target: /var/www/html/data/artifacts
+        bind:
+          create_host_path: false
+
+    networks:
+      - internal
+      - proxy
+
+    ports:
+      - "${APPLICATION__DASHBOARD__PORT__PUBLISHED}:${APPLICATION__DASHBOARD__PORT__CONTAINER}"
+
+    restart: unless-stopped
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c '</dev/tcp/127.0.0.1/80'"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+    labels:
+
+      # Общие настройки маршрутизации
+      - "traefik.enable=true"
+
+      # Маршрут панели управления (основной и ролевой домены)
+      - "traefik.http.routers.${APPLICATION__DASHBOARD__ROUTING__DOMAIN}.rule=Host(`${APPLICATION__DASHBOARD__ROUTING__DOMAIN}`) || Host(`${APPLICATION__DASHBOARD__ROUTING__ROLE_DOMAIN}`)"
+      - "traefik.http.routers.${APPLICATION__DASHBOARD__ROUTING__DOMAIN}.entrypoints=web"
+      - "traefik.http.routers.${APPLICATION__DASHBOARD__ROUTING__DOMAIN}.service=${APPLICATION__DASHBOARD__ROUTING__DOMAIN}"
+
+      # Сервис панели управления
+      - "traefik.http.services.${APPLICATION__DASHBOARD__ROUTING__DOMAIN}.loadbalancer.server.port=${APPLICATION__DASHBOARD__PORT__CONTAINER}"
+
+
+  # =======================================================================
+  # База данных (MySQL/MariaDB)
+  # =======================================================================
 
   database:
     image: mariadb:10.4
@@ -19,12 +93,12 @@ services:
       - .env
 
     environment:
-      TZ: ${TIME_ZONE}
+      TZ: ${COMMON__TIME_ZONE}
 
-      MYSQL_ROOT_PASSWORD: ${DATABASE_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${DATABASE_SCHEMA}
-      MYSQL_USER: ${DATABASE_USER}
-      MYSQL_PASSWORD: ${DATABASE_PASSWORD}
+      MYSQL_DATABASE: ${DATABASE__GENERAL__NAME}
+      MYSQL_USER: ${DATABASE__CREDENTIALS__DEFAULT__USERNAME}
+      MYSQL_PASSWORD: ${DATABASE__CREDENTIALS__DEFAULT__PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DATABASE__CREDENTIALS__ROOT__PASSWORD}
 
     command:
       - mysqld
@@ -32,171 +106,99 @@ services:
       - --collation-server=utf8mb4_unicode_ci
 
     volumes:
-      - database_runtime:/var/lib/mysql
 
-      - ./database/initialization/artifacts:/docker-entrypoint-initdb.d
+      # Изменяемые данные
+      - database-runtime:/var/lib/mysql
+
+      # Файлы первоначальной инициализации
+      # MariaDB выполняет эти файлы по порядку при первом запуске на пустом томе.
+      - type: bind
+        source: ./database/data/bootstrap/01_storm_legacy_database_archive_20261203_113117.sql.gz
+        target: /docker-entrypoint-initdb.d/01_storm_legacy_database_archive_20261203_113117.sql.gz
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./database/data/bootstrap/02_20261130_buffers.sql
+        target: /docker-entrypoint-initdb.d/02_20261130_buffers.sql
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./database/data/bootstrap/03_bulletin_buffers_seed.sql
+        target: /docker-entrypoint-initdb.d/03_bulletin_buffers_seed.sql
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./database/scripts/healthcheck.sh:/usr/local/bin/storm-db-healthcheck:ro
 
     networks:
+
+      # Внутренняя сеть проекта
+      # База данных доступна только для контейнеров внутри этой сети.
+      # Внешний доступ возможен только через проброшенные порты ниже.
       - internal
+
+    ports:
+
+      # Порт базы данных для внешнего доступа
+      #
+      # Подключение выполняется по IP-адресу сервера и опубликованному порту.
+      # Такой способ не требует настройки дополнительной TCP-маршрутизации
+      # и обычно проще в эксплуатации, чем использование доменных имён
+      # для MySQL/MariaDB.
+      #
+      # Если порт должен быть доступен только на сервере:
+      # - "127.0.0.1:${DATABASE__INTERFACE__PORT__PUBLISHED}:${DATABASE__INTERFACE__PORT__CONTAINER}"
+      #
+      # Для доступа из локальной сети:
+      - "${DATABASE__INTERFACE__PORT__PUBLISHED}:${DATABASE__INTERFACE__PORT__CONTAINER}"
 
     restart: unless-stopped
 
     healthcheck:
-      test: [
-        "CMD", "mysqladmin", "ping", "--silent",
-        "-h", "localhost",
-        "-u${DATABASE_USER}",
-        "-p${DATABASE_PASSWORD}"
-      ]
+      test: ["CMD", "bash", "/usr/local/bin/storm-db-healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 60s
+      # Большой начальный дамп может восстанавливаться несколько минут.
+      # Успешная проверка завершает ожидание сразу, без фиксированной паузы.
+      start_period: 20m
 
 
-  # -----------------------------------------------------------------------
-  # Database Archiver: резервное копирование базы данных
-  # -----------------------------------------------------------------------
-
-  database-archiver:
-    image: storm_legacy/database_archiver:1.0
-
-    build:
-      context: ./database_archiver
-      dockerfile: Dockerfile
-
-    depends_on:
-      database:
-        condition: service_healthy
-
-    env_file:
-      - .env
-
-    environment:
-      TZ: ${TIME_ZONE}
-
-      DATABASE_HOST: ${DATABASE_HOST}
-      DATABASE_SCHEMA: ${DATABASE_SCHEMA}
-      DATABASE_USER: ${DATABASE_USER}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
-
-      ARTIFACTS_PATH: /data/artifacts
-      CRON_SCHEDULE: "0 3 * * *"
-      RETENTION_PERIOD_DAYS: 30
-
-    volumes:
-      - ./database_archiver/data/artifacts:/data/artifacts
-
-    networks:
-      - internal
-
-    restart: unless-stopped
-
-
-  # -----------------------------------------------------------------------
-  # Database Manager: редактирование базы данных
-  # -----------------------------------------------------------------------
+  # =======================================================================
+  # Менеджер базы данных (phpMyAdmin)
+  # =======================================================================
 
   database-manager:
     image: phpmyadmin/phpmyadmin:5.2
 
     depends_on:
+
       database:
         condition: service_healthy
 
     environment:
-      TZ: ${TIME_ZONE}
+      TZ: ${COMMON__TIME_ZONE}
 
-      PMA_HOST: ${DATABASE_HOST}
-      PMA_USER: ${DATABASE_USER}
-      PMA_PASSWORD: ${DATABASE_PASSWORD}
+      PMA_HOST: ${DATABASE__INTERFACE__HOSTNAME}
+      PMA_USER: ${DATABASE__CREDENTIALS__DEFAULT__USERNAME}
+      PMA_PASSWORD: ${DATABASE__CREDENTIALS__DEFAULT__PASSWORD}
 
       PMA_ARBITRARY: 1
 
-    ports:
-      - "3311:80"
-
     networks:
       - internal
-
-    restart: unless-stopped
-
-    labels:
-      - "traefik.enable=true"
-
-      # Используем переменную (database.storm-legacy.meteocast.local)
-      - "traefik.http.routers.storm-legacy-database.rule=Host(`${DOMAIN_DATABASE_MANAGER}`)"
-
-      # Используем ту же точку входа
-      - "traefik.http.routers.storm-legacy-database.entrypoints=web"
-
-      # Внутренний порт этого контейнера (обычно тоже 80 для веб-морд)
-      - "traefik.http.services.storm-legacy-database.loadbalancer.server.port=80"
-
-
-  # -----------------------------------------------------------------------
-  # Application: ядро системы
-  # -----------------------------------------------------------------------
-
-  application:
-    image: storm_legacy/application:1.0
-
-    build:
-      context: ./application
-      dockerfile: Dockerfile
-
-      args:
-        TIME_ZONE: ${TIME_ZONE}
-
-    depends_on:
-      database:
-        condition: service_healthy
-
-    env_file:
-      - .env
-
-    environment:
-      TZ: ${TIME_ZONE}
-
-      DATABASE_HOST: ${DATABASE_HOST}
-      DATABASE_SCHEMA: ${DATABASE_SCHEMA}
-      DATABASE_USER: ${DATABASE_USER}
-      DATABASE_PASSWORD: ${DATABASE_PASSWORD}
-
-      SMTP_HOST: ${MAIL_RELAY_HOST}
-      SMTP_PORT: ${MAIL_RELAY_PORT}
-
-      # Внутренние пути передаваемые в PHP-окружение, обязателен закрывающий слеш (/)
-      RUNTIME_PATH: /var/www/html/xml/
-      ARTIFACTS_PATH: /var/www/html/artifacts/
-
-      # Этот путь исторически используется только для отображения в интерфесе
-      TIPS_ARTIFACTS_PATH: \\10.168.10.57\meteo-documents\
-
-    volumes:
-      - ./application/codebase:/var/www/html
-
-      # Вынос внутренних путей из кодовой базы
-
-      # XML-файлы с внутренними данными
-      - ./application/data/runtime:/var/www/html/xml
-
-      # Архив документов созданных в приложении Шторм
-      - ${PATH_ARTIFACTS}:/var/www/html/artifacts
+      - proxy
 
     ports:
-      - "3310:80"
-
-    networks:
-      - internal
-
-    extra_hosts:
-      - "mail-relay:${MAIL_RELAY_HOST}"
+      - "${DATABASE_MANAGER__DASHBOARD__PORT__PUBLISHED}:${DATABASE_MANAGER__DASHBOARD__PORT__CONTAINER}"
 
     restart: unless-stopped
 
     healthcheck:
+
       test: [
         "CMD-SHELL",
         "timeout 1 bash -c '</dev/tcp/127.0.0.1/80' || exit 1"
@@ -205,112 +207,64 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-      start_period: 40s
+      start_period: 20s
 
     labels:
+
+      # Общие настройки маршрутизации
       - "traefik.enable=true"
 
-      # Используем переменную из .env (storm-legacy.meteocast.local)
-      - "traefik.http.routers.storm-legacy-application.rule=Host(`${DOMAIN_APPLICATION}`)"
+      # Маршрут панели управления (основной и ролевой домены)
+      - "traefik.http.routers.${DATABASE_MANAGER__DASHBOARD__ROUTING__DOMAIN}.rule=Host(`${DATABASE_MANAGER__DASHBOARD__ROUTING__DOMAIN}`) || Host(`${DATABASE_MANAGER__DASHBOARD__ROUTING__ROLE_DOMAIN}`)"
+      - "traefik.http.routers.${DATABASE_MANAGER__DASHBOARD__ROUTING__DOMAIN}.entrypoints=web"
+      - "traefik.http.routers.${DATABASE_MANAGER__DASHBOARD__ROUTING__DOMAIN}.service=${DATABASE_MANAGER__DASHBOARD__ROUTING__DOMAIN}"
 
-      # Указываем входную точку (порт 80 Traefik)
-      - "traefik.http.routers.storm-legacy-application.entrypoints=web"
-
-      # Внутренний порт контейнера, куда проксировать трафик
-      - "traefik.http.services.storm-legacy-application.loadbalancer.server.port=80"
+      # Сервис панели управления
+      - "traefik.http.services.${DATABASE_MANAGER__DASHBOARD__ROUTING__DOMAIN}.loadbalancer.server.port=${DATABASE_MANAGER__DASHBOARD__PORT__CONTAINER}"
 
 
-  # -----------------------------------------------------------------------
-  # File Dispatcher: перемещение файлов по расписанию
-  # -----------------------------------------------------------------------
+  # =======================================================================
+  # Архиватор базы данных (Supercronic)
+  # =======================================================================
 
-  file-dispatcher:
-    image: storm_legacy/file_dispatcher:1.0
+  database-archiver:
+    image: storm-legacy/database-archiver/alpine:3.20
 
     build:
-      context: ./file_dispatcher
+      context: ./database_archiver
       dockerfile: Dockerfile
+
+    depends_on:
+
+      database:
+        condition: service_healthy
 
     env_file:
       - .env
 
     environment:
-      TZ: ${TIME_ZONE}
-
-      # Вспомогательные переменные для сокращения команд
-      _SSH: "ssh -o StrictHostKeyChecking=no -i /credentials/id_rsa"
-      _SCP: "scp -o StrictHostKeyChecking=no -i /credentials/id_rsa"
-
-      _NETWORK_BRIDGE_CONNECTION: "${NETWORK_BRIDGE_USER}@${NETWORK_BRIDGE_HOST}"
-      _NETWORK_BRIDGE_ROOT: "/usr/home/usrftp/smb/saspd/SASPD"
-
-      TASKS: |
-
-        # -----------------------------------------------------------------
-        # Архивация бюллетеней (${PATH_ARTIFACTS}/bulletins)
-        # -----------------------------------------------------------------
-        # Задача: Ночная архивация файлов из today в структуру YYYY/MM/DD
-        # Логика: Перемещение всех файлов из рабочей директории today
-        #         в архивную структуру с датой выполнения задачи.
-
-        - name: bulletins_nightly_archive_today
-          src: ${PATH_ARTIFACTS}/bulletins/today
-          filter: "."
-          dst: ${PATH_ARTIFACTS}/bulletins
-          cron: "0 0 * * *" # (Ежедневно в 00:00)
-          date_format: "+%Y/%m/%d"
-          command: |
-            mkdir -p "{{DST}}/{{DATE_PATH}}" && \
-            find "{{SRC}}" -maxdepth 1 -type f -exec mv {} "{{DST}}/{{DATE_PATH}}/" \;
-
-
-        # -----------------------------------------------------------------
-        # Архивация АСПД черновиков (${PATH_ARTIFACTS}/aspd)
-        # -----------------------------------------------------------------
-        # Задача: Ночная архивация черновиков АСПД из today в структуру YYYY/MM/DD
-        # Логика: Перемещение всех файлов из рабочей директории today
-        #         в архивную структуру с датой выполнения задачи.
-
-        - name: aspd_nightly_archive_today
-          src: ${PATH_ARTIFACTS}/aspd/today
-          filter: "."
-          dst: ${PATH_ARTIFACTS}/aspd
-          cron: "0 0 * * *" # (Ежедневно в 00:00)
-          date_format: "+%Y/%m/%d"
-          command: |
-            mkdir -p "{{DST}}/{{DATE_PATH}}" && \
-            find "{{SRC}}" -maxdepth 1 -type f -exec mv {} "{{DST}}/{{DATE_PATH}}/" \;
-
+      TZ: ${COMMON__TIME_ZONE}
 
     volumes:
-      - ./application/data/artifacts:/data/artifacts
-      - ./file_dispatcher/credentials/network_bridge_key:/credentials/id_rsa:ro
+      - ./database_archiver/data/artifacts:${DATABASE_ARCHIVER__STORAGE__ARTIFACTS_PATH}
 
     networks:
       - internal
 
     restart: unless-stopped
 
-    healthcheck:
-      test: [
-        "CMD-SHELL",
-        "pgrep supercronic >/dev/null || exit 1"
-      ]
 
-      interval: 30s
-      timeout: 5s
-      retries: 3
+  # =======================================================================
+  # Файловый браузер (Filebrowser)
+  # =======================================================================
 
-
-  # -----------------------------------------------------------------------
-  # File Server: доступ к файлам через браузер
-  # -----------------------------------------------------------------------
-
-  file-server:
+  file-browser:
     image: filebrowser/filebrowser:v2.63.5
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/storm-filebrowser-entrypoint"]
 
     environment:
-      TZ: ${TIME_ZONE}
+      TZ: ${COMMON__TIME_ZONE}
 
       FB_USERNAME: Шторм
       FB_PASSWORD: $$2a$$10$$yTRqc9Zau57CGi.7b3aFze4FBxnnKCL.1cFdXoRv/SGKeV6fkLh3K
@@ -326,48 +280,136 @@ services:
     volumes:
 
       # Системные файлы
-      - ./file_server/data/runtime:/database
-      - ./file_server/data/runtime:/config
+      - file-browser-runtime:/database
+      - file-browser-runtime:/config
+
+      # Только для однократного переноса старой базы; исходники не меняются.
+      - ./file_browser/data/backups/runtime-before-volume:/initial-runtime:ro
+      - ./file_browser/scripts/entrypoint.sh:/usr/local/bin/storm-filebrowser-entrypoint:ro
 
       # Директория по умолчанию для сохранения новых файлов
-      - ./file_server/data/content:/srv
+      - ./file_browser/data/content:/srv
 
       # Сохранённые дампы базы данных приложения Шторм
       - ./database_archiver/data/artifacts:/srv/database-archives
 
       # Архив документов созданных в приложении Шторм
-      - ${PATH_ARTIFACTS}:/srv/meteo-documents
-
-    ports:
-      - "3312:80"
+      - type: bind
+        source: ${COMMON__STORAGE__ARTIFACTS__HOST_PATH:?Укажите постоянный каталог архива на хосте}
+        target: /srv/meteo-documents
+        bind:
+          create_host_path: false
 
     networks:
       - internal
+      - proxy
+
+    ports:
+      - "${FILE_BROWSER__DASHBOARD__PORT__PUBLISHED}:${FILE_BROWSER__DASHBOARD__PORT__CONTAINER}"
 
     restart: unless-stopped
 
+    labels:
 
-# -------------------------------------------------------------------------
-# Сетевая инфраструктура
-# -------------------------------------------------------------------------
-# Используется изолированная внутренняя сеть. Диспетчеру требуется доступ
-# только к локальным ресурсам и сетевому мосту (АСПД) для передачи файлов по SSH/SCP.
+      # Общие настройки маршрутизации
+      - "traefik.enable=true"
+
+      # Маршрут панели управления (основной и ролевой домены)
+      - "traefik.http.routers.${FILE_BROWSER__DASHBOARD__ROUTING__DOMAIN}.rule=Host(`${FILE_BROWSER__DASHBOARD__ROUTING__DOMAIN}`) || Host(`${FILE_BROWSER__DASHBOARD__ROUTING__ROLE_DOMAIN}`)"
+      - "traefik.http.routers.${FILE_BROWSER__DASHBOARD__ROUTING__DOMAIN}.entrypoints=web"
+      - "traefik.http.routers.${FILE_BROWSER__DASHBOARD__ROUTING__DOMAIN}.service=${FILE_BROWSER__DASHBOARD__ROUTING__DOMAIN}"
+
+      # Сервис панели управления
+      - "traefik.http.services.${FILE_BROWSER__DASHBOARD__ROUTING__DOMAIN}.loadbalancer.server.port=${FILE_BROWSER__DASHBOARD__PORT__CONTAINER}"
+
+
+  # =======================================================================
+  # Почтовый сервер (Mailpit)
+  # =======================================================================
+
+  mail-server:
+    image: axllent/mailpit:v1.21
+
+    environment:
+      MP_UI_BIND_ADDR: "0.0.0.0:${MAIL_SERVER__DASHBOARD__PORT__CONTAINER}"
+      MP_SMTP_BIND_ADDR: "0.0.0.0:${MAIL_SERVER__INTERFACE__PORT__CONTAINER}"
+
+    networks:
+      - internal
+      - proxy
+
+    ports:
+
+      # Веб-интерфейс (по умолчанию: 8025)
+      - "${MAIL_SERVER__DASHBOARD__PORT__PUBLISHED}:${MAIL_SERVER__DASHBOARD__PORT__CONTAINER}"
+
+      # SMTP (по умолчанию: 1025)
+      - "${MAIL_SERVER__INTERFACE__PORT__PUBLISHED}:${MAIL_SERVER__INTERFACE__PORT__CONTAINER}"
+
+    restart: unless-stopped
+
+    labels:
+
+      # Общие настройки маршрутизации
+      - "traefik.enable=true"
+
+      # Маршрут панели управления (основной и ролевой домены)
+      - "traefik.http.routers.${MAIL_SERVER__DASHBOARD__ROUTING__DOMAIN}.rule=Host(`${MAIL_SERVER__DASHBOARD__ROUTING__DOMAIN}`) || Host(`${MAIL_SERVER__DASHBOARD__ROUTING__ROLE_DOMAIN}`)"
+      - "traefik.http.routers.${MAIL_SERVER__DASHBOARD__ROUTING__DOMAIN}.entrypoints=web"
+      - "traefik.http.routers.${MAIL_SERVER__DASHBOARD__ROUTING__DOMAIN}.service=${MAIL_SERVER__DASHBOARD__ROUTING__DOMAIN}"
+
+      # Сервис панели управления
+      - "traefik.http.services.${MAIL_SERVER__DASHBOARD__ROUTING__DOMAIN}.loadbalancer.server.port=${MAIL_SERVER__DASHBOARD__PORT__CONTAINER}"
+
 
 networks:
 
+  # Внутренняя сеть для связи между сервисами проекта
   internal:
     driver: bridge
 
+  # Внешняя сеть для маршрутизации через Traefik
+  # Должна быть создана до запуска контейнера командой: docker network create proxy
+  proxy:
+    external: true
 
-# -------------------------------------------------------------------------
-# Хранилища данных (Volumes)
-# -------------------------------------------------------------------------
-# Именованные тома используются для сохранения состояния между перезапусками
-# контейнеров и обновлениями образов.
 
 volumes:
 
-  # Постоянное хранилище данных MariaDB.
-  # Содержит системные файлы БД, таблицы и индексы.
-  # Должен сохраняться при пересборке и обновлении контейнеров.
-  database_runtime:
+  # Рабочие данные MariaDB
+  #
+  # Том содержит физические рабочие файлы MariaDB: таблицы, индексы,
+  # журналы и другие внутренние данные сервера базы данных.
+  #
+  # Это среда выполнения конкретного экземпляра MariaDB. Для переноса
+  # базы на другой сервер используется логическая резервная копия,
+  # а не копирование содержимого рабочего тома.
+  #
+  # Дампы сохраняются отдельно, в database_archiver/data/artifacts.
+  # Каталог database/data/runtime на хосте не используется.
+  database-runtime:
+
+  # Рабочие данные приложения
+  #
+  # Том содержит пользовательские PHP-сессии и другие служебные файлы,
+  # которые должны переживать пересоздание контейнера приложения.
+  # Исходный код и сформированные документы в этом томе не хранятся.
+  #
+  # Каталог /var/www/html/data/runtime внутри контейнера является точкой
+  # монтирования тома. На хосте отдельная рабочая папка не используется.
+  # Потеря сессий потребует повторного входа, но не удалит документы
+  # и записи MariaDB. Сессии не должны входить в репозиторий исходников.
+  application-runtime:
+
+  # Рабочие данные файлового браузера
+  #
+  # Том содержит внутреннюю базу Filebrowser и его конфигурацию:
+  # настройки интерфейса, учётные записи и права доступа.
+  # База приложения MariaDB и пользовательские документы здесь не лежат.
+  #
+  # Один том доступен контейнеру по двум служебным путям: /database
+  # и /config. Документы открываются через отдельные монтирования /srv.
+  # Потеря тома потребует повторной настройки Filebrowser, но не удалит
+  # содержимое внешнего архива. Для переноса настроек сохраняются
+  # filebrowser.db и settings.json из этого тома.
+  file-browser-runtime:

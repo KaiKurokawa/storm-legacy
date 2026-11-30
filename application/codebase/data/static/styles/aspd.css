@@ -1,0 +1,65 @@
+/* Рабочее место АСПД использует общую палитру и элементы действий. */
+body.aspd-page {
+    --border-color: var(--ui-border);
+    --text-muted: #7c8e99;
+    --danger-color: #8c6b62;
+    --accent-color: #dce9e1;
+    --accent-hover: #c8ded1;
+}
+body.aspd-page #content { margin-bottom: 24px; }
+body.aspd-page #content > .aspd-heading,
+body.aspd-page #content > .main-container { width: 100% !important; max-width: 100% !important; }
+body.aspd-page .aspd-heading { display: flex; flex-wrap: wrap; gap: 12px; align-items: start; justify-content: space-between; }
+body.aspd-page .connection-status { display: flex; flex-wrap: wrap; gap: 7px; margin: 5px 0 18px; }
+body.aspd-page .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; background: #edf1f4; border: 1px solid #dfe6eb; border-radius: var(--ui-radius); color: #7b8b96; font-size: 10px; }
+body.aspd-page .status-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: #aab8c1; }
+body.aspd-page .status-badge.alive { background: #eaf4ed; border-color: #c5ddcf; color: #507b62; }
+body.aspd-page .status-badge.alive::before { background: #6e9f80; }
+body.aspd-page .main-container { display: grid; grid-template-columns: minmax(230px, .85fr) minmax(310px, 1fr) minmax(370px, 1.35fr); grid-template-areas: 'notebook messages viewer'; align-items: stretch; gap: 16px; min-height: 560px; height: calc(100vh - 294px); }
+body.aspd-page .workspace-panel,
+body.aspd-page .navigation-panel,
+body.aspd-page .viewer-panel { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--ui-border); border-radius: var(--ui-card-radius); background: #fff; box-shadow: 0 2px 6px rgba(37, 50, 66, .03); overflow: hidden; }
+body.aspd-page .workspace-panel { grid-area: notebook; padding: 16px; }
+body.aspd-page .navigation-panel { grid-area: messages; }
+body.aspd-page .viewer-panel { grid-area: viewer; }
+body.aspd-page .panel-heading { padding: 15px 16px 13px; border-bottom: 1px solid #e9eef1; }
+body.aspd-page .workspace-panel .panel-heading { padding: 0 0 15px; margin-bottom: 15px; }
+body.aspd-page .panel-heading h2 { margin: 0 0 4px; color: #3e5868; font-size: 14px; font-weight: 600; }
+body.aspd-page .panel-heading p { margin: 0; color: #8a98a2; font-size: 10px; line-height: 1.6; }
+body.aspd-page .workspace-panel textarea { box-sizing: border-box; width: 100%; flex: 1; min-height: 220px; padding: 12px; border: 1px solid #d3dee5; border-radius: var(--ui-radius); background: #fcfdfe; resize: none; font: 12px/1.8 Consolas, 'Courier New', monospace; }
+body.aspd-page .workspace-actions { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+body.aspd-page .search-filter-box { display: grid; gap: 12px; padding: 14px; background: #fbfcfd; border-bottom: 1px solid #e9eef1; }
+body.aspd-page .date-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 7px; align-items: end; }
+body.aspd-page .date-row label { display: grid; gap: 5px; min-width: 0; color: #7f919c; font-size: 10px; }
+body.aspd-page .date-row input { width: 100%; min-width: 0; min-height: 32px; padding: 5px; font: 11px Tahoma, Arial, sans-serif; }
+body.aspd-page .search-row { display: flex; gap: 7px; }
+body.aspd-page .search-row input { flex: 1; width: 0; min-width: 0; font: 12px Tahoma, Arial, sans-serif; }
+body.aspd-page .search-filter-box button { min-height: 32px; padding: 6px 9px; font-size: 11px; }
+body.aspd-page .list-container { flex: 1; overflow-y: auto; min-height: 120px; }
+body.aspd-page button.msg-item { display: block; width: 100%; margin: 0; padding: 14px; border: 0; border-bottom: 1px solid #edf1f4; border-left: 3px solid transparent; border-radius: 0; background: #fff; text-align: left; font-weight: 400; }
+body.aspd-page button.msg-item:hover { background: #f7fafb; }
+body.aspd-page button.msg-item.active { background: #faf3e4; border-left-color: #c7ad7d; color: #665939; }
+body.aspd-page .msg-item-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px; margin-bottom: 7px; color: #8898a2; font-size: 10px; }
+body.aspd-page .viewer-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e9eef1; background: #fbfcfd; }
+body.aspd-page .nav-buttons { display: flex; gap: 6px; }
+body.aspd-page .nav-buttons button { min-height: 30px; width: 32px; padding: 4px; }
+body.aspd-page .mode-toggle { display: inline-flex; align-items: center; gap: 5px; color: #718794; font-size: 10px; }
+body.aspd-page input[type=checkbox] { accent-color: #69899b; }
+body.aspd-page .viewer-content { flex: 1; min-height: 160px; overflow-y: auto; padding: 16px; }
+body.aspd-page .viewer-content h4 { margin: 0 0 10px; color: #6c8391; font-size: 11px; font-weight: 600; }
+body.aspd-page .meta-grid { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px 12px; padding: 12px; background: #f6f9fa; border: 1px solid #e8eef1; border-radius: var(--ui-radius); color: #4b6575; font-size: 11px; overflow-wrap: anywhere; }
+body.aspd-page .meta-label { color: #8b9aa4; }
+body.aspd-page .body-row { display: flex; align-items: start; gap: 10px; margin-bottom: 8px; padding: 7px 0; border-bottom: 1px solid #f0f3f5; }
+body.aspd-page button.append-btn { flex: 0 0 24px; width: 24px; height: 24px; min-height: 24px; padding: 0; background: #e7f0eb; border-color: #c9ddd1; color: #4b785e; font-size: 14px; }
+body.aspd-page .body-text { min-width: 0; color: #415968; font: 12px/1.8 Consolas, 'Courier New', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+body.aspd-page .aspd-empty { margin: 36px 8px; color: #8a9aa5; text-align: center; font-size: 12px; }
+@media (max-width: 1150px) {
+    body.aspd-page .main-container { height: auto; grid-template-columns: minmax(280px, 1fr) minmax(340px, 1.3fr); grid-template-areas: 'messages viewer' 'notebook notebook'; }
+    body.aspd-page .navigation-panel, body.aspd-page .viewer-panel { height: 560px; }
+    body.aspd-page .workspace-panel { min-height: 320px; }
+}
+@media (max-width: 760px) {
+    body.aspd-page .main-container { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'messages' 'viewer' 'notebook'; }
+    body.aspd-page .navigation-panel { height: 390px; }
+    body.aspd-page .viewer-panel { height: 460px; }
+}

@@ -1,64 +1,68 @@
 #!/bin/bash
+set -euo pipefail
 
-# -------------------------------------------------------------------------
-# Система логической архивации баз данных
-# -------------------------------------------------------------------------
-# Сценарий выполняет полную выгрузку базы данных MariaDB, обеспечивает
-# её сжатие и автоматическую ротацию старых копий для оптимизации хранилища.
+# ==========================================================================
+# Логическое резервное копирование MariaDB
+# ==========================================================================
+#
+# Завершённый дамп появляется в каталоге архивов только после успешного
+# чтения базы и сжатия. Ошибка не должна оставлять файл, похожий на готовую
+# резервную копию, или запускать ротацию старых исправных копий.
 
-set -e
+archive_dir="${DATABASE_ARCHIVER__STORAGE__ARTIFACTS_PATH:?Не задан каталог архивов}"
+archive_prefix="${DATABASE_ARCHIVE_PREFIX:-${DATABASE__GENERAL__NAME}}"
+retention_days="${DATABASE_ARCHIVER__SCHEDULE__RETENTION_DAYS:-30}"
+current_timestamp="$(date '+%Y%m%d_%H%M%S')"
+file_path="$archive_dir/${archive_prefix}_${current_timestamp}.sql.gz"
+partial_path="${file_path}.partial"
 
-# Подготовка временных меток и путей
-CURRENT_TIMESTAMP="$(date '+%Y%m%d_%H%M%S')"
-FILE_NAME="${DATABASE_ARCHIVE_PREFIX}_${CURRENT_TIMESTAMP}.sql.gz"
-FILE_PATH="${ARTIFACTS_PATH}/${FILE_NAME}"
 
+# --------------------------------------------------------------------------
+# Журнал и жизненный цикл временной копии
+# --------------------------------------------------------------------------
 
-# -------------------------------------------------------------------------
-# Служба протоколирования (логи)
-# -------------------------------------------------------------------------
-
+# Общая временная метка связывает события резервного копирования.
 record_log_entry() {
     printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$1"
 }
 
 
-# -------------------------------------------------------------------------
-# Управление жизненным циклом архивов (ротация)
-# -------------------------------------------------------------------------
-
-purge_obsolete_archives() {
-    record_log_entry "Запуск очистки архивов старше ${RETENTION_PERIOD_DAYS:-30} дней"
-
-    find "$ARTIFACTS_PATH" \
-        -type f \
-        -name "${DATABASE_ARCHIVE_PREFIX}_*.sql.gz" \
-        -mtime +"${RETENTION_PERIOD_DAYS:-30}" \
-        -delete
+# Незавершённый дамп не должен восприниматься как исправная резервная копия.
+cleanup_partial_archive() {
+    rm -f "$partial_path"
 }
 
 
-# -------------------------------------------------------------------------
-# Основной процесс выгрузки данных
-# -------------------------------------------------------------------------
+# Удаляются только завершённые дампы с префиксом этого экземпляра базы.
+purge_obsolete_archives() {
+    record_log_entry "Очистка архивов старше $retention_days дней"
 
-record_log_entry "Начало процедуры архивации базы данных"
+    find "$archive_dir" -type f -name "${archive_prefix}_*.sql.gz" \
+        -mtime +"$retention_days" -delete
+}
 
-# Передача пароля в среду выполнения для авторизации утилиты
-export MYSQL_PWD="${DATABASE_PASSWORD}"
+trap cleanup_partial_archive EXIT
+mkdir -p "$archive_dir"
 
-# Выгрузка данных с сохранением процедур и триггеров
-mysqldump \
-    --host="$DATABASE_HOST" \
-    --user="$DATABASE_USER" \
-    --single-transaction \
-    --routines \
-    --triggers \
-    "$DATABASE_SCHEMA" | gzip > "$FILE_PATH"
 
-record_log_entry "Архив успешно создан: $FILE_PATH"
+# --------------------------------------------------------------------------
+# Выгрузка и публикация завершённого дампа
+# --------------------------------------------------------------------------
 
-# Запуск ротации для удаления устаревших копий
+record_log_entry 'Начало резервного копирования базы данных'
+export MYSQL_PWD="${DATABASE__CREDENTIALS__DEFAULT__PASSWORD-}"
+
+dump_args=(
+    --host="$DATABASE__INTERFACE__HOSTNAME"
+    --user="$DATABASE__CREDENTIALS__DEFAULT__USERNAME"
+    --single-transaction
+    --routines
+    --triggers
+    "$DATABASE__GENERAL__NAME"
+)
+
+mysqldump "${dump_args[@]}" | gzip > "$partial_path"
+mv "$partial_path" "$file_path"
+record_log_entry "Резервная копия создана: $file_path"
 purge_obsolete_archives
-
-record_log_entry "Процедура архивации полностью завершена"
+record_log_entry 'Резервное копирование завершено'
